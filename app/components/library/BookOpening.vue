@@ -15,13 +15,16 @@ const emit = defineEmits<{
   openBookmark: []
 }>()
 
-const isAnimationDone = ref(false)
+const isReaderVisible = ref(false)
+const isIntroDone = ref(false)
 
-const stageRef = ref<HTMLElement | null>(null)
-const bookShellRef = ref<HTMLElement | null>(null)
+const virtualBookWrapRef = ref<HTMLElement | null>(null)
+const virtualBookBodyRef = ref<HTMLElement | null>(null)
 const coverFlapRef = ref<HTMLElement | null>(null)
-const turningLeafRef = ref<HTMLElement | null>(null)
-const pageShadowSweepRef = ref<HTMLElement | null>(null)
+const leafOneRef = ref<HTMLElement | null>(null)
+const leafTwoRef = ref<HTMLElement | null>(null)
+const coverSheenRef = ref<HTMLElement | null>(null)
+const readerShellRef = ref<HTMLElement | null>(null)
 
 let openTl: gsap.core.Timeline | null = null
 
@@ -29,74 +32,120 @@ onMounted(() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (prefersReducedMotion) {
-    isAnimationDone.value = true
+    isIntroDone.value = true
+    isReaderVisible.value = true
     return
   }
 
-  openTl = gsap.timeline({
-    onComplete: () => {
-      isAnimationDone.value = true
-    },
-  })
+  openTl = gsap.timeline()
 
-  gsap.set('.book-reveal-item', { opacity: 0, y: 12 })
+  // Initial 3D virtual book closed state
+  gsap.set(virtualBookBodyRef.value, { scale: 0.84, y: 34, rotateY: -14, rotateX: 6, opacity: 0 })
+  gsap.set([coverFlapRef.value, leafOneRef.value, leafTwoRef.value], { rotateY: 0 })
 
   openTl
-    // Step 1: Book rises gracefully from the mahogany library table
+    // 1. Real closed 3D virtual book gracefully floats into view
+    .to(virtualBookBodyRef.value, {
+      scale: 1,
+      y: 0,
+      rotateY: 0,
+      rotateX: 0,
+      opacity: 1,
+      duration: 0.72,
+      ease: 'power3.out',
+    })
+    // Subtle light glint sweeping across the book cover so it feels tactile & real
     .fromTo(
-      bookShellRef.value,
-      { scale: 0.86, y: 36, opacity: 0, rotateX: 8 },
-      { scale: 1, y: 0, opacity: 1, rotateX: 0, duration: 0.62, ease: 'power3.out' },
+      coverSheenRef.value,
+      { xPercent: -130, opacity: 0.5 },
+      { xPercent: 180, opacity: 0, duration: 0.8, ease: 'power2.inOut' },
+      '-=0.35',
     )
-    // Step 2: 3D Hardcover front cover turns smoothly open around the spine
+    // 2. Deliberate pause so user admires the full closed virtual book, then slowly turn the hardcover open
     .to(
       coverFlapRef.value,
       {
         rotateY: -172,
-        duration: 1.12,
+        duration: 1.25,
         ease: 'power2.inOut',
       },
-      'turn',
+      '+=0.12',
     )
-    // Step 3: Delicate inner cream parchment leaf glides open right behind the cover
+    // Subtle organic shift of the book as cover opens
     .to(
-      turningLeafRef.value,
+      virtualBookBodyRef.value,
       {
-        rotateY: -176,
+        x: 12,
+        scale: 1.03,
+        duration: 1.25,
+        ease: 'power2.inOut',
+      },
+      '<',
+    )
+    // 3. First inner parchment page turns slowly & smoothly
+    .to(
+      leafOneRef.value,
+      {
+        rotateY: -174,
         duration: 1.05,
         ease: 'power2.inOut',
       },
-      'turn+=0.22',
+      '-=0.62',
     )
-    // Soft moving page shadow sweeps across the opened parchment
-    .fromTo(
-      pageShadowSweepRef.value,
-      { opacity: 0.55, xPercent: 0 },
-      { opacity: 0, xPercent: -95, duration: 0.95, ease: 'power2.out' },
-      'turn+=0.25',
-    )
-    // Fade out turned flaps cleanly once laid flat
+    // 4. Second inner parchment page glides over as we transition into the readable biography spread
     .to(
-      [coverFlapRef.value, turningLeafRef.value],
+      leafTwoRef.value,
+      {
+        rotateY: -176,
+        duration: 0.98,
+        ease: 'power2.inOut',
+      },
+      '-=0.58',
+    )
+    // 5. Seamlessly dissolve virtual book into the full readable biography page
+    .to(
+      virtualBookWrapRef.value,
       {
         opacity: 0,
-        duration: 0.35,
-        ease: 'power1.out',
+        scale: 1.08,
+        duration: 0.5,
+        ease: 'power2.inOut',
+        onStart: () => {
+          isReaderVisible.value = true
+          nextTick(() => {
+            if (!readerShellRef.value) return
+            gsap.fromTo(
+              readerShellRef.value,
+              { opacity: 0, scale: 0.95, y: 14 },
+              {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.65,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              },
+            )
+            gsap.fromTo(
+              '.book-reveal-item',
+              { opacity: 0, y: 10 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                stagger: 0.06,
+                delay: 0.12,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              },
+            )
+          })
+        },
+        onComplete: () => {
+          isIntroDone.value = true
+        },
       },
-      'turn+=1.05',
-    )
-    // Gently reveal typography & biographical sections on the open pages
-    .to(
-      '.book-reveal-item',
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-      },
-      'turn+=0.62',
+      '-=0.45',
     )
 })
 
@@ -106,11 +155,11 @@ onBeforeUnmount(() => {
 
 const handleBack = () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (prefersReducedMotion || !bookShellRef.value) {
+  if (prefersReducedMotion || !readerShellRef.value) {
     emit('back')
     return
   }
-  gsap.to(bookShellRef.value, {
+  gsap.to(readerShellRef.value, {
     scale: 0.93,
     opacity: 0,
     y: 18,
@@ -122,11 +171,11 @@ const handleBack = () => {
 
 const handleTakeBook = () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (prefersReducedMotion || !bookShellRef.value) {
+  if (prefersReducedMotion || !readerShellRef.value) {
     emit('openBookmark')
     return
   }
-  gsap.to(bookShellRef.value, {
+  gsap.to(readerShellRef.value, {
     scale: 1.02,
     opacity: 0,
     y: -12,
@@ -139,7 +188,6 @@ const handleTakeBook = () => {
 
 <template>
   <section
-    ref="stageRef"
     aria-label="Kitob sahifasi va buyuk siymo haqida ma’lumot"
     class="relative z-30 flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#060E1C] px-3.5 py-7 text-white sm:px-6 sm:py-10 lg:px-10"
   >
@@ -150,9 +198,9 @@ const handleTakeBook = () => {
       <div
         class="absolute inset-0 bg-[radial-gradient(ellipse_78%_68%_at_50%_28%,rgba(22,48,92,0.56)_0%,rgba(9,20,38,0.92)_54%,rgba(4,9,18,1)_100%)]"
       />
-      <!-- Warm lantern halo behind open book -->
+      <!-- Warm lantern halo behind book -->
       <div
-        class="absolute top-[46%] left-1/2 h-[380px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8A348]/20 blur-[110px] lg:h-[500px] lg:w-[760px]"
+        class="absolute top-[46%] left-1/2 h-[380px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E8A348]/22 blur-[110px] lg:h-[500px] lg:w-[760px]"
       />
       <!-- Polished dark mahogany table plane along bottom -->
       <div
@@ -187,11 +235,183 @@ const handleTakeBook = () => {
     </div>
 
     <!-- =====================================================================
-         3D OPEN BOOK SPREAD CONTAINER
+         STAGE 1: REALISTIC 3D VIRTUAL BOOK (FULL PHYSICAL BOOK OPENING & TURNING PAGES)
          ===================================================================== -->
     <div
-      ref="bookShellRef"
-      class="book-open-perspective relative z-10 mx-auto w-full max-w-[460px] lg:max-w-[920px]"
+      v-if="!isIntroDone"
+      ref="virtualBookWrapRef"
+      class="book-open-perspective fixed inset-0 z-40 flex flex-col items-center justify-center px-6 will-change-transform"
+      aria-hidden="true"
+    >
+      <!-- Ambient warm table light directly under the floating virtual book -->
+      <div
+        class="pointer-events-none absolute top-[54%] left-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F0B454]/26 blur-[80px]"
+      />
+
+      <!-- TRUE PHYSICAL 3:4.08 VIRTUAL HARDCOVER BOOK -->
+      <div
+        ref="virtualBookBodyRef"
+        class="preserve-3d relative w-[264px] aspect-[3/4.08] will-change-transform sm:w-[310px] lg:w-[348px]"
+      >
+        <!-- Soft Ground Contact Shadow beneath the Book -->
+        <div
+          class="pointer-events-none absolute -inset-x-6 -bottom-7 h-10 rounded-full bg-black/75 blur-2xl"
+        />
+
+        <!-- Realistic Layered Cream Paper Block Thickness on Right Side -->
+        <div
+          class="absolute inset-y-[5px] -right-[11px] w-[14px] rounded-r-md border-y border-r border-[#C8AA74]/70"
+          style="
+            background: repeating-linear-gradient(
+              90deg,
+              #FAF1DF 0px,
+              #FAF1DF 1.5px,
+              #D8C094 1.5px,
+              #D8C094 3px
+            );
+            box-shadow: 6px 10px 22px rgba(0, 0, 0, 0.65);
+          "
+        />
+
+        <!-- BASE OPEN PARCHMENT PAGE (Revealed after Cover & Pages Turn) -->
+        <div
+          class="book-parchment-gold absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-r-[14px] rounded-l-[5px] border border-[#D4A75E]/65 px-6 text-center text-[#28180D]"
+        >
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#5A3412]/28 via-[#8C5B26]/10 to-transparent" />
+          <div class="pointer-events-none absolute inset-3 rounded-[9px] border border-[#C69244]/35" />
+
+          <Sparkles class="h-5 w-5 text-[#B67A28]" />
+          <p class="mt-3 text-[10.5px] font-bold tracking-[0.22em] text-[#9A6620] uppercase">
+            Nurdan Damla
+          </p>
+          <p class="mt-2 font-editorial text-[26px] leading-tight font-bold text-[#1F1209]">
+            {{ book.title }}
+          </p>
+          <p class="mt-1.5 text-[12.5px] text-[#6E4D2D]">
+            {{ book.subtitle }}
+          </p>
+          <div class="mt-4 h-px w-20 bg-gradient-to-r from-transparent via-[#C69244]/70 to-transparent" />
+          <p class="mt-4 line-clamp-3 text-[12px] leading-relaxed italic text-[#5B3D22]">
+            {{ book.biography.legacyQuote }}
+          </p>
+        </div>
+
+        <!-- TURNING PARCHMENT LEAF #2 (Second delicate page turn) -->
+        <div
+          ref="leafTwoRef"
+          class="preserve-3d absolute inset-0 z-10 origin-left will-change-transform"
+        >
+          <!-- Front of Leaf 2 -->
+          <div
+            class="backface-hidden absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-r-[14px] rounded-l-[5px] border border-[#D8B474]/65 bg-gradient-to-br from-[#FFFDF8] via-[#FAF0DC] to-[#EFE0C2] px-6 text-center shadow-[10px_0_24px_rgba(0,0,0,0.28)]"
+          >
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[#5A3412]/22 to-transparent" />
+            <div class="pointer-events-none absolute inset-3 rounded-[9px] border border-[#C69244]/28" />
+            <p class="font-editorial text-[15px] italic text-[#7B5224]">
+              «Buyuk siymo hayoti va ibrati»
+            </p>
+            <div class="mt-4 space-y-2.5 w-3/4 opacity-45">
+              <div class="h-1.5 w-full rounded-full bg-[#B68642]/50" />
+              <div class="h-1.5 w-5/6 mx-auto rounded-full bg-[#B68642]/45" />
+              <div class="h-1.5 w-11/12 mx-auto rounded-full bg-[#B68642]/40" />
+              <div class="h-1.5 w-2/3 mx-auto rounded-full bg-[#B68642]/35" />
+            </div>
+          </div>
+          <!-- Back of Leaf 2 -->
+          <div
+            class="backface-hidden absolute inset-0 rounded-l-[14px] rounded-r-[5px] border border-[#D8B474]/55 bg-gradient-to-bl from-[#F8EDD8] to-[#EBDCBC]"
+            style="transform: rotateY(180deg);"
+          />
+        </div>
+
+        <!-- TURNING PARCHMENT LEAF #1 (First title-page turn right behind hardcover) -->
+        <div
+          ref="leafOneRef"
+          class="preserve-3d absolute inset-0 z-20 origin-left will-change-transform"
+        >
+          <!-- Front of Leaf 1 (Classic Book Half-Title Page) -->
+          <div
+            class="backface-hidden absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-r-[14px] rounded-l-[5px] border border-[#D8B474]/70 bg-gradient-to-br from-[#FFFDF7] via-[#FBF2E0] to-[#EFE1C4] px-6 text-center shadow-[12px_0_28px_rgba(0,0,0,0.34)]"
+          >
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#5A3412]/24 to-transparent" />
+            <div class="pointer-events-none absolute inset-3.5 rounded-[9px] border border-[#C69244]/35" />
+            <span class="text-[10px] font-bold tracking-[0.26em] text-[#9A6620] uppercase">
+              Nurdan Damla
+            </span>
+            <p class="mt-2.5 font-editorial text-[24px] font-bold text-[#221309]">
+              {{ book.title }}
+            </p>
+            <div class="my-3 flex items-center gap-2">
+              <span class="h-px w-8 bg-[#C69244]/55" />
+              <span class="h-1.5 w-1.5 rotate-45 bg-[#C28430]" />
+              <span class="h-px w-8 bg-[#C69244]/55" />
+            </div>
+            <p class="text-[12px] italic text-[#724E2A]">
+              {{ book.subtitle }}
+            </p>
+          </div>
+          <!-- Back of Leaf 1 -->
+          <div
+            class="backface-hidden absolute inset-0 rounded-l-[14px] rounded-r-[5px] border border-[#D8B474]/55 bg-gradient-to-bl from-[#F8EDD8] to-[#EBDCBC]"
+            style="transform: rotateY(180deg);"
+          />
+        </div>
+
+        <!-- REAL 3D FRONT HARDCOVER (100% FULL ACTUAL BOOK COVER — ZERO EXTRA CARD!) -->
+        <div
+          ref="coverFlapRef"
+          class="preserve-3d absolute inset-0 z-30 origin-left will-change-transform"
+        >
+          <!-- Front Face: Full Crisp Physical Book Cover -->
+          <div
+            class="backface-hidden absolute inset-0 overflow-hidden rounded-r-[14px] rounded-l-[5px] border border-[#FFE5AE]/80 bg-[#FBF6EC] shadow-[0_24px_54px_rgba(0,0,0,0.82),0_0_38px_rgba(240,184,88,0.32)]"
+          >
+            <img
+              :src="book.cover"
+              :alt="book.title"
+              class="h-full w-full scale-[1.22] object-cover object-[51%_48%]"
+            />
+            <!-- Realistic Hardcover Spine Hinge Crease along Left Edge -->
+            <div
+              class="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/32 via-white/25 to-transparent"
+            />
+            <div
+              class="pointer-events-none absolute inset-y-0 left-[14px] w-px bg-black/15"
+            />
+            <!-- Sweeping Glossy Light Sheen on Cover -->
+            <div
+              ref="coverSheenRef"
+              class="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+            />
+          </div>
+
+          <!-- Back Face of Hardcover (Warm Cream & Gold Inside Cover Endpaper) -->
+          <div
+            class="backface-hidden absolute inset-0 flex items-center justify-center rounded-l-[14px] rounded-r-[5px] border border-[#D8B474]/65 bg-gradient-to-br from-[#F4E6C8] via-[#EBD8B2] to-[#DEC595] p-5 shadow-inner"
+            style="transform: rotateY(180deg);"
+          >
+            <div class="flex h-full w-full items-center justify-center rounded-lg border border-[#B8863B]/40">
+              <span class="font-editorial text-sm tracking-[0.22em] text-[#8A5D24]/75 uppercase">
+                Nurdan Damla
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle whisper caption beneath the opening virtual book -->
+      <p class="mt-9 font-editorial text-[15px] tracking-wide text-[#F5D9A4]/90 sm:text-[16px]">
+        Kitob sahifalari ochilmoqda...
+      </p>
+    </div>
+
+    <!-- =====================================================================
+         STAGE 2: READABLE OPEN PARCHMENT BIOGRAPHY SPREAD
+         ===================================================================== -->
+    <div
+      v-if="isReaderVisible"
+      ref="readerShellRef"
+      class="relative z-10 mx-auto w-full max-w-[460px] lg:max-w-[920px]"
     >
       <!-- Subtle Dark-Walnut & Gold Hardcover Outer Rim Behind Pages -->
       <div
@@ -216,14 +436,6 @@ const handleTakeBook = () => {
           <!-- Inner Gilded Hairline Frame -->
           <div
             class="pointer-events-none absolute inset-2.5 rounded-[12px] border border-[#C69244]/30 sm:inset-3.5"
-            aria-hidden="true"
-          />
-
-          <!-- Moving Page Shadow Sweep during Opening Animation -->
-          <div
-            v-if="!isAnimationDone"
-            ref="pageShadowSweepRef"
-            class="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-[#2A1506]/45 via-[#2A1506]/18 to-transparent"
             aria-hidden="true"
           />
 
@@ -302,66 +514,7 @@ const handleTakeBook = () => {
               </div>
             </div>
           </div>
-
-          <!-- ==================== 3D SMOOTH TURNING PAPER LEAF OVERLAY ==================== -->
-          <div
-            v-if="!isAnimationDone"
-            ref="turningLeafRef"
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 z-30 origin-left rounded-[16px] border border-[#D8B474]/60 bg-gradient-to-r from-[#F2E2C2] via-[#FDF6E7] to-[#EFE0C0] shadow-[14px_0_32px_rgba(0,0,0,0.34)] preserve-3d lg:left-1/2 lg:w-1/2"
-          />
         </article>
-
-        <!-- ==================== 3D SMOOTH OPENING HARDCOVER FLAP ==================== -->
-        <div
-          v-if="!isAnimationDone"
-          ref="coverFlapRef"
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-1.5 z-40 origin-left rounded-[16px] preserve-3d sm:inset-2.5 lg:left-1/2 lg:right-2.5"
-        >
-          <!-- Front Face of Hardcover (Luxury Framed Collector Cover — never crops or stretches!) -->
-          <div
-            class="backface-hidden absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[16px] border-2 border-[#E6BE78]/75 bg-gradient-to-br from-[#102240] via-[#0A162B] to-[#060E1C] p-6 shadow-[0_24px_54px_rgba(0,0,0,0.85)] sm:p-8"
-          >
-            <!-- Left Book Spine Ridges & Gold Foil Binding Line -->
-            <div class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-black/55 via-[#E5BC7C]/15 to-transparent" />
-            <div class="pointer-events-none absolute inset-y-3 left-6 w-px bg-[#E5BC7C]/35" />
-            <!-- Inner Ornate Gold Cover Frame -->
-            <div class="pointer-events-none absolute inset-3 rounded-[11px] border border-[#E5BC7C]/35" />
-
-            <!-- Crisp Exact-Aspect Book Cover Artwork (zero cut-off on any mobile/desktop height) -->
-            <div
-              class="relative z-10 w-[72%] max-w-[235px] aspect-[3/4.08] overflow-hidden rounded-xl border border-[#FFE4A8]/75 bg-[#FBF6EC] shadow-[0_18px_38px_rgba(0,0,0,0.72),0_0_28px_rgba(235,184,96,0.28)]"
-            >
-              <img
-                :src="book.cover"
-                :alt="book.title"
-                class="h-full w-full scale-[1.22] object-cover object-[51%_48%]"
-              />
-              <div class="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/25 via-white/20 to-transparent" />
-            </div>
-
-            <!-- Subtle Gold Foil Title Caption on Cover -->
-            <p class="relative z-10 mt-5 font-editorial text-lg font-semibold tracking-wide text-[#F6D596]">
-              {{ book.title }}
-            </p>
-            <p class="relative z-10 mt-0.5 text-[11px] tracking-[0.22em] text-[#D8C29E]/80 uppercase">
-              Nurdan Damla
-            </p>
-          </div>
-
-          <!-- Back Face of Hardcover (Royal Navy & Gold Endpaper visible past 90deg) -->
-          <div
-            class="backface-hidden absolute inset-0 flex items-center justify-center rounded-[16px] border border-[#E5B870]/55 bg-gradient-to-br from-[#0F203B] via-[#091426] to-[#060D1A] p-6"
-            style="transform: rotateY(180deg);"
-          >
-            <div class="flex h-full w-full items-center justify-center rounded-xl border border-[#E5B870]/35">
-              <span class="font-editorial text-xl tracking-[0.18em] text-[#E8BE78]/75 uppercase">
-                Nurdan Damla
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- =====================================================================
