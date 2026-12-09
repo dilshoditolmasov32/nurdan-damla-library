@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { Sparkles, ArrowRight } from 'lucide-vue-next'
+import { ArrowRight } from 'lucide-vue-next'
 
 interface Props {
   initialName?: string
@@ -193,15 +193,27 @@ const handleSubmit = () => {
       ref="contentRef"
       class="relative z-10 mx-auto w-full max-w-[390px] text-center"
     >
-      <!-- Monogram Crest -->
-      <div class="welcome-reveal mx-auto mb-7 flex flex-col items-center">
+      <!-- Nurdan Damla Collection Emblem -->
+      <div class="welcome-reveal mx-auto mb-6 flex flex-col items-center">
         <div
-          class="flex h-14 w-14 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#291D16]/75 shadow-[0_0_32px_rgba(212,175,55,0.2)]"
+          class="relative rounded-2xl border border-[#D4AF37]/50 bg-[#291D16]/80 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65),0_0_32px_rgba(212,175,55,0.22)]"
         >
-          <Sparkles class="h-5 w-5 text-[#D4AF37]" aria-hidden="true" />
+          <div class="relative h-32 w-36 overflow-hidden rounded-xl sm:h-36 sm:w-40">
+            <img
+              src="/images/books/nurdan-damla-tuplami.webp"
+              alt="Nurdan Damla kitoblar to‘plami"
+              loading="eager"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+            <div
+              class="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_20px_rgba(23,18,15,0.35)]"
+              aria-hidden="true"
+            />
+          </div>
         </div>
         <span
-          class="mt-3 text-[11px] font-medium tracking-[0.28em] text-[#D4AF37]/85 uppercase"
+          class="mt-3.5 text-[11px] font-medium tracking-[0.28em] text-[#D4AF37]/85 uppercase"
         >
           Nurdan Damla
         </span>
