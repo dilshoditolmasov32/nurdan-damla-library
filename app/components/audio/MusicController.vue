@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { Volume2, VolumeX, Play, Pause, Music2 } from 'lucide-vue-next'
 
-const { isPlaying, isUnlocked, volume, togglePlay, setVolume } = useBackgroundMusic()
-const { hasEntered } = useVisitor()
+const { isPlaying, volume, togglePlay, setVolume } = useBackgroundMusic()
 
 const isVolumeOpen = ref(false)
 const wrapperRef = ref<HTMLElement | null>(null)
 
-const shouldShow = computed(() => isUnlocked.value || hasEntered.value)
+const shouldShow = computed(() => true)
 
 const handleVolumeInput = (e: Event) => {
   const target = e.target as HTMLInputElement

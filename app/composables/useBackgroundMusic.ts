@@ -1,7 +1,8 @@
 import { Howl } from 'howler'
 
-const MUSIC_PREF_KEY = 'nurdan_damla_music_pref_v1'
-const DEFAULT_AUDIO_SRC = '/audio/library-ambient.wav'
+const MUSIC_PREF_KEY = 'nurdan_damla_music_pref_v2'
+// Cache-bust query so browsers immediately pick up the new romantic piano track
+const DEFAULT_AUDIO_SRC = '/audio/library-ambient.wav?v=2'
 
 interface MusicPreference {
   muted: boolean
@@ -10,25 +11,25 @@ interface MusicPreference {
 
 let howlInstance: Howl | null = null
 let userExplicitlyPaused = false
-let fallbackListenersAttached = false
+let unlockListenersAttached = false
 
 function loadPreference(): MusicPreference {
   if (!import.meta.client) {
-    return { muted: false, volume: 0.42 }
+    return { muted: false, volume: 0.48 }
   }
   try {
     const raw = window.sessionStorage.getItem(MUSIC_PREF_KEY)
-    if (!raw) return { muted: false, volume: 0.42 }
+    if (!raw) return { muted: false, volume: 0.48 }
     const parsed = JSON.parse(raw) as Partial<MusicPreference>
     return {
       muted: Boolean(parsed.muted),
       volume:
         typeof parsed.volume === 'number' && parsed.volume >= 0 && parsed.volume <= 1
           ? parsed.volume
-          : 0.42,
+          : 0.48,
     }
   } catch {
-    return { muted: false, volume: 0.42 }
+    return { muted: false, volume: 0.48 }
   }
 }
 
@@ -44,7 +45,7 @@ function savePreference(pref: MusicPreference): void {
 export function useBackgroundMusic() {
   const isPlaying = useState<boolean>('music:isPlaying', () => false)
   const isUnlocked = useState<boolean>('music:isUnlocked', () => false)
-  const volume = useState<number>('music:volume', () => 0.42)
+  const volume = useState<number>('music:volume', () => 0.48)
   const hasError = useState<boolean>('music:hasError', () => false)
 
   const ensureHowl = (): Howl | null => {
@@ -64,6 +65,7 @@ export function useBackgroundMusic() {
         isPlaying.value = true
         isUnlocked.value = true
         hasError.value = false
+        detachUnlockListeners()
       },
       onpause: () => {
         isPlaying.value = false
@@ -81,7 +83,7 @@ export function useBackgroundMusic() {
           if (!userExplicitlyPaused && !loadPreference().muted) {
             howlInstance?.volume(0)
             howlInstance?.play()
-            howlInstance?.fade(0, volume.value, 1400)
+            howlInstance?.fade(0, volume.value, 1200)
           }
         })
       },
@@ -90,23 +92,36 @@ export function useBackgroundMusic() {
     return howlInstance
   }
 
-  const detachFallbackListeners = () => {
-    if (!import.meta.client || !fallbackListenersAttached) return
-    fallbackListenersAttached = false
-    window.removeEventListener('pointerdown', handleFirstInteraction)
-    window.removeEventListener('touchstart', handleFirstInteraction)
-    window.removeEventListener('keydown', handleFirstInteraction)
-  }
+  const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'] as const
 
-  const handleFirstInteraction = () => {
-    detachFallbackListeners()
-    if (userExplicitlyPaused) return
+  const handleFirstGesture = () => {
+    if (userExplicitlyPaused) {
+      detachUnlockListeners()
+      return
+    }
     startAfterInteraction()
   }
 
+  const attachUnlockListeners = () => {
+    if (!import.meta.client || unlockListenersAttached) return
+    unlockListenersAttached = true
+    for (const evt of unlockEvents) {
+      window.addEventListener(evt, handleFirstGesture, { capture: true, passive: true })
+    }
+  }
+
+  const detachUnlockListeners = () => {
+    if (!import.meta.client || !unlockListenersAttached) return
+    unlockListenersAttached = false
+    for (const evt of unlockEvents) {
+      window.removeEventListener(evt, handleFirstGesture, { capture: true })
+    }
+  }
+
   /**
-   * Attempts immediate autoplay on entry; if blocked by mobile Safari/Chrome/Telegram
-   * autoplay policy, attaches a silent one-time listener so the very first tap starts music.
+   * Attempts immediate autoplay when entering the site.
+   * On mobile browsers that enforce autoplay restrictions (iOS Safari, Android Chrome, Telegram),
+   * attaches capture-phase listeners so the very first touch, tap, or scroll starts music seamlessly.
    */
   const tryAutoStart = (): void => {
     if (!import.meta.client) return
@@ -117,26 +132,20 @@ export function useBackgroundMusic() {
     const sound = ensureHowl()
     if (!sound) return
 
+    attachUnlockListeners()
+
     if (!sound.playing()) {
       sound.volume(0)
       sound.play()
-      sound.fade(0, volume.value, 1600)
-    }
-
-    if (!fallbackListenersAttached) {
-      fallbackListenersAttached = true
-      window.addEventListener('pointerdown', handleFirstInteraction, { passive: true })
-      window.addEventListener('touchstart', handleFirstInteraction, { passive: true })
-      window.addEventListener('keydown', handleFirstInteraction, { passive: true })
+      sound.fade(0, volume.value, 1400)
     }
   }
 
   /**
-   * Starts music synchronously inside a user tap/click gesture (100% iOS/Android safe).
+   * Starts music synchronously inside a user gesture.
    */
   const startAfterInteraction = (): void => {
     if (!import.meta.client) return
-    detachFallbackListeners()
     isUnlocked.value = true
     const pref = loadPreference()
     volume.value = pref.volume
@@ -152,7 +161,7 @@ export function useBackgroundMusic() {
     if (!sound.playing()) {
       sound.volume(0)
       sound.play()
-      sound.fade(0, volume.value, 1400)
+      sound.fade(0, volume.value, 1100)
     }
   }
 
@@ -161,7 +170,7 @@ export function useBackgroundMusic() {
     if (!sound) return
     userExplicitlyPaused = false
     isUnlocked.value = true
-    detachFallbackListeners()
+    detachUnlockListeners()
     if (!sound.playing()) {
       sound.volume(0)
       sound.play()
@@ -172,7 +181,7 @@ export function useBackgroundMusic() {
 
   const pause = (): void => {
     userExplicitlyPaused = true
-    detachFallbackListeners()
+    detachUnlockListeners()
     if (!howlInstance) return
     if (howlInstance.playing()) {
       howlInstance.fade(volume.value, 0, 350)
@@ -198,7 +207,7 @@ export function useBackgroundMusic() {
     if (howlInstance) {
       howlInstance.volume(clamped)
     }
-    savePreference({ muted: !isPlaying.value, volume: clamped })
+    savePreference({ muted: userExplicitlyPaused, volume: clamped })
   }
 
   return {
