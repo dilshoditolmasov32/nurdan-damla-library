@@ -221,7 +221,7 @@ const handleSubmit = () => {
 
       <!-- Collection Description right below the image -->
       <p
-        class="welcome-reveal mx-auto max-w-[360px] text-[13.5px] leading-[1.68] text-[#D8C8B0] sm:text-[14.5px]"
+        class="welcome-reveal mx-auto max-w-[370px] text-[15.5px] leading-[1.72] font-normal text-white sm:text-[17px]"
       >
         Turk adibasi Nurdan Damla qalamiga mansub eng mashhur kitoblar to‘plami — Islom tarixidagi mo‘tabar va ulug‘ ayollar hayotiga bag‘ishlangan 5 talik badiiy-biografik to‘plamdir. Ushbu kitoblarda tarixiy manbalarga tayangan holda buyuk siymolarning ruhiy dunyosi, oilaviy hayoti, sabri, iymoni va go‘zal axloqi ravon uslubda bayon etiladi.
       </p>
