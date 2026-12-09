@@ -406,30 +406,24 @@ const handleTakeBook = () => {
     </div>
 
     <!-- =====================================================================
-         STAGE 2: READABLE OPEN PARCHMENT BIOGRAPHY SPREAD
+         STAGE 2: READABLE OPEN PARCHMENT BIOGRAPHY PAGE
          ===================================================================== -->
     <div
       v-if="isReaderVisible"
       ref="readerShellRef"
-      class="relative z-10 mx-auto w-full max-w-[460px] lg:max-w-[920px]"
+      class="relative z-10 mx-auto w-full max-w-[460px] sm:max-w-[540px] lg:max-w-[620px]"
     >
-      <!-- Subtle Dark-Walnut & Gold Hardcover Outer Rim Behind Pages -->
+      <!-- Subtle Dark-Walnut & Gold Hardcover Outer Rim Behind Page -->
       <div
         class="relative rounded-[22px] border border-[#D9A75A]/45 bg-gradient-to-br from-[#2B170B] via-[#1C0F07] to-[#120904] p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.85),0_0_52px_rgba(232,178,86,0.2)] sm:p-2.5"
       >
-        <!-- OPEN IVORY PARCHMENT BOOK SPREAD -->
+        <!-- OPEN IVORY PARCHMENT BOOK PAGE -->
         <article
           class="book-parchment-gold book-page-stack-right relative overflow-hidden rounded-[16px] border border-[#CFA058]/50 text-[#26180E]"
         >
-          <!-- Left Spine Shadow on Mobile -->
+          <!-- Left Spine Shadow -->
           <div
-            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#5A3412]/22 via-[#8C5B26]/8 to-transparent lg:hidden"
-            aria-hidden="true"
-          />
-
-          <!-- Center Spine Gutter Shadow on Desktop Two-Page Spread -->
-          <div
-            class="book-gutter-shadow pointer-events-none hidden lg:block absolute inset-y-0 left-1/2 z-10 w-16 -translate-x-1/2"
+            class="pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r from-[#5A3412]/22 via-[#8C5B26]/8 to-transparent sm:w-8"
             aria-hidden="true"
           />
 
@@ -439,80 +433,26 @@ const handleTakeBook = () => {
             aria-hidden="true"
           />
 
-          <!-- TWO-PAGE SPREAD GRID (1 column mobile, balanced 2-page open book desktop) -->
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 lg:items-center">
-            <!-- ==================== LEFT PAGE: COVER & FIGURE IDENTITY ==================== -->
-            <div
-              class="flex flex-col justify-center p-5 pb-3 sm:p-7 sm:pb-4 lg:items-center lg:p-10 lg:pr-12 lg:text-center"
-            >
-              <div class="book-reveal-item flex items-start gap-4 lg:flex-col lg:items-center lg:gap-4">
-                <div
-                  class="relative h-[96px] w-[72px] shrink-0 overflow-hidden rounded-lg border border-[#C89444]/65 bg-[#FBF6EC] shadow-[0_10px_22px_rgba(38,24,14,0.25)] sm:h-[112px] sm:w-[84px] lg:h-[215px] lg:w-[162px] lg:rounded-xl"
-                >
-                  <img
-                    :src="book.cover"
-                    :alt="book.title"
-                    class="h-full w-full scale-[1.22] object-cover object-[51%_48%]"
-                  />
-                </div>
-
-                <div class="min-w-0 flex-1 lg:flex-initial">
-                  <h1 class="font-editorial text-[26px] leading-[1.12] font-bold text-[#1F1209] sm:text-[31px] lg:text-[34px]">
-                    {{ book.title }}
-                  </h1>
-                  <p class="mt-1 text-[13px] font-semibold text-[#7A4D18] sm:text-[14px]">
-                    {{ book.biography.fullName }}
-                  </p>
-                  <p class="mt-1 text-[12px] leading-snug text-[#6A4C32] sm:text-[12.5px]">
-                    {{ book.biography.era }}
-                  </p>
-                </div>
-              </div>
-
-              <!-- Ornate Gold Divider -->
-              <div
-                class="book-reveal-item mt-4 flex w-full items-center gap-2.5 lg:my-5 lg:max-w-[260px]"
-                aria-hidden="true"
-              >
-                <span class="h-px flex-1 bg-gradient-to-r from-[#C89444]/55 to-transparent" />
-                <Sparkles class="h-3.5 w-3.5 text-[#B67A28]" />
-                <span class="h-px flex-1 bg-gradient-to-l from-[#C89444]/55 to-transparent" />
-              </div>
-
-              <!-- Desktop Left-Page Quote -->
-              <blockquote
-                class="book-reveal-item hidden lg:block rounded-xl border-l-[3px] border-[#C68A35] bg-gradient-to-r from-[#F3E1BD]/72 to-[#FAF1DC]/45 px-4 py-3 text-left font-editorial text-[16px] leading-snug italic text-[#38210E]"
-              >
-                {{ book.biography.legacyQuote }}
-              </blockquote>
+          <!-- PURE BIOGRAPHICAL BOOK PAGE CONTENT -->
+          <div class="relative z-10 p-6 sm:p-8 lg:p-10">
+            <div class="book-reveal-item flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rotate-45 bg-[#C28430]" aria-hidden="true" />
+              <h1 class="font-editorial text-[22px] font-semibold text-[#1F1209] sm:text-[26px]">
+                Buyuk siymo hayoti va ibrati
+              </h1>
             </div>
 
-            <!-- ==================== RIGHT PAGE: BIOGRAPHICAL STORY ==================== -->
-            <div
-              class="flex flex-col justify-center p-5 pt-2 sm:p-7 sm:pt-3 lg:p-10 lg:pl-12"
-            >
-              <div class="book-gold-scroll lg:max-h-[450px] lg:overflow-y-auto lg:pr-1.5">
-                <div class="book-reveal-item flex items-center gap-2">
-                  <span class="h-1.5 w-1.5 rotate-45 bg-[#C28430]" aria-hidden="true" />
-                  <h2 class="font-editorial text-[21px] font-semibold text-[#1F1209] sm:text-[23px]">
-                    Buyuk siymo hayoti va ibrati
-                  </h2>
-                </div>
-
-                <div class="book-reveal-item mt-3 space-y-3 text-[14.2px] leading-[1.74] text-[#332013] sm:text-[14.8px]">
-                  <p v-for="(paragraph, pIdx) in book.biography.story" :key="pIdx">
-                    {{ paragraph }}
-                  </p>
-                </div>
-
-                <!-- Mobile Quote right below story -->
-                <blockquote
-                  class="book-reveal-item lg:hidden mt-4 rounded-xl border-l-[3px] border-[#C68A35] bg-gradient-to-r from-[#F3E1BD]/72 to-[#FAF1DC]/45 px-4 py-3 font-editorial text-[15.5px] leading-snug italic text-[#38210E] sm:text-[16.5px]"
-                >
-                  {{ book.biography.legacyQuote }}
-                </blockquote>
-              </div>
+            <div class="book-reveal-item mt-4 space-y-3.5 text-[14.5px] leading-[1.76] text-[#332013] sm:text-[15.5px]">
+              <p v-for="(paragraph, pIdx) in book.biography.story" :key="pIdx">
+                {{ paragraph }}
+              </p>
             </div>
+
+            <blockquote
+              class="book-reveal-item mt-5 rounded-xl border-l-[3px] border-[#C68A35] bg-gradient-to-r from-[#F3E1BD]/72 to-[#FAF1DC]/45 px-4 py-3 font-editorial text-[15.5px] leading-snug italic text-[#38210E] sm:text-[17px]"
+            >
+              {{ book.biography.legacyQuote }}
+            </blockquote>
           </div>
         </article>
       </div>
