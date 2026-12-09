@@ -57,7 +57,7 @@ export default defineNuxtConfig({
           content:
             'Nurdan Damla — shaxsiy kitob sovg‘asi va sehrli kutubxona tajribasi.',
         },
-        { name: 'theme-color', content: '#F73028' },
+        { name: 'theme-color', content: '#060E1C' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
       ],
       link: [

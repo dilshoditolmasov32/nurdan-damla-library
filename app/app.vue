@@ -1,5 +1,5 @@
 <template>
-  <div class="relative min-h-[100dvh] w-full overflow-x-clip bg-[#160708] text-white">
+  <div class="relative min-h-[100dvh] w-full overflow-x-clip bg-[#060E1C] text-white">
     <!-- Ambient crimson glow & floating particles -->
     <UiDustParticles density="normal" />
 

@@ -4,6 +4,21 @@ export interface BookPage {
   footnote?: string
 }
 
+export interface BookFact {
+  label: string
+  value: string
+}
+
+export interface BookBiography {
+  fullName: string
+  epithet: string
+  era: string
+  facts: readonly BookFact[]
+  highlights: readonly string[]
+  story: readonly string[]
+  legacyQuote: string
+}
+
 export interface Book {
   id: string
   order: number
@@ -11,8 +26,7 @@ export interface Book {
   subtitle?: string
   author?: string
   /**
-   * Relative path from /public (e.g. "/images/books/book-1.svg" or "/images/books/book-1.jpg")
-   * Replace this path when uploading real book cover images.
+   * Relative path from /public (e.g. "/images/books/zaynab.webp")
    */
   cover: string
   /** Fallback accent palette used for spine/glow styling */
@@ -20,7 +34,9 @@ export interface Book {
   description: string
   /** Short primary message or opening quote */
   message: string
-  /** Optional multi-page content for the Book Opening reader */
+  /** Structured real historical & biographical data shown when the book opens */
+  biography: BookBiography
+  /** Optional multi-page content for compatibility */
   pages: readonly BookPage[]
   /** True for Book 1 which has already been delivered */
   delivered: boolean

@@ -22,7 +22,7 @@
 
 @layer base {
   html {
-    background-color: #160708;
+    background-color: #060E1C;
     color: #FFFFFF;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -32,7 +32,7 @@
   }
 
   body {
-    background-color: #160708;
+    background-color: #060E1C;
     color: #FFFFFF;
     min-height: 100dvh;
     overflow-x: clip;
@@ -46,7 +46,7 @@
   }
 
   ::selection {
-    background-color: rgba(247, 48, 40, 0.35);
+    background-color: rgba(232, 184, 104, 0.35);
     color: #FFFFFF;
   }
 }
@@ -396,6 +396,58 @@
 
 .animate-lantern-glow {
   animation: lanternFlicker 3.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Open Book Spread — Realistic 3D Page Turn & Warm Gilded Parchment
+   ========================================================================== */
+.book-open-perspective {
+  perspective: 2100px;
+  perspective-origin: 50% 46%;
+}
+
+.book-parchment-gold {
+  background:
+    radial-gradient(ellipse 80% 60% at 24% 16%, #FFFDF8 0%, #FBF4E4 52%, #F1E2C4 100%);
+  box-shadow:
+    inset 0 0 42px rgba(176, 122, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 28px 70px -14px rgba(3, 8, 18, 0.88),
+    0 0 46px rgba(232, 178, 86, 0.22);
+}
+
+.book-gutter-shadow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(116, 74, 24, 0.06) 28%,
+    rgba(66, 38, 12, 0.24) 49%,
+    rgba(255, 250, 238, 0.35) 50.5%,
+    rgba(66, 38, 12, 0.16) 53%,
+    rgba(116, 74, 24, 0.04) 74%,
+    transparent 100%
+  );
+}
+
+.book-page-stack-right {
+  box-shadow:
+    3px 0 0 #EAD9B8,
+    5px 0 0 #D8C094,
+    7px 0 0 #EFE0C3,
+    9px 0 0 #C9AC78,
+    12px 10px 24px rgba(3, 8, 18, 0.55);
+}
+
+.book-gold-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.book-gold-scroll::-webkit-scrollbar-track {
+  background: rgba(186, 134, 56, 0.1);
+  border-radius: 999px;
+}
+.book-gold-scroll::-webkit-scrollbar-thumb {
+  background: rgba(186, 134, 56, 0.45);
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
