@@ -233,20 +233,8 @@ const handleSubmit = () => {
         <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#D4AF37]/50" />
       </div>
 
-      <!-- Poetic Opening Copy -->
-      <h1
-        class="welcome-reveal font-editorial text-[26px] leading-[1.2] font-medium text-[#F4E9D5] sm:text-[32px]"
-      >
-        Har bir hikoyaning o'z boshlanishi bor...
-      </h1>
+    
 
-      <p
-        class="welcome-reveal mt-2 mb-5 text-[14px] leading-relaxed text-[#B9A68C] sm:text-[15px]"
-      >
-        Avval siz bilan tanishsak.
-      </p>
-
-      <!-- Name Form -->
       <form
         class="welcome-reveal space-y-4"
         novalidate
