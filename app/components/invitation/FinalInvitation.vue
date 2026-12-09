@@ -35,8 +35,84 @@ const yandexMapHref = computed(() => {
 })
 
 let revealCtx: gsap.Context | null = null
+const celebrationTimers: ReturnType<typeof setTimeout>[] = []
+
+const CELEBRATION_COLORS = ['#F73028', '#FFD166', '#FFFFFF', '#FF9E9A', '#FFF0C4']
+
+const launchCelebration = async () => {
+  if (!import.meta.client) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  try {
+    const { confetti } = await import('@tsparticles/confetti')
+
+    // Wave 1: Center festive burst
+    void confetti('nurdan-celebration', {
+      particleCount: 70,
+      spread: 75,
+      startVelocity: 38,
+      gravity: 0.85,
+      scalar: 1.05,
+      position: { x: 50, y: 42 },
+      colors: CELEBRATION_COLORS,
+      shapes: ['circle', 'square', 'star', 'heart'],
+      disableForReducedMotion: true,
+      zIndex: 60,
+    })
+
+    // Wave 2: Twin side cannons
+    celebrationTimers.push(
+      setTimeout(() => {
+        void confetti('nurdan-celebration', {
+          particleCount: 40,
+          angle: 62,
+          spread: 58,
+          startVelocity: 42,
+          position: { x: 8, y: 65 },
+          colors: CELEBRATION_COLORS,
+          shapes: ['circle', 'square', 'star', 'heart'],
+          disableForReducedMotion: true,
+          zIndex: 60,
+        })
+        void confetti('nurdan-celebration', {
+          particleCount: 40,
+          angle: 118,
+          spread: 58,
+          startVelocity: 42,
+          position: { x: 92, y: 65 },
+          colors: CELEBRATION_COLORS,
+          shapes: ['circle', 'square', 'star', 'heart'],
+          disableForReducedMotion: true,
+          zIndex: 60,
+        })
+      }, 340),
+    )
+
+    // Wave 3: Soft congratulatory star & heart shower
+    celebrationTimers.push(
+      setTimeout(() => {
+        void confetti('nurdan-celebration', {
+          particleCount: 45,
+          spread: 110,
+          startVelocity: 24,
+          gravity: 0.65,
+          scalar: 0.95,
+          position: { x: 50, y: 22 },
+          colors: ['#FFD166', '#FFFFFF', '#F73028', '#FF9E9A'],
+          shapes: ['star', 'heart', 'circle'],
+          disableForReducedMotion: true,
+          zIndex: 60,
+        })
+      }, 820),
+    )
+  } catch {
+    // Gracefully skip if canvas cannot initialize
+  }
+}
 
 onMounted(() => {
+  void launchCelebration()
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !cardRef.value) return
 
   revealCtx = gsap.context(() => {
@@ -69,6 +145,10 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   revealCtx?.revert()
+  for (const timer of celebrationTimers) {
+    clearTimeout(timer)
+  }
+  celebrationTimers.length = 0
 })
 </script>
 
@@ -91,14 +171,17 @@ onBeforeUnmount(() => {
         aria-hidden="true"
       />
 
-      <!-- Top Crimson Wax Seal Emblem -->
+      <!-- Top Crimson Wax Seal Emblem (tappable for extra celebration burst!) -->
       <div class="relative z-10 flex flex-col items-center text-center">
-        <div
+        <button
           ref="sealRef"
-          class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#FF9B96] bg-gradient-to-br from-[#FF4C44] via-[#F73028] to-[#B81A14] text-white shadow-[0_10px_26px_rgba(247,48,40,0.45)]"
+          type="button"
+          aria-label="Tabrik konfettisini qayta yoqish"
+          class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#FF9B96] bg-gradient-to-br from-[#FF4C44] via-[#F73028] to-[#B81A14] text-white shadow-[0_10px_26px_rgba(247,48,40,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+          @click="launchCelebration"
         >
           <Sparkles class="h-7 w-7" aria-hidden="true" />
-        </div>
+        </button>
 
         <p class="mt-4 text-[11px] font-semibold tracking-[0.26em] text-[#C81E17] uppercase">
           Nurdan Damla · Rasmiy Taklifnoma

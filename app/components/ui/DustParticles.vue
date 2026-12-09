@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Container, ISourceOptions } from '@tsparticles/engine'
+
 interface Props {
   density?: 'subtle' | 'normal' | 'rich'
 }
@@ -7,72 +9,92 @@ const props = withDefaults(defineProps<Props>(), {
   density: 'normal',
 })
 
-interface Snowflake {
-  id: number
-  left: string
-  size: string
-  opacity: number
-  duration: string
-  delay: string
-  sway: string
-  swayEnd: string
-  blur: string
-}
+const containerId = 'nurdan-snow-particles'
+let snowContainer: Container | undefined
 
-const count = computed(() => {
-  if (props.density === 'subtle') return 26
-  if (props.density === 'rich') return 52
-  return 40
+const particleCount = computed(() => {
+  if (props.density === 'subtle') return 42
+  if (props.density === 'rich') return 88
+  return 64
 })
 
-// Deterministic multi-depth snowfall (distant soft flakes + crisp foreground flakes)
-const snowflakes = computed<Snowflake[]>(() => {
-  const items: Snowflake[] = []
-  for (let i = 0; i < count.value; i++) {
-    const seed = (i + 1) * 43
-    const layer = i % 3 // 0 = far, 1 = mid, 2 = near
-    const left = ((seed * 23) % 98) + 1
+onMounted(async () => {
+  if (!import.meta.client) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const size =
-      layer === 0
-        ? 2.2 + ((seed * 3) % 14) / 10
-        : layer === 1
-          ? 3.6 + ((seed * 5) % 20) / 10
-          : 5.2 + ((seed * 7) % 24) / 10
+  const [{ tsParticles }, { loadSlim }, { confetti }] = await Promise.all([
+    import('@tsparticles/engine'),
+    import('@tsparticles/slim'),
+    import('@tsparticles/confetti'),
+  ])
 
-    const opacity =
-      layer === 0
-        ? 0.32 + ((seed * 7) % 20) / 100
-        : layer === 1
-          ? 0.55 + ((seed * 9) % 25) / 100
-          : 0.78 + ((seed * 11) % 20) / 100
+  await Promise.all([loadSlim(tsParticles), confetti.init()])
 
-    const duration =
-      layer === 0
-        ? 14 + (seed % 7)
-        : layer === 1
-          ? 10 + (seed % 5)
-          : 7.5 + (seed % 4)
-
-    const delay = -((seed * 1.7) % duration)
-    const dir = seed % 2 === 0 ? 1 : -1
-    const sway = dir * (16 + (seed % 26))
-    const swayEnd = -dir * (8 + (seed % 18))
-    const blur = layer === 0 ? '1px' : layer === 2 ? '0.4px' : '0px'
-
-    items.push({
-      id: i,
-      left: `${left}%`,
-      size: `${size.toFixed(1)}px`,
-      opacity: Number(opacity.toFixed(2)),
-      duration: `${duration.toFixed(1)}s`,
-      delay: `${delay.toFixed(1)}s`,
-      sway: `${sway}px`,
-      swayEnd: `${swayEnd}px`,
-      blur,
-    })
+  const options: ISourceOptions = {
+    fullScreen: { enable: false },
+    fpsLimit: 60,
+    detectRetina: true,
+    background: { color: 'transparent' },
+    interactivity: {
+      events: {
+        onClick: { enable: false },
+        onHover: { enable: false },
+      },
+    },
+    particles: {
+      number: {
+        value: particleCount.value,
+        density: {
+          enable: true,
+          width: 800,
+          height: 800,
+        },
+      },
+      color: {
+        value: ['#FFFFFF', '#FFF2F1', '#FFDAD8'],
+      },
+      shape: {
+        type: 'circle',
+      },
+      opacity: {
+        value: { min: 0.25, max: 0.88 },
+        animation: {
+          enable: true,
+          speed: 0.7,
+          sync: false,
+        },
+      },
+      size: {
+        value: { min: 1.5, max: 5 },
+      },
+      move: {
+        enable: true,
+        direction: 'bottom',
+        speed: { min: 0.8, max: 2.5 },
+        random: true,
+        straight: false,
+        drift: { min: -0.6, max: 0.6 },
+        outModes: {
+          default: 'out',
+        },
+      },
+      wobble: {
+        enable: true,
+        distance: 10,
+        speed: { min: -4, max: 4 },
+      },
+    },
   }
-  return items
+
+  snowContainer = await tsParticles.load({
+    id: containerId,
+    options,
+  })
+})
+
+onBeforeUnmount(() => {
+  snowContainer?.destroy()
+  snowContainer = undefined
 })
 </script>
 
@@ -91,27 +113,10 @@ const snowflakes = computed<Snowflake[]>(() => {
     />
   </div>
 
-  <!-- Gentle layered falling snow across the entire viewport -->
+  <!-- tsParticles Snowfall Layer -->
   <div
+    :id="containerId"
     class="pointer-events-none fixed inset-0 z-20 overflow-hidden"
     aria-hidden="true"
-  >
-    <span
-      v-for="flake in snowflakes"
-      :key="flake.id"
-      class="snowflake absolute top-0 rounded-full bg-white"
-      :style="{
-        left: flake.left,
-        width: flake.size,
-        height: flake.size,
-        filter: flake.blur !== '0px' ? `blur(${flake.blur})` : undefined,
-        boxShadow: '0 0 8px rgba(255, 255, 255, 0.72)',
-        '--snow-opacity': String(flake.opacity),
-        '--snow-duration': flake.duration,
-        '--snow-delay': flake.delay,
-        '--snow-sway': flake.sway,
-        '--snow-sway-end': flake.swayEnd,
-      }"
-    />
-  </div>
+  />
 </template>
