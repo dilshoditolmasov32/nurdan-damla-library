@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Gift, Sparkles } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, Gift, Sparkles } from 'lucide-vue-next'
 import type { Book } from '~/types/book'
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
   visitorName: string
 }
 
-const props = defineProps<Props>()
+defineProps<Props>()
 
 const emit = defineEmits<{
   back: []
@@ -24,16 +24,6 @@ const turningLeafRef = ref<HTMLElement | null>(null)
 const pageShadowSweepRef = ref<HTMLElement | null>(null)
 
 let openTl: gsap.core.Timeline | null = null
-
-const romanOrder = computed(() => {
-  const numerals = ['I', 'II', 'III', 'IV', 'V']
-  return numerals[props.book.order - 1] ?? String(props.book.order)
-})
-
-const badgeLabel = computed(() => {
-  const raw = props.book.deliveredLabel || 'Yetkazilgan'
-  return raw.replace(/\s*✓$/, '').trim()
-})
 
 onMounted(() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -201,7 +191,7 @@ const handleTakeBook = () => {
          ===================================================================== -->
     <div
       ref="bookShellRef"
-      class="book-open-perspective relative z-10 mx-auto w-full max-w-[460px] lg:max-w-[980px]"
+      class="book-open-perspective relative z-10 mx-auto w-full max-w-[460px] lg:max-w-[920px]"
     >
       <!-- Subtle Dark-Walnut & Gold Hardcover Outer Rim Behind Pages -->
       <div
@@ -237,111 +227,59 @@ const handleTakeBook = () => {
             aria-hidden="true"
           />
 
-          <!-- TWO-PAGE SPREAD GRID (1 column mobile, authentic 2-page open book desktop) -->
-          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2">
-            <!-- ==================== LEFT PAGE: PORTRAIT & REAL HISTORICAL FACTS ==================== -->
+          <!-- TWO-PAGE SPREAD GRID (1 column mobile, balanced 2-page open book desktop) -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 lg:items-center">
+            <!-- ==================== LEFT PAGE: COVER & FIGURE IDENTITY ==================== -->
             <div
-              class="flex flex-col justify-between p-5 sm:p-7 lg:p-9 lg:pr-10"
+              class="flex flex-col justify-center p-5 pb-3 sm:p-7 sm:pb-4 lg:items-center lg:p-10 lg:pr-12 lg:text-center"
             >
-              <div>
-                <!-- Book Edition Pill & Delivered Status -->
-                <div class="book-reveal-item flex flex-wrap items-center justify-between gap-2">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.18em] text-[#9A6620] uppercase">
-                    <BookOpen class="h-3.5 w-3.5 text-[#B67A28]" aria-hidden="true" />
-                    <span>{{ romanOrder }} kitob · {{ book.subtitle }}</span>
-                  </span>
-
-                  <span
-                    v-if="book.delivered"
-                    class="inline-flex items-center gap-1 rounded-full border border-[#2D8D3D]/35 bg-[#2D8D3D]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E6B2C]"
-                  >
-                    <CheckCircle2 class="h-3 w-3" aria-hidden="true" />
-                    <span>{{ badgeLabel }}</span>
-                  </span>
+              <div class="book-reveal-item flex items-start gap-4 lg:flex-col lg:items-center lg:gap-4">
+                <div
+                  class="relative h-[96px] w-[72px] shrink-0 overflow-hidden rounded-lg border border-[#C89444]/65 bg-[#FBF6EC] shadow-[0_10px_22px_rgba(38,24,14,0.25)] sm:h-[112px] sm:w-[84px] lg:h-[215px] lg:w-[162px] lg:rounded-xl"
+                >
+                  <img
+                    :src="book.cover"
+                    :alt="book.title"
+                    class="h-full w-full scale-[1.22] object-cover object-[51%_48%]"
+                  />
                 </div>
 
-                <!-- Hero Figure Header with Framed Cover Thumbnail -->
-                <div class="book-reveal-item mt-4 flex items-start gap-4">
-                  <div
-                    class="relative h-[96px] w-[72px] shrink-0 overflow-hidden rounded-lg border border-[#C89444]/65 bg-[#FBF6EC] shadow-[0_8px_18px_rgba(38,24,14,0.22)] sm:h-[112px] sm:w-[84px]"
-                  >
-                    <img
-                      :src="book.cover"
-                      :alt="book.title"
-                      class="h-full w-full scale-[1.22] object-cover object-[51%_48%]"
-                    />
-                  </div>
-
-                  <div class="min-w-0 flex-1">
-                    <h1 class="font-editorial text-[26px] leading-[1.12] font-bold text-[#1F1209] sm:text-[31px]">
-                      {{ book.title }}
-                    </h1>
-                    <p class="mt-1 text-[13px] font-semibold text-[#7A4D18] sm:text-[13.5px]">
-                      {{ book.biography.fullName }}
-                    </p>
-                    <p class="mt-1 text-[12px] leading-snug text-[#6A4C32]">
-                      {{ book.biography.era }}
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Ornate Gold Divider -->
-                <div class="book-reveal-item my-4 flex items-center gap-2.5" aria-hidden="true">
-                  <span class="h-px flex-1 bg-gradient-to-r from-[#C89444]/55 to-transparent" />
-                  <Sparkles class="h-3.5 w-3.5 text-[#B67A28]" />
-                  <span class="h-px flex-1 bg-gradient-to-l from-[#C89444]/55 to-transparent" />
-                </div>
-
-                <!-- Structured Real Historical Facts Cards -->
-                <dl class="book-reveal-item space-y-2.5">
-                  <div
-                    v-for="fact in book.biography.facts"
-                    :key="fact.label"
-                    class="rounded-xl border border-[#CFA058]/35 bg-[#FFFDF8]/78 px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
-                  >
-                    <dt class="text-[10.5px] font-bold tracking-[0.14em] text-[#9A6620] uppercase">
-                      {{ fact.label }}
-                    </dt>
-                    <dd class="mt-0.5 text-[13.5px] leading-snug font-medium text-[#2A1B10]">
-                      {{ fact.value }}
-                    </dd>
-                  </div>
-                </dl>
-
-                <!-- Key Real Historical Highlights -->
-                <div class="book-reveal-item mt-4">
-                  <h2 class="text-[11px] font-bold tracking-[0.16em] text-[#9A6620] uppercase">
-                    Tarixiy muhim ma’lumotlar
-                  </h2>
-                  <ul class="mt-2.5 space-y-2">
-                    <li
-                      v-for="(item, idx) in book.biography.highlights"
-                      :key="idx"
-                      class="flex items-start gap-2.5 text-[13px] leading-[1.58] text-[#3B2617] sm:text-[13.5px]"
-                    >
-                      <span
-                        class="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#C28430]"
-                        aria-hidden="true"
-                      />
-                      <span>{{ item }}</span>
-                    </li>
-                  </ul>
+                <div class="min-w-0 flex-1 lg:flex-initial">
+                  <h1 class="font-editorial text-[26px] leading-[1.12] font-bold text-[#1F1209] sm:text-[31px] lg:text-[34px]">
+                    {{ book.title }}
+                  </h1>
+                  <p class="mt-1 text-[13px] font-semibold text-[#7A4D18] sm:text-[14px]">
+                    {{ book.biography.fullName }}
+                  </p>
+                  <p class="mt-1 text-[12px] leading-snug text-[#6A4C32] sm:text-[12.5px]">
+                    {{ book.biography.era }}
+                  </p>
                 </div>
               </div>
 
-              <!-- Left Page Subtle Footnote (Desktop) -->
-              <div class="book-reveal-item hidden lg:flex mt-5 items-center justify-between border-t border-[#CFA058]/30 pt-3 text-[11.5px] text-[#8A6136]">
-                <span class="font-editorial italic text-[13px]">{{ book.biography.epithet }}</span>
-                <span class="tabular-nums font-semibold">1</span>
+              <!-- Ornate Gold Divider -->
+              <div
+                class="book-reveal-item mt-4 flex w-full items-center gap-2.5 lg:my-5 lg:max-w-[260px]"
+                aria-hidden="true"
+              >
+                <span class="h-px flex-1 bg-gradient-to-r from-[#C89444]/55 to-transparent" />
+                <Sparkles class="h-3.5 w-3.5 text-[#B67A28]" />
+                <span class="h-px flex-1 bg-gradient-to-l from-[#C89444]/55 to-transparent" />
               </div>
+
+              <!-- Desktop Left-Page Quote -->
+              <blockquote
+                class="book-reveal-item hidden lg:block rounded-xl border-l-[3px] border-[#C68A35] bg-gradient-to-r from-[#F3E1BD]/72 to-[#FAF1DC]/45 px-4 py-3 text-left font-editorial text-[16px] leading-snug italic text-[#38210E]"
+              >
+                {{ book.biography.legacyQuote }}
+              </blockquote>
             </div>
 
-            <!-- ==================== RIGHT PAGE: BIOGRAPHICAL STORY & QUOTE ==================== -->
+            <!-- ==================== RIGHT PAGE: BIOGRAPHICAL STORY ==================== -->
             <div
-              class="flex flex-col justify-between border-t border-[#CFA058]/30 p-5 pt-4 sm:p-7 sm:pt-5 lg:border-t-0 lg:p-9 lg:pl-10"
+              class="flex flex-col justify-center p-5 pt-2 sm:p-7 sm:pt-3 lg:p-10 lg:pl-12"
             >
-              <div class="book-gold-scroll lg:max-h-[455px] lg:overflow-y-auto lg:pr-1.5">
-                <!-- Right Page Heading with Golden Laurel Accent -->
+              <div class="book-gold-scroll lg:max-h-[450px] lg:overflow-y-auto lg:pr-1.5">
                 <div class="book-reveal-item flex items-center gap-2">
                   <span class="h-1.5 w-1.5 rotate-45 bg-[#C28430]" aria-hidden="true" />
                   <h2 class="font-editorial text-[21px] font-semibold text-[#1F1209] sm:text-[23px]">
@@ -349,38 +287,18 @@ const handleTakeBook = () => {
                   </h2>
                 </div>
 
-                <!-- Authentic Multi-Paragraph Historical Biography -->
                 <div class="book-reveal-item mt-3 space-y-3 text-[14.2px] leading-[1.74] text-[#332013] sm:text-[14.8px]">
                   <p v-for="(paragraph, pIdx) in book.biography.story" :key="pIdx">
                     {{ paragraph }}
                   </p>
                 </div>
 
-                <!-- Memorable Historical Quote -->
+                <!-- Mobile Quote right below story -->
                 <blockquote
-                  class="book-reveal-item mt-4 rounded-xl border-l-[3px] border-[#C68A35] bg-gradient-to-r from-[#F3E1BD]/72 to-[#FAF1DC]/45 px-4 py-3 font-editorial text-[15.5px] leading-snug italic text-[#38210E] sm:text-[16.5px]"
+                  class="book-reveal-item lg:hidden mt-4 rounded-xl border-l-[3px] border-[#C68A35] bg-gradient-to-r from-[#F3E1BD]/72 to-[#FAF1DC]/45 px-4 py-3 font-editorial text-[15.5px] leading-snug italic text-[#38210E] sm:text-[16.5px]"
                 >
                   {{ book.biography.legacyQuote }}
                 </blockquote>
-
-                <!-- Personalized Reader Note -->
-                <p
-                  class="book-reveal-item mt-4 rounded-xl border border-[#CFA058]/35 bg-[#FFFDF8]/72 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#5C3D20]"
-                >
-                  Aziz <strong class="font-semibold text-[#26160B]">{{ visitorName }}</strong>,
-                  <template v-if="book.delivered">
-                    ushbu birinchi kitob allaqachon sizga yetkazilgan. To‘plamning qolgan durdonalarini olish uchun quyidagi tugmani bosing.
-                  </template>
-                  <template v-else>
-                    ushbu kitobni qo‘lga kiritish va olib ketish vaqtini belgilash uchun quyidagi <strong>«Kitobni olish»</strong> tugmasini bosing.
-                  </template>
-                </p>
-              </div>
-
-              <!-- Right Page Footer -->
-              <div class="book-reveal-item mt-5 flex items-center justify-between border-t border-[#CFA058]/30 pt-3 text-[11.5px] text-[#8A6136]">
-                <span class="font-editorial italic text-[13px]">Nurdan Damla · 5 talik to‘plam</span>
-                <span class="hidden lg:inline tabular-nums font-semibold">2</span>
               </div>
             </div>
           </div>
@@ -401,16 +319,35 @@ const handleTakeBook = () => {
           aria-hidden="true"
           class="pointer-events-none absolute inset-1.5 z-40 origin-left rounded-[16px] preserve-3d sm:inset-2.5 lg:left-1/2 lg:right-2.5"
         >
-          <!-- Front Face of Hardcover (Actual Book Cover) -->
+          <!-- Front Face of Hardcover (Luxury Framed Collector Cover — never crops or stretches!) -->
           <div
-            class="backface-hidden absolute inset-0 overflow-hidden rounded-[16px] border-2 border-[#E6BE78]/75 bg-[#FBF6EC] shadow-[0_24px_54px_rgba(0,0,0,0.8)]"
+            class="backface-hidden absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-[16px] border-2 border-[#E6BE78]/75 bg-gradient-to-br from-[#102240] via-[#0A162B] to-[#060E1C] p-6 shadow-[0_24px_54px_rgba(0,0,0,0.85)] sm:p-8"
           >
-            <img
-              :src="book.cover"
-              :alt="book.title"
-              class="h-full w-full scale-[1.18] object-cover object-[51%_48%]"
-            />
-            <div class="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/35 via-white/20 to-transparent" />
+            <!-- Left Book Spine Ridges & Gold Foil Binding Line -->
+            <div class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-black/55 via-[#E5BC7C]/15 to-transparent" />
+            <div class="pointer-events-none absolute inset-y-3 left-6 w-px bg-[#E5BC7C]/35" />
+            <!-- Inner Ornate Gold Cover Frame -->
+            <div class="pointer-events-none absolute inset-3 rounded-[11px] border border-[#E5BC7C]/35" />
+
+            <!-- Crisp Exact-Aspect Book Cover Artwork (zero cut-off on any mobile/desktop height) -->
+            <div
+              class="relative z-10 w-[72%] max-w-[235px] aspect-[3/4.08] overflow-hidden rounded-xl border border-[#FFE4A8]/75 bg-[#FBF6EC] shadow-[0_18px_38px_rgba(0,0,0,0.72),0_0_28px_rgba(235,184,96,0.28)]"
+            >
+              <img
+                :src="book.cover"
+                :alt="book.title"
+                class="h-full w-full scale-[1.22] object-cover object-[51%_48%]"
+              />
+              <div class="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/25 via-white/20 to-transparent" />
+            </div>
+
+            <!-- Subtle Gold Foil Title Caption on Cover -->
+            <p class="relative z-10 mt-5 font-editorial text-lg font-semibold tracking-wide text-[#F6D596]">
+              {{ book.title }}
+            </p>
+            <p class="relative z-10 mt-0.5 text-[11px] tracking-[0.22em] text-[#D8C29E]/80 uppercase">
+              Nurdan Damla
+            </p>
           </div>
 
           <!-- Back Face of Hardcover (Royal Navy & Gold Endpaper visible past 90deg) -->
@@ -428,7 +365,7 @@ const handleTakeBook = () => {
       </div>
 
       <!-- =====================================================================
-           ACTION CONTROLS BELOW OPEN BOOK (NO "Keyingi sahifa" — DIRECT "Kitobni olish")
+           ACTION CONTROLS BELOW OPEN BOOK
            ===================================================================== -->
       <div
         class="mt-6 flex w-full flex-col-reverse items-center justify-between gap-3 sm:flex-row sm:gap-4"
