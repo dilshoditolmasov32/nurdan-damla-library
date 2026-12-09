@@ -22,7 +22,6 @@ const {
   openBook,
   closeBook,
   openGoldenBookmark,
-  submitConsent,
   confirmPickupBooking,
 } = useLibrary()
 
@@ -56,18 +55,6 @@ const handleStartAudio = () => {
 const handleEnterLibrary = (name: string) => {
   saveVisitorName(name)
   goToStage('library')
-}
-
-const handleContinueFromBookmark = () => {
-  goToStage('consent')
-}
-
-const handleAcceptGift = async () => {
-  await submitConsent('accepted')
-}
-
-const handleDeclineGift = async () => {
-  await submitConsent('declined')
 }
 
 const handleConfirmBooking = async (payload: { date: string; time: string }) => {
@@ -122,29 +109,7 @@ const handleReschedule = async () => {
         @open-bookmark="openGoldenBookmark"
       />
 
-      <!-- SCREEN 4: SECRET GOLDEN BOOKMARK -->
-      <InvitationGoldenBookmark
-        v-else-if="stage === 'bookmark'"
-        key="bookmark"
-        @continue="handleContinueFromBookmark"
-        @back="goToStage('library')"
-      />
-
-      <!-- SCREEN 5: CONSENT / RESPONSE (Ask or Declined) -->
-      <InvitationConsentScreen
-        v-else-if="stage === 'consent' || stage === 'declined'"
-        :key="stage"
-        :mode="stage === 'declined' ? 'declined' : 'ask'"
-        :visitor-name="visitorName"
-        :loading="isLoading"
-        :error-message="errorMessage"
-        @accept="handleAcceptGift"
-        @decline="handleDeclineGift"
-        @reconsider="goToStage('consent')"
-        @back-to-library="goToStage('library')"
-      />
-
-      <!-- SCREEN 6: DATE AND TIME SELECTION -->
+      <!-- SCREEN 4: DATE AND TIME SELECTION -->
       <InvitationBookingScheduler
         v-else-if="stage === 'booking'"
         key="booking"
@@ -154,10 +119,10 @@ const handleReschedule = async () => {
         :initial-date="currentBooking?.selectedDate ?? null"
         :initial-time="currentBooking?.selectedTime ?? null"
         @confirm="handleConfirmBooking"
-        @back="goToStage('consent')"
+        @back="goToStage('library')"
       />
 
-      <!-- SCREEN 7: FINAL GOLDEN INVITATION -->
+      <!-- SCREEN 5: FINAL GOLDEN INVITATION -->
       <InvitationFinalInvitation
         v-else-if="stage === 'invitation' && currentBooking"
         key="invitation"

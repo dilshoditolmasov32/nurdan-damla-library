@@ -92,8 +92,9 @@ export function useLibrary() {
     goToStage('library')
   }
 
-  const openGoldenBookmark = (): void => {
-    goToStage('bookmark')
+  const openGoldenBookmark = async (): Promise<void> => {
+    await loadAvailability()
+    goToStage('booking')
   }
 
   const submitConsent = async (
