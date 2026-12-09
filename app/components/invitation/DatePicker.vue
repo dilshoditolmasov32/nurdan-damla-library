@@ -97,35 +97,59 @@ const calendarCells = computed<CalendarCell[]>(() => {
 </script>
 
 <template>
-  <div class="w-full">
-    <div class="mb-3 flex items-center justify-between">
-      <h2 class="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#ECC47E] uppercase">
-        <Calendar class="h-3.5 w-3.5 text-[#F0C274]" aria-hidden="true" />
+  <div class="flex h-full w-full flex-col">
+    <!-- Section Title -->
+    <div class="mb-2.5 flex items-center justify-between">
+      <h2 class="font-editorial flex items-center gap-2 text-[16px] font-medium text-[#F5D69B]">
+        <Calendar class="h-4 w-4 text-[#ECC278]" aria-hidden="true" />
         <span>Sanani tanlang</span>
       </h2>
     </div>
 
-    <div class="rounded-2xl border border-[#E5BC7C]/30 bg-[#081224]/90 p-3.5 sm:p-4">
+    <!-- Ornate Midnight-Gold Calendar Card -->
+    <div
+      class="relative flex flex-1 flex-col justify-between overflow-hidden rounded-2xl border border-[#DFB572]/45 bg-[#071122]/88 p-4 shadow-[inset_0_1px_0_rgba(255,235,190,0.08)]"
+    >
+      <!-- Subtle Golden Bottom Corner Filigree Accents -->
+      <svg
+        class="pointer-events-none absolute bottom-1 left-1 h-10 w-10 text-[#DFB572]/35"
+        viewBox="0 0 40 40"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M4 16 C4 30, 10 36, 24 36 M8 26 C12 31, 18 33, 28 33" stroke="currentColor" stroke-width="1" />
+        <circle cx="9" cy="31" r="1.5" fill="currentColor" />
+      </svg>
+      <svg
+        class="pointer-events-none absolute right-1 bottom-1 h-10 w-10 -scale-x-100 text-[#DFB572]/35"
+        viewBox="0 0 40 40"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path d="M4 16 C4 30, 10 36, 24 36 M8 26 C12 31, 18 33, 28 33" stroke="currentColor" stroke-width="1" />
+        <circle cx="9" cy="31" r="1.5" fill="currentColor" />
+      </svg>
+
       <!-- Month Navigation Header -->
-      <div class="mb-3 flex items-center justify-between">
+      <div class="relative z-10 mb-3 flex items-center justify-between">
         <button
           type="button"
           :disabled="!canGoPrevMonth"
           aria-label="Oldingi oy"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5BC7C]/40 bg-[#10203A] text-[#FCEBD0] transition-all hover:border-[#F8D89A] hover:bg-[#192F52] active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5BC7C]/60 bg-[#0D1A30] text-[#F6D699] transition-all hover:border-[#FFE5A8] hover:bg-[#172B4C] active:scale-95 disabled:pointer-events-none disabled:opacity-30 cursor-pointer"
           @click="prevMonth"
         >
           <ChevronLeft class="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <span class="font-editorial text-lg font-semibold text-[#FAF1E2]">
+        <span class="font-editorial text-[16.5px] font-semibold tracking-wide text-[#FAF1E2]">
           {{ monthTitle }}
         </span>
 
         <button
           type="button"
           aria-label="Keyingi oy"
-          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#E5BC7C]/40 bg-[#10203A] text-[#FCEBD0] transition-all hover:border-[#F8D89A] hover:bg-[#192F52] active:scale-95 cursor-pointer"
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5BC7C]/60 bg-[#0D1A30] text-[#F6D699] transition-all hover:border-[#FFE5A8] hover:bg-[#172B4C] active:scale-95 cursor-pointer"
           @click="nextMonth"
         >
           <ChevronRight class="h-4 w-4" aria-hidden="true" />
@@ -133,11 +157,11 @@ const calendarCells = computed<CalendarCell[]>(() => {
       </div>
 
       <!-- Weekday Labels -->
-      <div class="mb-1.5 grid grid-cols-7 text-center">
+      <div class="relative z-10 mb-1.5 grid grid-cols-7 text-center">
         <span
           v-for="wd in WEEKDAYS"
           :key="wd"
-          class="py-1 text-[11px] font-medium tracking-wide text-[#C2CEE0]"
+          class="py-1 text-[11px] font-medium tracking-wide text-[#C3CFE2]/80"
         >
           {{ wd }}
         </span>
@@ -147,10 +171,10 @@ const calendarCells = computed<CalendarCell[]>(() => {
       <div
         role="grid"
         aria-label="Oylik kalendar"
-        class="grid grid-cols-7 gap-1"
+        class="relative z-10 grid grid-cols-7 gap-y-1 gap-x-1"
       >
         <template v-for="cell in calendarCells" :key="cell.key">
-          <div v-if="cell.day === null" class="h-10" aria-hidden="true" />
+          <div v-if="cell.day === null" class="h-9" aria-hidden="true" />
 
           <button
             v-else
@@ -158,15 +182,15 @@ const calendarCells = computed<CalendarCell[]>(() => {
             :disabled="cell.isPast"
             :aria-pressed="modelValue === cell.iso"
             :aria-label="`${cell.day} ${monthTitle}`"
-            class="relative flex h-10 w-full items-center justify-center rounded-xl text-sm font-medium tabular-nums transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#F0C882]"
+            class="relative mx-auto flex h-9 w-9 items-center justify-center rounded-full text-[13.5px] font-medium tabular-nums transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#F2C677]"
             :class="[
               cell.isPast
-                ? 'cursor-not-allowed text-[#9FB0C8]/28'
+                ? 'cursor-not-allowed text-[#8FA2BF]/30'
                 : modelValue === cell.iso
-                  ? 'cursor-pointer border border-[#FFE7B0]/85 bg-gradient-to-br from-[#F2C677] via-[#CD8A3E] to-[#B06C28] font-bold text-white shadow-[0_6px_18px_rgba(232,172,76,0.45)] scale-[1.04]'
+                  ? 'cursor-pointer border border-[#FFE8B2]/90 bg-gradient-to-b from-[#FFE39E] via-[#E4A143] to-[#B86E1D] font-bold text-white shadow-[0_0_18px_rgba(244,180,78,0.62)] scale-[1.06]'
                   : cell.isToday
-                    ? 'cursor-pointer border border-[#E5BC7C]/70 bg-[#132440] text-[#FCEBD0] hover:bg-[#1C3358]'
-                    : 'cursor-pointer text-[#EAF0FA]/92 hover:bg-[#142542] active:scale-95',
+                    ? 'cursor-pointer border border-[#E5BC7C]/70 bg-[#10203A]/75 text-[#FCEBD0] hover:border-[#FFE3A4]'
+                    : 'cursor-pointer text-[#EEF3FA]/92 hover:bg-[#142644] active:scale-95',
             ]"
             @click="cell.iso && !cell.isPast && emit('update:modelValue', cell.iso)"
           >
