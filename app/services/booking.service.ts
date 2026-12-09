@@ -172,8 +172,8 @@ export const bookingService = {
   },
 
   /**
-   * Confirms a pickup date and time, checking against double-booked slots
-   * (mocked locally in v1; enforced by unique constraint in Supabase later).
+   * Confirms a pickup date and time chosen via the calendar and alarm-clock wheel.
+   * Prevents past dates and duplicate bookings for the exact same date & time slot.
    */
   async confirmBooking(params: {
     visitorName: string
@@ -181,17 +181,41 @@ export const bookingService = {
     selectedDate: string
     selectedTime: string
   }): Promise<Booking> {
-    const availability = await this.getAvailability()
-    const matchingDate = availability.find((item) => item.date === params.selectedDate)
-    const matchingSlot = matchingDate?.slots.find((slot) => slot.time === params.selectedTime)
+    const dateParts = params.selectedDate.split('-').map(Number)
+    if (dateParts.length !== 3 || dateParts.some(Number.isNaN)) {
+      throw new Error('Iltimos, to‘g‘ri sanani tanlang.')
+    }
+    const [y, m, d] = dateParts as [number, number, number]
+    const chosenDate = new Date(y, m - 1, d)
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
 
-    if (!matchingDate || !matchingSlot || !matchingSlot.available) {
+    if (chosenDate.getTime() < today.getTime()) {
+      throw new Error('O‘tgan sanani tanlab bo‘lmaydi. Iltimos, bugungi yoki kelgusi kunni tanlang.')
+    }
+
+    if (!/^\d{2}:\d{2}$/.test(params.selectedTime)) {
+      throw new Error('Iltimos, vaqtni to‘g‘ri tanlang.')
+    }
+
+    const existing = readPersistedBooking()
+    const localReserved = getLocalReservedSlots()
+    const dayBooked = new Set(localReserved[params.selectedDate] || [])
+
+    // Allow current user to re-select their own previously confirmed slot
+    if (
+      existing?.selectedDate === params.selectedDate &&
+      existing.selectedTime === params.selectedTime
+    ) {
+      dayBooked.delete(params.selectedTime)
+    }
+
+    if (dayBooked.has(params.selectedTime)) {
       throw new Error(
         'Kechirasiz, ushbu vaqt allaqachon band qilingan. Iltimos, boshqa vaqtni tanlang.',
       )
     }
 
-    const existing = readPersistedBooking()
     const now = new Date().toISOString()
 
     const confirmed: Booking = {

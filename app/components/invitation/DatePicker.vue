@@ -1,78 +1,179 @@
 <script setup lang="ts">
-import { Calendar } from 'lucide-vue-next'
-import type { DateAvailability } from '~/types/booking'
+import { Calendar, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { UZ_MONTHS, toISODateString } from '~/data/availability'
 
 interface Props {
-  dates: readonly DateAvailability[]
   modelValue: string | null
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 
-defineEmits<{
+const emit = defineEmits<{
   'update:modelValue': [date: string]
 }>()
 
-const getDayNumber = (isoDate: string): string => {
-  const parts = isoDate.split('-')
-  return String(Number(parts[2] || '1'))
+const WEEKDAYS = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'] as const
+
+const today = new Date()
+today.setHours(0, 0, 0, 0)
+const todayISO = toISODateString(today)
+
+const getInitialMonth = () => {
+  if (props.modelValue) {
+    const parts = props.modelValue.split('-').map(Number)
+    if (parts.length === 3 && !parts.some(Number.isNaN)) {
+      return { year: parts[0] as number, month: (parts[1] as number) - 1 }
+    }
+  }
+  return { year: today.getFullYear(), month: today.getMonth() }
 }
 
-const getShortMonth = (formattedDate: string): string => {
-  // formattedDate example: "12-Dekabr, 2026"
-  const afterDash = formattedDate.split('-')[1] || ''
-  return afterDash.split(',')[0]?.slice(0, 3) || ''
+const init = getInitialMonth()
+const viewYear = ref(init.year)
+const viewMonth = ref(init.month)
+
+const monthTitle = computed(() => `${UZ_MONTHS[viewMonth.value]} ${viewYear.value}`)
+
+const canGoPrevMonth = computed(() => {
+  return (
+    viewYear.value > today.getFullYear() ||
+    (viewYear.value === today.getFullYear() && viewMonth.value > today.getMonth())
+  )
+})
+
+const prevMonth = () => {
+  if (!canGoPrevMonth.value) return
+  if (viewMonth.value === 0) {
+    viewMonth.value = 11
+    viewYear.value -= 1
+  } else {
+    viewMonth.value -= 1
+  }
 }
+
+const nextMonth = () => {
+  if (viewMonth.value === 11) {
+    viewMonth.value = 0
+    viewYear.value += 1
+  } else {
+    viewMonth.value += 1
+  }
+}
+
+interface CalendarCell {
+  key: string
+  day: number | null
+  iso: string | null
+  isPast: boolean
+  isToday: boolean
+}
+
+const calendarCells = computed<CalendarCell[]>(() => {
+  const firstDay = new Date(viewYear.value, viewMonth.value, 1)
+  const daysInMonth = new Date(viewYear.value, viewMonth.value + 1, 0).getDate()
+  // Convert JS Sunday=0..Saturday=6 into Monday=0..Sunday=6
+  const leadingEmpty = (firstDay.getDay() + 6) % 7
+
+  const cells: CalendarCell[] = []
+  for (let i = 0; i < leadingEmpty; i++) {
+    cells.push({ key: `empty-${i}`, day: null, iso: null, isPast: true, isToday: false })
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(viewYear.value, viewMonth.value, d)
+    dateObj.setHours(0, 0, 0, 0)
+    const iso = toISODateString(dateObj)
+    cells.push({
+      key: iso,
+      day: d,
+      iso,
+      isPast: dateObj.getTime() < today.getTime(),
+      isToday: iso === todayISO,
+    })
+  }
+
+  return cells
+})
 </script>
 
 <template>
   <div class="w-full">
     <div class="mb-3 flex items-center justify-between">
-      <h2 class="flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-[#D4AF37] uppercase">
+      <h2 class="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#F0C97A] uppercase">
         <Calendar class="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Kunni tanlang</span>
+        <span>Sanani tanlang</span>
       </h2>
-      <span class="text-[11px] text-[#B9A68C]/75">
-        Yaqin kunlar
-      </span>
     </div>
 
-    <div
-      role="radiogroup"
-      aria-label="Olib ketish sanasi"
-      class="grid grid-cols-4 gap-2 sm:grid-cols-5"
-    >
-      <button
-        v-for="item in dates"
-        :key="item.date"
-        type="button"
-        role="radio"
-        :aria-checked="modelValue === item.date"
-        :disabled="!item.available"
-        :aria-label="`${item.formattedDate}${item.available ? '' : ' — Yopiq'}`"
-        class="flex min-h-[68px] flex-col items-center justify-center rounded-2xl border px-1.5 py-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
-        :class="[
-          !item.available
-            ? 'cursor-not-allowed border-white/8 bg-[#130E1F]/60 text-[#DDD4E8]/35 line-through'
-            : modelValue === item.date
-              ? 'cursor-pointer border-[#F0C97A] bg-gradient-to-b from-[#F0C97A]/30 to-[#E6A4B4]/20 text-white shadow-[0_0_18px_rgba(240,201,122,0.28)]'
-              : 'cursor-pointer border-[#F0C97A]/22 bg-[#231936]/80 text-white/95 hover:border-[#F0C97A]/65 hover:bg-[#2E2146] active:scale-95',
-        ]"
-        @click="item.available && $emit('update:modelValue', item.date)"
-      >
-        <span
-          class="text-[10px] font-medium uppercase tracking-wider"
-          :class="modelValue === item.date ? 'text-[#F3D578]' : 'text-[#B9A68C]'"
+    <div class="rounded-2xl border border-[#F0C97A]/25 bg-[#150F23]/90 p-3.5 sm:p-4">
+      <!-- Month Navigation Header -->
+      <div class="mb-3 flex items-center justify-between">
+        <button
+          type="button"
+          :disabled="!canGoPrevMonth"
+          aria-label="Oldingi oy"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#F0C97A]/25 bg-[#221836] text-white transition-all hover:border-[#F0C97A]/65 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+          @click="prevMonth"
         >
-          {{ item.dayLabel }}
+          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        <span class="font-editorial text-lg font-semibold text-white">
+          {{ monthTitle }}
         </span>
-        <span class="mt-0.5 font-editorial text-2xl leading-none font-semibold">
-          {{ getDayNumber(item.date) }}
+
+        <button
+          type="button"
+          aria-label="Keyingi oy"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-[#F0C97A]/25 bg-[#221836] text-white transition-all hover:border-[#F0C97A]/65 active:scale-95 cursor-pointer"
+          @click="nextMonth"
+        >
+          <ChevronRight class="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
+
+      <!-- Weekday Labels -->
+      <div class="mb-1.5 grid grid-cols-7 text-center">
+        <span
+          v-for="wd in WEEKDAYS"
+          :key="wd"
+          class="py-1 text-[11px] font-medium tracking-wide text-[#BFB2D1]"
+        >
+          {{ wd }}
         </span>
-        <span class="mt-0.5 text-[10px] text-[#B9A68C]/80">
-          {{ item.available ? getShortMonth(item.formattedDate) : 'Yopiq' }}
-        </span>
-      </button>
+      </div>
+
+      <!-- Days Grid -->
+      <div
+        role="grid"
+        aria-label="Oylik kalendar"
+        class="grid grid-cols-7 gap-1"
+      >
+        <template v-for="cell in calendarCells" :key="cell.key">
+          <div v-if="cell.day === null" class="h-10" aria-hidden="true" />
+
+          <button
+            v-else
+            type="button"
+            :disabled="cell.isPast"
+            :aria-pressed="modelValue === cell.iso"
+            :aria-label="`${cell.day} ${monthTitle}`"
+            class="relative flex h-10 w-full items-center justify-center rounded-xl text-sm font-medium tabular-nums transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#F0C97A]"
+            :class="[
+              cell.isPast
+                ? 'cursor-not-allowed text-[#DDD4E8]/25'
+                : modelValue === cell.iso
+                  ? 'cursor-pointer bg-gradient-to-br from-[#F3D28B] via-[#E8BA6A] to-[#E6A4B4] font-bold text-[#170F22] shadow-[0_6px_18px_rgba(240,201,122,0.35)] scale-[1.03]'
+                  : cell.isToday
+                    ? 'cursor-pointer border border-[#E6A4B4]/65 bg-[#251A3B] text-white hover:bg-[#31234D]'
+                    : 'cursor-pointer text-white/90 hover:bg-[#271C3D] active:scale-95',
+            ]"
+            @click="cell.iso && !cell.isPast && emit('update:modelValue', cell.iso)"
+          >
+            {{ cell.day }}
+          </button>
+        </template>
+      </div>
     </div>
   </div>
 </template>

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
 import { ArrowLeft, CheckCircle2, Sparkles } from 'lucide-vue-next'
+import { formatUzbekDate, toISODateString } from '~/data/availability'
 import type { DateAvailability } from '~/types/booking'
 
 interface Props {
-  availability: readonly DateAvailability[]
+  availability?: readonly DateAvailability[]
   loading?: boolean
   errorMessage?: string | null
   initialDate?: string | null
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  availability: () => [],
   loading: false,
   errorMessage: null,
   initialDate: null,
@@ -23,38 +25,23 @@ const emit = defineEmits<{
   back: []
 }>()
 
-const selectedDate = ref<string | null>(props.initialDate)
-const selectedTime = ref<string | null>(props.initialTime)
+const getDefaultDate = () => {
+  if (props.initialDate) return props.initialDate
+  const tomorrow = new Date()
+  tomorrow.setDate(tomorrow.getDate() + 1)
+  return toISODateString(tomorrow)
+}
+
+const selectedDate = ref<string | null>(getDefaultDate())
+const selectedTime = ref<string | null>(props.initialTime || '14:00')
 const wrapperRef = ref<HTMLElement | null>(null)
 
-// Auto-pick the first available date if none chosen yet
-watch(
-  () => props.availability,
-  (list) => {
-    if (!selectedDate.value && list.length > 0) {
-      const firstOpen = list.find((d) => d.available)
-      if (firstOpen) {
-        selectedDate.value = firstOpen.date
-      }
-    }
-  },
-  { immediate: true },
-)
-
-const activeDateObj = computed<DateAvailability | null>(() => {
-  if (!selectedDate.value) return null
-  return props.availability.find((d) => d.date === selectedDate.value) ?? null
-})
-
-// Reset time if newly chosen date doesn't have the previously selected slot available
-watch(selectedDate, () => {
-  if (!selectedTime.value || !activeDateObj.value) return
-  const matching = activeDateObj.value.slots.find(
-    (s) => s.time === selectedTime.value && s.available,
-  )
-  if (!matching) {
-    selectedTime.value = null
-  }
+const formattedSelectedDate = computed(() => {
+  if (!selectedDate.value) return ''
+  const parts = selectedDate.value.split('-').map(Number)
+  if (parts.length !== 3 || parts.some(Number.isNaN)) return selectedDate.value
+  const [year, month, day] = parts as [number, number, number]
+  return formatUzbekDate(new Date(year, month - 1, day))
 })
 
 const canConfirm = computed(() => Boolean(selectedDate.value && selectedTime.value))
@@ -63,8 +50,8 @@ onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !wrapperRef.value) return
   gsap.fromTo(
     wrapperRef.value,
-    { y: 20, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+    { y: 18, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
   )
 })
 
@@ -80,7 +67,7 @@ const handleConfirm = () => {
 <template>
   <section
     aria-label="Sana va vaqtni tanlash"
-    class="relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-4 py-16 sm:px-6"
+    class="relative z-10 flex min-h-[100dvh] w-full items-center justify-center px-4 py-10 sm:px-6"
   >
     <div
       ref="wrapperRef"
@@ -88,28 +75,22 @@ const handleConfirm = () => {
     >
       <!-- Header -->
       <header class="text-center">
-        <p class="text-[11px] font-medium tracking-[0.24em] text-[#D4AF37]/85 uppercase">
+        <p class="text-[11px] font-semibold tracking-[0.24em] text-[#F0C97A] uppercase">
           Olib ketish vaqti
         </p>
-        <h1 class="mt-2 font-editorial text-[27px] leading-[1.2] font-medium text-[#F4E9D5] sm:text-[31px]">
+        <h1 class="mt-2 font-editorial text-[26px] leading-[1.2] font-semibold text-white sm:text-[30px]">
           Buyurtmangizni qachon olib ketmoqchisiz?
         </h1>
       </header>
 
-      <!-- Date Picker -->
+      <!-- Full Monthly Calendar Date Picker -->
       <div class="mt-6">
-        <InvitationDatePicker
-          v-model="selectedDate"
-          :dates="availability"
-        />
+        <InvitationDatePicker v-model="selectedDate" />
       </div>
 
-      <!-- Time Slot Picker -->
-      <div v-if="activeDateObj" class="mt-6">
-        <InvitationTimeSlotPicker
-          v-model="selectedTime"
-          :slots="activeDateObj.slots"
-        />
+      <!-- Alarm-Clock Scroll Wheel Time Picker -->
+      <div class="mt-6">
+        <InvitationTimeSlotPicker v-model="selectedTime" />
       </div>
 
       <!-- Selected Summary Box -->
@@ -117,16 +98,16 @@ const handleConfirm = () => {
         class="mt-6 rounded-2xl border border-[#F0C97A]/28 bg-[#120D1E]/90 px-4 py-3.5"
         aria-live="polite"
       >
-        <div class="flex items-center justify-between gap-2 text-xs">
-          <span class="text-[#B9A68C]">Tanlangan vaqt:</span>
+        <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+          <span class="text-[#BFB2D1]">Tanlangan vaqt:</span>
           <span
-            v-if="activeDateObj && selectedTime"
-            class="inline-flex items-center gap-1.5 font-medium text-[#F3D578]"
+            v-if="selectedDate && selectedTime"
+            class="inline-flex items-center gap-1.5 font-semibold text-[#F7DFA5]"
           >
-            <CheckCircle2 class="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
-            <span>{{ activeDateObj.formattedDate }} · {{ selectedTime }}</span>
+            <CheckCircle2 class="h-4 w-4 text-[#F0C97A] shrink-0" aria-hidden="true" />
+            <span>{{ formattedSelectedDate }} · {{ selectedTime }}</span>
           </span>
-          <span v-else class="italic text-[#B9A68C]/65">
+          <span v-else class="italic text-[#BFB2D1]/65">
             Sana va vaqtni belgilang
           </span>
         </div>
@@ -136,7 +117,7 @@ const handleConfirm = () => {
       <p
         v-if="errorMessage"
         role="alert"
-        class="mt-4 rounded-xl border border-[#E8A598]/35 bg-[#3B1E1A]/65 px-3.5 py-2.5 text-center text-xs text-[#F2BEB4]"
+        class="mt-4 rounded-xl border border-[#E6A4B4]/40 bg-[#3B1A2A]/70 px-3.5 py-2.5 text-center text-xs text-[#FAD0DC]"
       >
         {{ errorMessage }}
       </p>
@@ -157,11 +138,11 @@ const handleConfirm = () => {
 
         <button
           type="button"
-          class="mx-auto flex min-h-[44px] items-center justify-center gap-1.5 px-4 text-xs text-[#B9A68C] transition-colors hover:text-[#F4E9D5] cursor-pointer"
+          class="mx-auto flex min-h-[44px] items-center justify-center gap-1.5 px-4 text-xs text-[#BFB2D1] transition-colors hover:text-white cursor-pointer"
           @click="$emit('back')"
         >
           <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Orqaga qaytish</span>
+          <span>Kutubxonaga qaytish</span>
         </button>
       </div>
     </div>
