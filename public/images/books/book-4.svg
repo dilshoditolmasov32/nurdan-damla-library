@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="400" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B1F1D"/>
+      <stop offset="55%" stop-color="#271413"/>
+      <stop offset="100%" stop-color="#170B0B"/>
+    </linearGradient>
+    <linearGradient id="gold4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4DFA1"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A7120"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="580" rx="8" fill="url(#bg4)"/>
+  <rect x="0" y="0" width="28" height="580" fill="#000" fill-opacity="0.38"/>
+  <line x1="28" y1="0" x2="28" y2="580" stroke="#D4AF37" stroke-opacity="0.2" stroke-width="1"/>
+  <rect x="44" y="28" width="328" height="524" rx="4" stroke="url(#gold4)" stroke-width="1.5" stroke-opacity="0.78"/>
+  <rect x="56" y="40" width="304" height="500" rx="2" stroke="url(#gold4)" stroke-width="0.7" stroke-opacity="0.4"/>
+  <text x="208" y="88" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="14" letter-spacing="6" opacity="0.85">TOM IV</text>
+  <!-- Vintage Wax Seal & Quill -->
+  <rect x="148" y="196" width="120" height="82" rx="4" stroke="url(#gold4)" stroke-width="1.3" fill="#D4AF37" fill-opacity="0.08"/>
+  <path d="M148 198 L208 242 L268 198" stroke="url(#gold4)" stroke-width="1.2" fill="none"/>
+  <circle cx="208" cy="242" r="15" fill="#271413" stroke="url(#gold4)" stroke-width="1.5"/>
+  <circle cx="208" cy="242" r="7" fill="url(#gold4)" opacity="0.75"/>
+  <path d="M236 168 Q210 184 198 214" stroke="url(#gold4)" stroke-width="1.3" opacity="0.75"/>
+  <text x="208" y="384" text-anchor="middle" fill="#F4E9D5" font-family="Georgia, serif" font-size="30" font-weight="600" letter-spacing="2">KUZGI</text>
+  <text x="208" y="422" text-anchor="middle" fill="url(#gold4)" font-family="Georgia, serif" font-size="28" font-weight="600" letter-spacing="2">MAKTUBLAR</text>
+  <line x1="150" y1="450" x2="266" y2="450" stroke="url(#gold4)" stroke-width="0.9" opacity="0.55"/>
+  <text x="208" y="482" text-anchor="middle" fill="#B9A68C" font-family="Georgia, serif" font-style="italic" font-size="14">Iliq xotiralar</text>
+</svg>

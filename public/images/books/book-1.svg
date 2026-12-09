@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 580" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="400" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#352418"/>
+      <stop offset="50%" stop-color="#22160F"/>
+      <stop offset="100%" stop-color="#140D09"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6E299"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#9A761E"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="580" rx="8" fill="url(#bg1)"/>
+  <rect width="400" height="580" rx="8" fill="url(#glow1)"/>
+  <!-- Spine shadow -->
+  <rect x="0" y="0" width="28" height="580" fill="#000" fill-opacity="0.35"/>
+  <line x1="28" y1="0" x2="28" y2="580" stroke="#D4AF37" stroke-opacity="0.22" stroke-width="1"/>
+  <!-- Ornate double border -->
+  <rect x="44" y="28" width="328" height="524" rx="4" stroke="url(#gold1)" stroke-width="1.5" stroke-opacity="0.8"/>
+  <rect x="54" y="38" width="308" height="504" rx="2" stroke="url(#gold1)" stroke-width="0.75" stroke-opacity="0.45"/>
+  <!-- Corner filigree -->
+  <path d="M54 62 Q78 62 78 38 M338 38 Q338 62 362 62 M54 518 Q78 518 78 542 M338 542 Q338 518 362 518" stroke="url(#gold1)" stroke-width="1.2" fill="none"/>
+  <!-- Roman numeral -->
+  <text x="208" y="88" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="14" letter-spacing="6" opacity="0.85">TOM I</text>
+  <!-- Center emblem: Drop of Light -->
+  <circle cx="208" cy="238" r="68" stroke="url(#gold1)" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.6"/>
+  <circle cx="208" cy="238" r="54" stroke="url(#gold1)" stroke-width="1.2" opacity="0.85"/>
+  <path d="M208 196 C224 222 234 236 234 252 C234 267 222 278 208 278 C194 278 182 267 182 252 C182 236 192 222 208 196 Z" stroke="url(#gold1)" stroke-width="1.6" fill="#D4AF37" fill-opacity="0.14"/>
+  <path d="M208 214 L212 246 L208 258 L204 246 Z" fill="url(#gold1)" opacity="0.85"/>
+  <!-- Rays -->
+  <g stroke="url(#gold1)" stroke-width="1" opacity="0.65">
+    <line x1="208" y1="158" x2="208" y2="174"/>
+    <line x1="208" y1="302" x2="208" y2="318"/>
+    <line x1="128" y1="238" x2="144" y2="238"/>
+    <line x1="272" y1="238" x2="288" y2="238"/>
+  </g>
+  <!-- Title -->
+  <text x="208" y="388" text-anchor="middle" fill="#F4E9D5" font-family="Georgia, serif" font-size="34" font-weight="600" letter-spacing="2">NURDAN</text>
+  <text x="208" y="428" text-anchor="middle" fill="url(#gold1)" font-family="Georgia, serif" font-size="34" font-weight="600" letter-spacing="3">DAMLA</text>
+  <line x1="148" y1="452" x2="268" y2="452" stroke="url(#gold1)" stroke-width="0.9" opacity="0.6"/>
+  <text x="208" y="482" text-anchor="middle" fill="#B9A68C" font-family="Georgia, serif" font-style="italic" font-size="14" letter-spacing="1">Qalbga tushgan ilk ziyo</text>
+</svg>
