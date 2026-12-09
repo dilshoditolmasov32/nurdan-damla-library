@@ -139,7 +139,7 @@ const handleSubmit = () => {
   <section
     ref="rootRef"
     aria-label="Kutubxonaga kirish"
-    class="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-5 py-10"
+    class="relative flex min-h-[100dvh] w-full items-center justify-center overflow-hidden px-5 py-16 sm:py-14"
   >
     <!-- Magical Vintage Library Double Doors Overlay (visible & animated on entry) -->
     <div
@@ -191,14 +191,14 @@ const handleSubmit = () => {
     <!-- Center Editorial Content -->
     <div
       ref="contentRef"
-      class="relative z-10 mx-auto w-full max-w-[390px] text-center"
+      class="relative z-10 mx-auto w-full max-w-[400px] text-center"
     >
-      <!-- Nurdan Damla Collection Emblem -->
-      <div class="welcome-reveal mx-auto mb-6 flex flex-col items-center">
+      <!-- Large Hero Collection Image -->
+      <div class="welcome-reveal mx-auto mb-5 flex flex-col items-center">
         <div
-          class="relative rounded-2xl border border-[#D4AF37]/50 bg-[#291D16]/80 p-1.5 shadow-[0_14px_34px_rgba(0,0,0,0.65),0_0_32px_rgba(212,175,55,0.22)]"
+          class="relative w-full max-w-[300px] sm:max-w-[340px] rounded-3xl border border-[#D4AF37]/55 bg-[#291D16]/85 p-2 shadow-[0_18px_44px_rgba(0,0,0,0.72),0_0_38px_rgba(212,175,55,0.22)]"
         >
-          <div class="relative h-32 w-36 overflow-hidden rounded-xl sm:h-36 sm:w-40">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
             <img
               src="/images/books/nurdan-damla-tuplami.webp"
               alt="Nurdan Damla kitoblar to‘plami"
@@ -207,37 +207,44 @@ const handleSubmit = () => {
               class="h-full w-full object-cover object-center"
             />
             <div
-              class="pointer-events-none absolute inset-0 rounded-xl shadow-[inset_0_0_20px_rgba(23,18,15,0.35)]"
+              class="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_24px_rgba(23,18,15,0.32)]"
               aria-hidden="true"
             />
           </div>
         </div>
         <span
-          class="mt-3.5 text-[11px] font-medium tracking-[0.28em] text-[#D4AF37]/85 uppercase"
+          class="mt-4 text-[11px] font-medium tracking-[0.28em] text-[#D4AF37] uppercase"
         >
-          Nurdan Damla
+          Nurdan Damla · 5 talik to‘plam
         </span>
+      </div>
+
+      <!-- Collection Description right below the image -->
+      <p
+        class="welcome-reveal mx-auto max-w-[360px] text-[13.5px] leading-[1.68] text-[#D8C8B0] sm:text-[14.5px]"
+      >
+        Turk adibasi Nurdan Damla qalamiga mansub eng mashhur kitoblar to‘plami — Islom tarixidagi mo‘tabar va ulug‘ ayollar hayotiga bag‘ishlangan 5 talik badiiy-biografik to‘plamdir. Ushbu kitoblarda tarixiy manbalarga tayangan holda buyuk siymolarning ruhiy dunyosi, oilaviy hayoti, sabri, iymoni va go‘zal axloqi ravon uslubda bayon etiladi.
+      </p>
+
+      <!-- Ornate Divider -->
+      <div class="welcome-reveal my-5 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#D4AF37]/50" />
+        <span class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/75" />
+        <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#D4AF37]/50" />
       </div>
 
       <!-- Poetic Opening Copy -->
       <h1
-        class="welcome-reveal font-editorial text-[30px] leading-[1.2] font-medium text-[#F4E9D5] sm:text-[36px]"
+        class="welcome-reveal font-editorial text-[26px] leading-[1.2] font-medium text-[#F4E9D5] sm:text-[32px]"
       >
         Har bir hikoyaning o'z boshlanishi bor...
       </h1>
 
       <p
-        class="welcome-reveal mt-3.5 text-[15px] leading-relaxed text-[#B9A68C] sm:text-base"
+        class="welcome-reveal mt-2 mb-5 text-[14px] leading-relaxed text-[#B9A68C] sm:text-[15px]"
       >
         Avval siz bilan tanishsak.
       </p>
-
-      <!-- Ornate Divider -->
-      <div class="welcome-reveal my-7 flex items-center justify-center gap-3" aria-hidden="true">
-        <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#D4AF37]/50" />
-        <span class="h-1.5 w-1.5 rotate-45 bg-[#D4AF37]/75" />
-        <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#D4AF37]/50" />
-      </div>
 
       <!-- Name Form -->
       <form
