@@ -3,138 +3,149 @@ import type { Book } from '~/types/book'
 /**
  * CENTRALIZED BOOK CONFIGURATION
  * ------------------------------
- * Replace `cover`, `title`, `description`, `message`, and `pages` here
- * whenever real book covers and texts are ready — no component edits required.
+ * Nurdan Damla — "Aziz musulmon ayollarimiz siratidan olingan ibratli hikoyalar to‘plami"
  *
- * Place real images inside `public/images/books/` and update the `cover` paths below.
+ * Book 1 (Hazrati Zaynab) is already delivered (`delivered: true`).
+ * Books 2–5 can be freely explored in any order.
  */
 export const BOOKS_CONFIG: Book[] = [
   {
-    id: 'book-1',
+    id: 'zaynab',
     order: 1,
-    title: 'Nurdan Damla',
-    subtitle: 'Birinchi bob — Qalbga tushgan ziyo',
-    author: 'Maxsus tuhfa',
-    cover: '/images/books/book-1.svg',
-    accentColor: '#D4AF37',
-    description: 'Bu hikoyaning ilk sahifasi allaqachon qo‘lingizda. Qalbingizga iliqlik olib kirgan birinchi tuhfa.',
+    title: 'Hazrati Zaynab',
+    subtitle: 'Sabr va vafo timsoli',
+    author: 'Nurdan Damla',
+    cover: '/images/books/zaynab.webp',
+    accentColor: '#2E7D32',
+    description:
+      'Sabr, sadoqat va qalb pokligi haqidagi ilk hikoya. Ushbu kitob allaqachon qo‘lingizga yetkazilgan.',
     message:
-      'Har bir katta hikoya birgina nur tomchisidan boshlanadi. Bu ilk kitob allaqachon sizga yetib borgan — endi esa navbatdagi sirli sahifalar sizni kutmoqda.',
+      'Sabr va vafo inson qalbini bezaydigan eng go‘zal javohirdir. Nurdan Damla to‘plamining ushbu birinchi kitobi allaqachon sizga yetib borgan — qolgan to‘rt durdona ham sizni kutmoqda.',
     pages: [
       {
         heading: 'Birinchi tuhfa haqida',
         content:
-          'Bu kitob siz uchun tanlangan besh hikoyaning birinchisi. U allaqachon qo‘lingizga yetkazilgan va kutubxonamizning eng qadrli xotirasi sifatida oltin muhr bilan belgilangan.',
-        footnote: 'I bob · Yetkazilgan tuhfa',
+          'Hazrati Zaynab roziyallohu anho hayoti — chinakam vafo, matonat va mehrning yorqin timsolidir. Ushbu kitob siz uchun tanlangan besh jildlik to‘plamning birinchi bo‘lagi sifatida allaqachon taqdim etilgan.',
+        footnote: 'I kitob · Yetkazilgan tuhfa',
       },
       {
-        heading: 'Sizga tilagimiz',
+        heading: 'Keyingi hikoyalar sizni kutmoqda',
         content:
-          'Har safar bu sahifalarni ochganingizda, o‘sha iliq lahzalar yodingizga tushsin. Qolgan to‘rt kitob orasidan istaganingizni bemalol ochib ko‘rishingiz mumkin.',
-        footnote: 'Nurdan Damla kutubxonasi',
+          'Qolgan to‘rt kitob — Hazrati Oisha, Hazrati Maryam, Hazrati Xadicha va Hazrati Fotima haqidagi asarlarni istagan tartibingizda ochib, ularning har biridagi shaxsiy satrlarni o‘qib chiqishingiz mumkin.',
+        footnote: 'Nurdan Damla to‘plami',
       },
     ],
     delivered: true,
     deliveredLabel: 'Yetkazilgan ✓',
   },
   {
-    id: 'book-2',
+    id: 'oisha',
     order: 2,
-    title: 'Sokin Tonglar Kitobi',
-    subtitle: 'Ikkinchi bob — Xotirjamlik nafasi',
-    author: 'Kutubxona kolleksiyasi',
-    cover: '/images/books/book-2.svg',
-    accentColor: '#C59B43',
-    description: 'Shovqinli kunlar orasida bir lahza to‘xtab, o‘zingiz bilan suhbatlashish uchun yozilgan satrlar.',
+    title: 'Hazrati Oisha',
+    subtitle: 'Ishqning suvrati',
+    author: 'Nurdan Damla',
+    cover: '/images/books/oisha.webp',
+    accentColor: '#E66B19',
+    description:
+      'Ilm, zakovat, samimiyat va yorqin qalb haqidagi ta’sirli sahifalar.',
     message:
-      'Ba’zan eng chiroyli javoblar sukunat ichida tug‘iladi. Sokin tonglar sizga yangi kuch va ilhom olib kelsin.',
+      'Ilmga chanqoqlik va go‘zal xulq qalbni hamisha yoritib turadi. Bu kitob sizga yangi ilhom va iliq tuyg‘ular olib kelsin.',
     pages: [
       {
-        heading: 'Sukunat sehri',
+        heading: 'Ishq va zakovat',
         content:
-          'Shoshqaloq dunyoda bir finjon issiq choy va ochiq kitobdan go‘zalroq panoh yo‘q. Bu sahifalar har bir kuningizga osoyishtalik va nafis ilhom olib kirish uchun tanlandi.',
-        footnote: 'II bob · 1-sahifa',
+          'Hazrati Oisha roziyallohu anho nafaqat go‘zal muhabbat, balki yuksak ilm, ziyraklik va dono maslahat timsoli bo‘lganlar. Har bir bob insonni o‘ylantiradigan va ruhlantiradigan voqealarga boy.',
+        footnote: 'II kitob · 1-sahifa',
       },
       {
-        heading: 'Qalbga eslatma',
+        heading: 'Sizga tilagimiz',
         content:
-          'O‘zingizga vaqt ajratishni unutmang. Siz yaratgan kichik odatlar bir kun kelib eng go‘zal hikoyangizga aylanadi.',
-        footnote: 'II bob · 2-sahifa',
+          'Hayotingizda doimo yorug‘ fikrlar, samimiy suhbatlar va qalbingizni quvontiradigan ilm-u hikmat hamroh bo‘lsin.',
+        footnote: 'II kitob · 2-sahifa',
       },
     ],
     delivered: false,
   },
   {
-    id: 'book-3',
+    id: 'maryam',
     order: 3,
-    title: 'Yulduzlar Xotirasi',
-    subtitle: 'Uchinchi bob — Orzular xaritasi',
-    author: 'Kutubxona kolleksiyasi',
-    cover: '/images/books/book-3.svg',
-    accentColor: '#B8892D',
-    description: 'Kechki osmon ostida tug‘ilgan orzular va ularni ro‘yobga chiqaradigan jasorat haqida.',
+    title: 'Hazrati Maryam',
+    subtitle: 'Ma’sumiyat durdonasi',
+    author: 'Nurdan Damla',
+    cover: '/images/books/maryam.webp',
+    accentColor: '#0E7696',
+    description:
+      'Poklik, sokinlik, tavakkul va ilohiy hikmatga to‘la ibratli qissa.',
     message:
-      'Yulduzlar faqat qorong‘u osmonda ko‘rinadi. Eng baland orzularingiz ham sizning ishonchingiz bilan porlaydi.',
+      'Sokin qalb va mustahkam ishonch har qanday sinovdan go‘zal o‘tishga kuch beradi. Bu sahifalar sizga xotirjamlik baxsh etsin.',
     pages: [
       {
-        heading: 'Orzular xaritasi',
+        heading: 'Poklik va sokinlik',
         content:
-          'Ba’zi kitoblar shunchaki o‘qilmaydi — ular yo‘l ko‘rsatadi. Bu asar sizga qalbingizdagi eng ezgu niyatlarni eslatib turish uchun tanlangan.',
-        footnote: 'III bob · 1-sahifa',
+          'Hazrati Maryam alayhissalom hayotlari — yuksak ma’sumiyat, ibodatdagi xotirjamlik va cheksiz tavakkul namunasi. Nurdan Damla bu qissani nihoyatda nafis va ta’sirli uslubda qalamga olgan.',
+        footnote: 'III kitob · 1-sahifa',
       },
       {
-        heading: 'Nafis qadamlar',
+        heading: 'Qalb xotirjamligi',
         content:
-          'Har bir ulkan manzil kichik, ammo samimiy qadamdan boshlanadi. Sizning yo‘lingiz doimo yorug‘ va barakali bo‘lsin.',
-        footnote: 'III bob · 2-sahifa',
+          'Shoshqaloq kunlar orasida bu kitobni qo‘lingizga olganingizda, qalbingizga sokinlik va iliq umid kirib kelsin.',
+        footnote: 'III kitob · 2-sahifa',
       },
     ],
     delivered: false,
   },
   {
-    id: 'book-4',
+    id: 'xadicha',
     order: 4,
-    title: 'Kuzgi Maktublar',
-    subtitle: 'To‘rtinchi bob — Iliq xotiralar',
-    author: 'Kutubxona kolleksiyasi',
-    cover: '/images/books/book-4.svg',
-    accentColor: '#A97136',
-    description: 'Sarg‘ish barglar shiviriga o‘xshash samimiy maktublar, mehr va shukronalik tuyg‘ulari.',
+    title: 'Hazrati Xadicha',
+    subtitle: 'Ishqqa atalgan umr',
+    author: 'Nurdan Damla',
+    cover: '/images/books/xadicha.webp',
+    accentColor: '#7B248A',
+    description:
+      'Oliyjanoblik, cheksiz qo‘llab-quvvatlash va sadoqatli muhabbat dostoni.',
     message:
-      'Inson qalbida qoladigan eng qimmatli narsa — bu samimiy so‘z va e’tibor. Bu satrlar sizga mehr bilan bitilgan.',
+      'Eng buyuk kuch — yaqinlariga ishonch va mehr bera oladigan oliyjanob qalbdir. Bu asar sizga o‘zgacha iliqlik ulashadi.',
     pages: [
       {
-        heading: 'Samimiy maktub',
+        heading: 'Sadoqat va oliyjanoblik',
         content:
-          'Vaqt o‘tadi, fasllar almashadi, lekin chin dildan berilgan tuhfa va iliq so‘zlar hech qachon eskirmaydi. Bu sahifalarda aynan shunday abadiy iliqlik mujassam.',
-        footnote: 'IV bob · Yagona sahifa',
+          'Hazrati Xadicha roziyallohu anho — eng og‘ir damlarda ham suyanchiq bo‘la olgan, mehr va donoligi bilan tarixda abadiy iz qoldirgan zot. Ularning hayoti har bir o‘quvchi qalbini larzaga soladi.',
+        footnote: 'IV kitob · 1-sahifa',
+      },
+      {
+        heading: 'Mehr va baraka',
+        content:
+          'Hayotingizda doimo sizni tushunadigan, qadrlaydigan va qalbingizga taskin beradigan insonlar ko‘p bo‘lsin.',
+        footnote: 'IV kitob · 2-sahifa',
       },
     ],
     delivered: false,
   },
   {
-    id: 'book-5',
+    id: 'fotima',
     order: 5,
-    title: 'Oltin Sahifa Siri',
-    subtitle: 'Beshinchi bob — Kutilmagan tuhfa',
-    author: 'Kutubxona kolleksiyasi',
-    cover: '/images/books/book-5.svg',
-    accentColor: '#DFBA52',
-    description: 'Kutubxonaning eng sirli kitobi — unda sizni kutayotgan haqiqiy sovg‘aga ishora yashiringan.',
+    title: 'Hazrati Fotima',
+    subtitle: 'Suyuklimiz gul g‘unchasi',
+    author: 'Nurdan Damla',
+    cover: '/images/books/fotima.webp',
+    accentColor: '#D62828',
+    description:
+      'Kamtarlik, mehr-oqibat va go‘zal tarbiya haqidagi to‘plamning yakuniy durdonasi.',
     message:
-      'Har bir kutubxonada faqat alohida mehmonlar uchun ochiladigan maxfiy sahifa bo‘ladi. Pastdagi oltin xatcho‘p sizni kutmoqda...',
+      'Kamtarlik va samimiy mehr qalbni guldek ochadi. To‘plamning barcha qolgan kitoblari siz uchun tayyorlab qo‘yilgan — oltin xatcho‘pni ochib ko‘ring.',
     pages: [
       {
-        heading: 'Kutubxonaning siri',
+        heading: 'Gulg‘uncha nafosati',
         content:
-          'Bu kitob siz uchun tayyorlangan maxsus syurprizning darakchisidir. Kutubxona javoniga qayting va sirli oltin xatcho‘pni ochib ko‘ring.',
-        footnote: 'V bob · 1-sahifa',
+          'Hazrati Fotima roziyallohu anho hayotlari — kamtarinlik, sabr, mehr-shafqat va pokiza odobning eng go‘zal timsolidir. Ushbu asar to‘plamga o‘zgacha fayz bag‘ishlaydi.',
+        footnote: 'V kitob · 1-sahifa',
       },
       {
-        heading: 'Oltin taklifnoma',
+        heading: 'Oltin xatcho‘p siri',
         content:
-          'Haqiqiy sovg‘angiz sizni kutmoqda. Oltin xatcho‘p orqali o‘zingizga qulay kun va vaqtni tanlashingiz mumkin.',
-        footnote: 'V bob · 2-sahifa',
+          'Qolgan to‘rt kitobdan iborat maxsus sovg‘angiz sizni kutmoqda. Quyidagi oltin xatcho‘p orqali buyurtmangizni olib ketish uchun qulay vaqtni tanlashingiz mumkin.',
+        footnote: 'V kitob · 2-sahifa',
       },
     ],
     delivered: false,

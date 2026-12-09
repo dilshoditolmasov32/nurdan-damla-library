@@ -8,3 +8,5 @@ dist
 .env
 *.log
 .DS_Store
+# Uncompressed source PNGs kept locally; optimized WebP copies are deployed
+public/images/books/*.png

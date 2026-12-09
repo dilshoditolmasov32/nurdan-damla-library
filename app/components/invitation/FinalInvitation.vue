@@ -113,6 +113,17 @@ onBeforeUnmount(() => {
           <span class="h-1.5 w-1.5 rotate-45 bg-[#B38728]" />
           <span class="h-px w-12 bg-[#9C762B]/45" />
         </div>
+
+        <!-- Nurdan Damla Collection Gift Box Preview -->
+        <div class="invite-detail mb-4 w-full overflow-hidden rounded-2xl border border-[#A67E26]/35 bg-[#DFC9A4]/40 shadow-[0_8px_20px_rgba(36,25,18,0.18)]">
+          <img
+            src="/images/books/nurdan-damla-tuplami.webp"
+            alt="Nurdan Damla kitoblar to‘plami"
+            loading="lazy"
+            decoding="async"
+            class="h-36 w-full object-cover object-center sm:h-40"
+          />
+        </div>
       </div>
 
       <!-- Booking Details Grid -->

@@ -226,7 +226,7 @@ const handleBack = () => {
 
           <!-- Optional shortcut to Secret Golden Bookmark on Book 5 -->
           <div
-            v-if="book.id === 'book-5' && currentPageIndex === totalPages - 1"
+            v-if="book.id === 'fotima' && currentPageIndex === totalPages - 1"
             class="mt-5"
           >
             <button
@@ -256,14 +256,13 @@ const handleBack = () => {
         v-show="!isCoverOpened"
         ref="coverFlapRef"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-20 origin-left overflow-hidden rounded-r-2xl rounded-l-[6px] bg-[#241912] shadow-2xl backface-hidden"
+        class="pointer-events-none absolute inset-0 z-20 origin-left overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#F2ECE2] shadow-2xl backface-hidden"
       >
         <img
           :src="book.cover"
           :alt="book.title"
           class="h-full w-full object-cover"
         />
-        <div class="book-spine-effect absolute inset-0" />
       </div>
     </div>
 
