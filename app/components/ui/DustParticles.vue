@@ -17,7 +17,7 @@ interface Particle {
   delay: string
   dx: string
   dy: string
-  isRose: boolean
+  isBright: boolean
 }
 
 const count = computed(() => {
@@ -49,7 +49,7 @@ const particles = computed<Particle[]>(() => {
       delay: `${delay}s`,
       dx: `${dx}px`,
       dy: `${dy}px`,
-      isRose: i % 3 === 0,
+      isBright: i % 3 === 0,
     })
   }
   return items
@@ -61,29 +61,29 @@ const particles = computed<Particle[]>(() => {
     class="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     aria-hidden="true"
   >
-    <!-- Soft romantic midnight-plum & rose aura -->
+    <!-- Soft #F73028 crimson romantic aura -->
     <div class="library-vignette absolute inset-0" />
     <div
-      class="absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#E6A4B4]/12 blur-3xl animate-shimmer-soft"
+      class="absolute -top-24 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#F73028]/24 blur-3xl animate-shimmer-soft"
     />
     <div
-      class="absolute bottom-[-80px] right-[-40px] h-72 w-72 rounded-full bg-[#6B4696]/15 blur-3xl"
+      class="absolute bottom-[-80px] right-[-40px] h-72 w-72 rounded-full bg-[#F73028]/16 blur-3xl"
     />
 
-    <!-- Floating starlit champagne & rose dust motes -->
+    <!-- Floating glowing crimson & soft rose-white motes -->
     <span
       v-for="p in particles"
       :key="p.id"
       class="dust-particle absolute rounded-full"
-      :class="p.isRose ? 'bg-[#F3C1CE]' : 'bg-[#F6DC9B]'"
+      :class="p.isBright ? 'bg-[#FFB3AF]' : 'bg-[#F73028]'"
       :style="{
         left: p.left,
         top: p.top,
         width: p.size,
         height: p.size,
-        boxShadow: p.isRose
-          ? '0 0 9px rgba(230, 164, 180, 0.65)'
-          : '0 0 9px rgba(240, 201, 122, 0.6)',
+        boxShadow: p.isBright
+          ? '0 0 9px rgba(255, 179, 175, 0.7)'
+          : '0 0 10px rgba(247, 48, 40, 0.75)',
         '--dust-opacity': String(p.opacity),
         '--dust-duration': p.duration,
         '--dust-delay': p.delay,

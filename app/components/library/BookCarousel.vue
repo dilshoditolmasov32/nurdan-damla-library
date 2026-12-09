@@ -250,11 +250,11 @@ const handleKeydown = (e: KeyboardEvent) => {
     >
       <!-- Ambient pedestal glow under centered book -->
       <div
-        class="pointer-events-none absolute bottom-3 left-1/2 h-14 w-60 -translate-x-1/2 rounded-full bg-[#E6A4B4]/22 blur-2xl"
+        class="pointer-events-none absolute bottom-3 left-1/2 h-14 w-60 -translate-x-1/2 rounded-full bg-[#F73028]/30 blur-2xl"
         aria-hidden="true"
       />
       <div
-        class="pointer-events-none absolute bottom-1 inset-x-4 mx-auto h-[2px] max-w-[360px] rounded-full bg-gradient-to-r from-transparent via-[#F0C97A]/40 to-transparent"
+        class="pointer-events-none absolute bottom-1 inset-x-4 mx-auto h-[2px] max-w-[360px] rounded-full bg-gradient-to-r from-transparent via-[#F73028]/60 to-transparent"
         aria-hidden="true"
       />
 
@@ -275,7 +275,7 @@ const handleKeydown = (e: KeyboardEvent) => {
       <button
         type="button"
         aria-label="Oldingi kitob"
-        class="absolute left-1 sm:left-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F0C97A]/35 bg-[#191228]/85 text-white backdrop-blur-sm transition-all hover:border-[#F0C97A]/80 hover:bg-[#261B3B] active:scale-95 cursor-pointer"
+        class="absolute left-1 sm:left-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F73028]/50 bg-[#260B0C]/90 text-white backdrop-blur-sm transition-all hover:border-[#F73028] hover:bg-[#F73028] active:scale-95 cursor-pointer"
         @click="handlePrev"
       >
         <ChevronLeft class="h-5 w-5" aria-hidden="true" />
@@ -284,7 +284,7 @@ const handleKeydown = (e: KeyboardEvent) => {
       <button
         type="button"
         aria-label="Keyingi kitob"
-        class="absolute right-1 sm:right-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F0C97A]/35 bg-[#191228]/85 text-white backdrop-blur-sm transition-all hover:border-[#F0C97A]/80 hover:bg-[#261B3B] active:scale-95 cursor-pointer"
+        class="absolute right-1 sm:right-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#F73028]/50 bg-[#260B0C]/90 text-white backdrop-blur-sm transition-all hover:border-[#F73028] hover:bg-[#F73028] active:scale-95 cursor-pointer"
         @click="handleNext"
       >
         <ChevronRight class="h-5 w-5" aria-hidden="true" />
@@ -304,20 +304,20 @@ const handleKeydown = (e: KeyboardEvent) => {
           <h2 class="font-editorial text-[27px] sm:text-[30px] font-semibold text-white">
             {{ activeBook.title }}
           </h2>
-          <p class="mt-2 text-[14.5px] leading-relaxed text-[#E3DAF0]">
+          <p class="mt-2 text-[14.5px] leading-relaxed text-[#F4D5D3]">
             {{ activeBook.description }}
           </p>
         </div>
       </Transition>
 
-      <!-- Large Continuously Animated "Kitobni ochish" Button -->
+      <!-- Large Continuously Animated "Kitobni ochish" Button (#F73028) -->
       <div class="mt-6 flex justify-center">
         <button
           type="button"
-          class="cta-animated cta-sheen relative inline-flex min-h-[58px] w-full max-w-[310px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#FFF1CD]/70 bg-gradient-to-r from-[#F4D48D] via-[#E8BA6A] to-[#E6A4B4] px-8 py-3.5 text-[17px] font-bold tracking-wide text-[#170F22] transition-all duration-300 hover:brightness-105 active:scale-95 cursor-pointer"
+          class="cta-animated cta-sheen relative inline-flex min-h-[58px] w-full max-w-[310px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#FF9B96]/65 bg-gradient-to-r from-[#FF4C44] via-[#F73028] to-[#D41D16] px-8 py-3.5 text-[17px] font-bold tracking-wide text-white transition-all duration-300 hover:brightness-110 active:scale-95 cursor-pointer"
           @click="pauseAutoRotate(); $emit('openBook', activeBook)"
         >
-          <BookOpen class="h-5 w-5 shrink-0 text-[#231533]" aria-hidden="true" />
+          <BookOpen class="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
           <span>{{ activeBook.delivered ? 'Kitobni ko‘rish' : 'Kitobni ochish' }}</span>
         </button>
       </div>

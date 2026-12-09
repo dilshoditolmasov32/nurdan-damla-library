@@ -151,41 +151,41 @@ const handleBack = () => {
     >
       <!-- Inner Parchment Page -->
       <article
-        class="parchment-surface relative min-h-[470px] sm:min-h-[510px] w-full overflow-hidden rounded-2xl border border-[#E6A4B4]/45 px-6 py-7 text-[#1F1629] sm:px-8 sm:py-9 flex flex-col justify-between"
+        class="parchment-surface relative min-h-[470px] sm:min-h-[510px] w-full overflow-hidden rounded-2xl border border-[#F73028]/35 px-6 py-7 text-[#240B0C] sm:px-8 sm:py-9 flex flex-col justify-between"
       >
         <div
-          class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#593D66]/14 via-[#8D658A]/6 to-transparent"
+          class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#F73028]/10 via-[#F73028]/4 to-transparent"
           aria-hidden="true"
         />
         <div
-          class="pointer-events-none absolute inset-3 rounded-xl border border-[#B98E3E]/25"
+          class="pointer-events-none absolute inset-3 rounded-xl border border-[#F73028]/20"
           aria-hidden="true"
         />
 
         <!-- Page Header -->
         <div class="relative z-10">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold tracking-[0.2em] text-[#8E6434] uppercase">
+            <span class="text-[11px] font-semibold tracking-[0.2em] text-[#C81E17] uppercase">
               {{ book.subtitle || `Kitob ${book.order}` }}
             </span>
 
             <span
               v-if="book.delivered"
-              class="inline-flex items-center gap-1 rounded-full border border-[#B98E3E]/40 bg-[#F0C97A]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#5C3D14]"
+              class="inline-flex items-center gap-1 rounded-full border border-[#F73028]/35 bg-[#F73028]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#B81A14]"
             >
               <Check class="h-3 w-3" aria-hidden="true" />
               {{ book.deliveredLabel || 'Yetkazilgan ✓' }}
             </span>
           </div>
 
-          <h1 class="mt-2.5 font-editorial text-[30px] leading-[1.15] font-semibold text-[#1E132B] sm:text-[34px]">
+          <h1 class="mt-2.5 font-editorial text-[30px] leading-[1.15] font-semibold text-[#22090A] sm:text-[34px]">
             {{ book.title }}
           </h1>
 
           <div class="mt-3 flex items-center gap-2" aria-hidden="true">
-            <span class="h-px flex-1 bg-gradient-to-r from-[#B98E3E]/45 to-transparent" />
-            <Sparkles class="h-3.5 w-3.5 text-[#B98E3E]/80" />
-            <span class="h-px w-8 bg-[#E6A4B4]/45" />
+            <span class="h-px flex-1 bg-gradient-to-r from-[#F73028]/45 to-transparent" />
+            <Sparkles class="h-3.5 w-3.5 text-[#F73028]" />
+            <span class="h-px w-8 bg-[#F73028]/35" />
           </div>
         </div>
 
@@ -196,36 +196,36 @@ const handleBack = () => {
         >
           <blockquote
             v-if="currentPageIndex === 0"
-            class="mb-4 rounded-xl border-l-2 border-[#C8849B] bg-[#F4E6EC]/65 px-4 py-3 font-editorial text-[18px] leading-snug italic text-[#2F1D3A]"
+            class="mb-4 rounded-xl border-l-2 border-[#F73028] bg-[#FDECEB]/75 px-4 py-3 font-editorial text-[18px] leading-snug italic text-[#381012]"
           >
             “{{ book.message }}”
           </blockquote>
 
           <p
             v-if="currentPage.heading"
-            class="font-editorial text-xl font-semibold text-[#241633]"
+            class="font-editorial text-xl font-semibold text-[#2A0B0D]"
           >
             {{ currentPage.heading }}
           </p>
 
-          <p class="mt-2.5 text-[15px] leading-[1.78] text-[#32243F]">
+          <p class="mt-2.5 text-[15px] leading-[1.78] text-[#3B181A]">
             {{ currentPage.content }}
           </p>
 
           <div
             v-if="book.delivered && currentPageIndex === 0"
-            class="mt-5 rounded-xl border border-[#C89A4B]/35 bg-[#F6EBD8]/70 px-3.5 py-2.5 text-xs leading-relaxed text-[#4C3616]"
+            class="mt-5 rounded-xl border border-[#F73028]/30 bg-[#FDECEB]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[#6E1815]"
           >
             Aziz <strong>{{ visitorName }}</strong>, ushbu ilk kitob allaqachon sizga yetkazilgan. Qolgan kitoblarni ham istagan tartibingizda ochib o‘qishingiz mumkin.
           </div>
         </div>
 
         <!-- Page Footer -->
-        <div class="relative z-10 flex items-center justify-between border-t border-[#B98E3E]/25 pt-3 text-xs text-[#6B5478]">
+        <div class="relative z-10 flex items-center justify-between border-t border-[#F73028]/20 pt-3 text-xs text-[#8C3B38]">
           <span class="font-editorial italic text-sm">
             {{ currentPage.footnote || 'Nurdan Damla' }}
           </span>
-          <span v-if="hasMultiplePages" class="tabular-nums font-semibold">
+          <span v-if="hasMultiplePages" class="tabular-nums font-semibold text-[#C81E17]">
             {{ currentPageIndex + 1 }} / {{ totalPages }}
           </span>
         </div>
@@ -236,7 +236,7 @@ const handleBack = () => {
         v-show="!isCoverOpened"
         ref="coverFlapRef"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-20 origin-left overflow-hidden rounded-2xl border border-[#F0C97A]/40 bg-[#F9F5F0] shadow-2xl backface-hidden"
+        class="pointer-events-none absolute inset-0 z-20 origin-left overflow-hidden rounded-2xl border border-[#F73028]/45 bg-[#FFF9F8] shadow-2xl backface-hidden"
       >
         <img
           :src="book.cover"
@@ -254,7 +254,7 @@ const handleBack = () => {
           size="md"
           @click="handleBack"
         >
-          <ArrowLeft class="h-4 w-4 text-[#F0C97A]" aria-hidden="true" />
+          <ArrowLeft class="h-4 w-4 text-[#FF7E78]" aria-hidden="true" />
           <span>Javonga qaytish</span>
         </UiAppButton>
 

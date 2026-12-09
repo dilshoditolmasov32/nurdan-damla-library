@@ -147,39 +147,39 @@ const handleSubmit = () => {
     >
       <div
         ref="leftDoorRef"
-        class="relative h-full w-1/2 origin-left border-r border-[#F0C97A]/40 bg-gradient-to-br from-[#231834] via-[#171024] to-[#0D0916] shadow-[inset_-18px_0_40px_rgba(0,0,0,0.75)]"
+        class="relative h-full w-1/2 origin-left border-r border-[#F73028]/50 bg-gradient-to-br from-[#350D0F] via-[#220809] to-[#130405] shadow-[inset_-18px_0_40px_rgba(0,0,0,0.75)]"
       >
-        <div class="m-5 flex h-[calc(100%-2.5rem)] flex-col justify-between rounded-sm border border-[#F0C97A]/25 p-4">
-          <div class="h-1/2 rounded-sm border border-[#E6A4B4]/18 bg-[#0F0C18]/45" />
+        <div class="m-5 flex h-[calc(100%-2.5rem)] flex-col justify-between rounded-sm border border-[#F73028]/35 p-4">
+          <div class="h-1/2 rounded-sm border border-[#F73028]/20 bg-[#160708]/50" />
           <div class="my-4 flex justify-end">
-            <div class="h-12 w-2.5 rounded-full bg-gradient-to-b from-[#FFF0C4] via-[#F0C97A] to-[#B98E3E] shadow-[0_0_16px_rgba(240,201,122,0.55)]" />
+            <div class="h-12 w-2.5 rounded-full bg-gradient-to-b from-[#FF8B86] via-[#F73028] to-[#A61812] shadow-[0_0_16px_rgba(247,48,40,0.65)]" />
           </div>
-          <div class="h-1/3 rounded-sm border border-[#E6A4B4]/18 bg-[#0F0C18]/45" />
+          <div class="h-1/3 rounded-sm border border-[#F73028]/20 bg-[#160708]/50" />
         </div>
       </div>
 
       <div
         ref="seamGlowRef"
-        class="absolute top-0 left-1/2 z-10 h-full w-6 -translate-x-1/2 bg-gradient-to-b from-[#E6A4B4]/30 via-[#F0C97A]/90 to-[#E6A4B4]/30 opacity-0 blur-md"
+        class="absolute top-0 left-1/2 z-10 h-full w-6 -translate-x-1/2 bg-gradient-to-b from-[#FF9E9A]/35 via-[#F73028]/95 to-[#FF9E9A]/35 opacity-0 blur-md"
       />
 
       <div
         ref="rightDoorRef"
-        class="relative h-full w-1/2 origin-right border-l border-[#F0C97A]/40 bg-gradient-to-bl from-[#231834] via-[#171024] to-[#0D0916] shadow-[inset_18px_0_40px_rgba(0,0,0,0.75)]"
+        class="relative h-full w-1/2 origin-right border-l border-[#F73028]/50 bg-gradient-to-bl from-[#350D0F] via-[#220809] to-[#130405] shadow-[inset_18px_0_40px_rgba(0,0,0,0.75)]"
       >
-        <div class="m-5 flex h-[calc(100%-2.5rem)] flex-col justify-between rounded-sm border border-[#F0C97A]/25 p-4">
-          <div class="h-1/2 rounded-sm border border-[#E6A4B4]/18 bg-[#0F0C18]/45" />
+        <div class="m-5 flex h-[calc(100%-2.5rem)] flex-col justify-between rounded-sm border border-[#F73028]/35 p-4">
+          <div class="h-1/2 rounded-sm border border-[#F73028]/20 bg-[#160708]/50" />
           <div class="my-4 flex justify-start">
-            <div class="h-12 w-2.5 rounded-full bg-gradient-to-b from-[#FFF0C4] via-[#F0C97A] to-[#B98E3E] shadow-[0_0_16px_rgba(240,201,122,0.55)]" />
+            <div class="h-12 w-2.5 rounded-full bg-gradient-to-b from-[#FF8B86] via-[#F73028] to-[#A61812] shadow-[0_0_16px_rgba(247,48,40,0.65)]" />
           </div>
-          <div class="h-1/3 rounded-sm border border-[#E6A4B4]/18 bg-[#0F0C18]/45" />
+          <div class="h-1/3 rounded-sm border border-[#F73028]/20 bg-[#160708]/50" />
         </div>
       </div>
     </div>
 
     <!-- Subtle arched framing -->
     <div
-      class="pointer-events-none absolute inset-x-4 inset-y-5 mx-auto max-w-md rounded-t-[180px] rounded-b-2xl border border-[#E6A4B4]/15"
+      class="pointer-events-none absolute inset-x-4 inset-y-5 mx-auto max-w-md rounded-t-[180px] rounded-b-2xl border border-[#F73028]/22"
       aria-hidden="true"
     />
 
@@ -191,7 +191,7 @@ const handleSubmit = () => {
       <!-- Large Hero Collection Image -->
       <div class="welcome-reveal mx-auto mb-5 flex flex-col items-center">
         <div
-          class="relative w-full max-w-[300px] sm:max-w-[340px] rounded-3xl border border-[#F0C97A]/50 bg-[#1C152B]/85 p-2 shadow-[0_18px_46px_rgba(5,3,12,0.75),0_0_40px_rgba(230,164,180,0.2)]"
+          class="relative w-full max-w-[300px] sm:max-w-[340px] rounded-3xl border border-[#F73028]/60 bg-[#260B0C]/90 p-2 shadow-[0_18px_46px_rgba(12,2,3,0.78),0_0_42px_rgba(247,48,40,0.28)]"
         >
           <div class="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
             <img
@@ -202,13 +202,13 @@ const handleSubmit = () => {
               class="h-full w-full object-cover object-center"
             />
             <div
-              class="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_24px_rgba(15,12,24,0.28)]"
+              class="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_24px_rgba(22,7,8,0.28)]"
               aria-hidden="true"
             />
           </div>
         </div>
         <span
-          class="mt-4 text-[11px] font-semibold tracking-[0.28em] text-[#F0C97A] uppercase"
+          class="mt-4 text-[11px] font-semibold tracking-[0.28em] text-[#FF7E78] uppercase"
         >
           Nurdan Damla · 5 talik to‘plam
         </span>
@@ -223,9 +223,9 @@ const handleSubmit = () => {
 
       <!-- Ornate Divider -->
       <div class="welcome-reveal my-5 flex items-center justify-center gap-3" aria-hidden="true">
-        <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#E6A4B4]/60" />
-        <span class="h-1.5 w-1.5 rotate-45 bg-[#F0C97A]" />
-        <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#E6A4B4]/60" />
+        <span class="h-px w-12 bg-gradient-to-r from-transparent to-[#F73028]/70" />
+        <span class="h-1.5 w-1.5 rotate-45 bg-[#F73028]" />
+        <span class="h-px w-12 bg-gradient-to-l from-transparent to-[#F73028]/70" />
       </div>
 
       <!-- Poetic Opening Copy -->
@@ -236,7 +236,7 @@ const handleSubmit = () => {
       </h1>
 
       <p
-        class="welcome-reveal mt-2 mb-5 text-[14.5px] leading-relaxed text-[#DDD4E8] sm:text-[15.5px]"
+        class="welcome-reveal mt-2 mb-5 text-[14.5px] leading-relaxed text-[#F4D5D3] sm:text-[15.5px]"
       >
         Avval siz bilan tanishsak.
       </p>
@@ -259,13 +259,13 @@ const handleSubmit = () => {
             maxlength="40"
             placeholder="Ismingizni kiriting..."
             :aria-invalid="Boolean(errorText)"
-            class="min-h-[54px] w-full rounded-2xl border border-[#F0C97A]/35 bg-[#1D152C]/85 px-5 py-3.5 text-center text-base text-white placeholder:text-[#C7BBD6]/70 shadow-[inset_0_2px_10px_rgba(0,0,0,0.45)] transition-all duration-300 focus:border-[#F0C97A] focus:bg-[#251B38] focus:outline-none focus:ring-2 focus:ring-[#E6A4B4]/30"
+            class="min-h-[54px] w-full rounded-2xl border border-[#F73028]/45 bg-[#260B0C]/90 px-5 py-3.5 text-center text-base text-white placeholder:text-[#E5B8B6]/70 shadow-[inset_0_2px_10px_rgba(0,0,0,0.45)] transition-all duration-300 focus:border-[#F73028] focus:bg-[#320E10] focus:outline-none focus:ring-2 focus:ring-[#F73028]/35"
             @input="errorText = ''"
           />
           <p
             v-if="errorText"
             role="alert"
-            class="mt-2 text-center text-xs text-[#F5B0C0]"
+            class="mt-2 text-center text-xs text-[#FF9B96]"
           >
             {{ errorText }}
           </p>

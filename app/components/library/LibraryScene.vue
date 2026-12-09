@@ -49,18 +49,18 @@ onBeforeUnmount(() => {
     aria-label="Sehrli kutubxona"
     class="relative z-10 flex min-h-[100dvh] w-full flex-col justify-center gap-5 overflow-x-clip px-3 py-10 sm:px-6 sm:py-12"
   >
-    <!-- Soft romantic midnight-plum arch glow backdrop -->
+    <!-- Soft #F73028 crimson arch glow backdrop -->
     <div
-      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[380px] w-[min(92vw,520px)] -translate-x-1/2 rounded-b-full border-x border-b border-[#E6A4B4]/16 bg-gradient-to-b from-[#25193A]/50 via-[#19112A]/25 to-transparent"
+      class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[380px] w-[min(92vw,520px)] -translate-x-1/2 rounded-b-full border-x border-b border-[#F73028]/24 bg-gradient-to-b from-[#4A1012]/55 via-[#280A0C]/30 to-transparent"
       aria-hidden="true"
     />
 
     <!-- Top Personalized Header -->
     <header class="library-fade-up mx-auto w-full max-w-md px-3 text-center">
       <h1 class="font-editorial text-[32px] leading-[1.16] font-semibold text-white sm:text-[40px]">
-        Xush kelibsiz, <span class="gold-foil-text">{{ visitorName }}</span>!
+        Xush kelibsiz, <span class="text-[#FF6B65]">{{ visitorName }}</span>!
       </h1>
-      <p class="mx-auto mt-2.5 max-w-[340px] text-[14.5px] leading-relaxed text-[#DDD4E8] sm:text-[15.5px]">
+      <p class="mx-auto mt-2.5 max-w-[340px] text-[14.5px] leading-relaxed text-[#F4D5D3] sm:text-[15.5px]">
         Bu kichik kutubxonada siz uchun bir nechta hikoyalar yashiringan.
       </p>
     </header>

@@ -109,43 +109,43 @@ onBeforeUnmount(() => {
 <template>
   <div class="w-full">
     <div class="mb-3 flex items-center justify-between">
-      <h2 class="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#F0C97A] uppercase">
-        <Clock class="h-3.5 w-3.5" aria-hidden="true" />
+      <h2 class="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#FF7E78] uppercase">
+        <Clock class="h-3.5 w-3.5 text-[#F73028]" aria-hidden="true" />
         <span>Vaqtni tanlang</span>
       </h2>
-      <span class="text-[11px] text-[#BFB2D1]">
+      <span class="text-[11px] text-[#EABAB7]">
         Aylantirib belgilang
       </span>
     </div>
 
     <!-- Alarm-Clock Style Scroll Wheel Container -->
     <div
-      class="relative overflow-hidden rounded-2xl border border-[#F0C97A]/28 bg-[#150F23]/95 px-4 py-3"
+      class="relative overflow-hidden rounded-2xl border border-[#F73028]/35 bg-[#1D0809]/95 px-4 py-3"
       role="group"
       aria-label="Budilnik uslubida soat va daqiqa tanlash"
     >
       <!-- Column captions -->
-      <div class="mb-1 grid grid-cols-[1fr_auto_1fr] items-center text-center text-[10.5px] font-semibold tracking-[0.18em] text-[#BFB2D1] uppercase">
+      <div class="mb-1 grid grid-cols-[1fr_auto_1fr] items-center text-center text-[10.5px] font-semibold tracking-[0.18em] text-[#EABAB7] uppercase">
         <span>Soat</span>
         <span class="w-7" aria-hidden="true" />
         <span>Daqiqa</span>
       </div>
 
-      <!-- Drum Wheels Stage (5 rows visible = 240px) -->
+      <!-- Drum Wheels Stage -->
       <div class="relative grid grid-cols-[1fr_auto_1fr] items-center">
-        <!-- Center Glowing Selection Band -->
+        <!-- Center Glowing #F73028 Selection Band -->
         <div
-          class="pointer-events-none absolute inset-x-1 top-1/2 z-0 h-[48px] -translate-y-1/2 rounded-xl border border-[#F0C97A]/50 bg-gradient-to-r from-[#F0C97A]/14 via-[#E6A4B4]/14 to-[#F0C97A]/14 shadow-[inset_0_0_16px_rgba(240,201,122,0.12)]"
+          class="pointer-events-none absolute inset-x-1 top-1/2 z-0 h-[48px] -translate-y-1/2 rounded-xl border border-[#F73028]/70 bg-gradient-to-r from-[#F73028]/20 via-[#F73028]/28 to-[#F73028]/20 shadow-[inset_0_0_18px_rgba(247,48,40,0.22)]"
           aria-hidden="true"
         />
 
         <!-- Top & Bottom Fade Masks -->
         <div
-          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-[#150F23] via-[#150F23]/80 to-transparent"
+          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-[#1D0809] via-[#1D0809]/80 to-transparent"
           aria-hidden="true"
         />
         <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#150F23] via-[#150F23]/80 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#1D0809] via-[#1D0809]/80 to-transparent"
           aria-hidden="true"
         />
 
@@ -154,7 +154,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             aria-label="Oldingi soat"
-            class="relative z-20 mb-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#BFB2D1] transition-colors hover:text-[#F0C97A] active:scale-90 cursor-pointer"
+            class="relative z-20 mb-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#EABAB7] transition-colors hover:text-[#F73028] active:scale-90 cursor-pointer"
             @click="selectHour(selectedHour - 1)"
           >
             <ChevronUp class="h-4 w-4" aria-hidden="true" />
@@ -165,7 +165,6 @@ onBeforeUnmount(() => {
             class="alarm-wheel h-[144px] w-full overflow-y-scroll snap-y snap-mandatory"
             @scroll="onHourScroll"
           >
-            <!-- Top spacer (1 row = 48px) -->
             <div class="h-[48px]" aria-hidden="true" />
 
             <button
@@ -177,31 +176,30 @@ onBeforeUnmount(() => {
                 idx === selectedHour
                   ? 'text-[30px] font-bold text-white scale-105'
                   : Math.abs(idx - selectedHour) === 1
-                    ? 'text-[22px] font-medium text-[#BFB2D1]/70'
-                    : 'text-[18px] text-[#BFB2D1]/30'
+                    ? 'text-[22px] font-medium text-[#EABAB7]/70'
+                    : 'text-[18px] text-[#EABAB7]/30'
               "
               @click="selectHour(idx)"
             >
               {{ hourLabel }}
             </button>
 
-            <!-- Bottom spacer (1 row = 48px) -->
             <div class="h-[48px]" aria-hidden="true" />
           </div>
 
           <button
             type="button"
             aria-label="Keyingi soat"
-            class="relative z-20 mt-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#BFB2D1] transition-colors hover:text-[#F0C97A] active:scale-90 cursor-pointer"
+            class="relative z-20 mt-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#EABAB7] transition-colors hover:text-[#F73028] active:scale-90 cursor-pointer"
             @click="selectHour(selectedHour + 1)"
           >
             <ChevronDown class="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <!-- Center Glowing Colon -->
+        <!-- Center Glowing #F73028 Colon -->
         <div
-          class="relative z-10 flex w-7 items-center justify-center text-[30px] font-bold text-[#F0C97A]"
+          class="relative z-10 flex w-7 items-center justify-center text-[30px] font-bold text-[#F73028]"
           aria-hidden="true"
         >
           :
@@ -212,7 +210,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             aria-label="Oldingi daqiqa"
-            class="relative z-20 mb-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#BFB2D1] transition-colors hover:text-[#F0C97A] active:scale-90 cursor-pointer"
+            class="relative z-20 mb-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#EABAB7] transition-colors hover:text-[#F73028] active:scale-90 cursor-pointer"
             @click="selectMinute(selectedMinute - 1)"
           >
             <ChevronUp class="h-4 w-4" aria-hidden="true" />
@@ -234,8 +232,8 @@ onBeforeUnmount(() => {
                 idx === selectedMinute
                   ? 'text-[30px] font-bold text-white scale-105'
                   : Math.abs(idx - selectedMinute) === 1
-                    ? 'text-[22px] font-medium text-[#BFB2D1]/70'
-                    : 'text-[18px] text-[#BFB2D1]/30'
+                    ? 'text-[22px] font-medium text-[#EABAB7]/70'
+                    : 'text-[18px] text-[#EABAB7]/30'
               "
               @click="selectMinute(idx)"
             >
@@ -248,7 +246,7 @@ onBeforeUnmount(() => {
           <button
             type="button"
             aria-label="Keyingi daqiqa"
-            class="relative z-20 mt-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#BFB2D1] transition-colors hover:text-[#F0C97A] active:scale-90 cursor-pointer"
+            class="relative z-20 mt-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#EABAB7] transition-colors hover:text-[#F73028] active:scale-90 cursor-pointer"
             @click="selectMinute(selectedMinute + 1)"
           >
             <ChevronDown class="h-4 w-4" aria-hidden="true" />

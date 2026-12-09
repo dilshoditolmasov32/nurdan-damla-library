@@ -79,43 +79,43 @@ onBeforeUnmount(() => {
   >
     <article
       ref="cardRef"
-      class="parchment-surface relative mx-auto w-full max-w-[420px] overflow-hidden rounded-3xl border-2 border-[#D4AF37]/75 px-6 py-8 text-[#241912] shadow-[0_28px_70px_rgba(0,0,0,0.82),0_0_50px_rgba(212,175,55,0.22)] sm:px-8 sm:py-9"
+      class="parchment-surface relative mx-auto w-full max-w-[420px] overflow-hidden rounded-3xl border-2 border-[#F73028]/70 px-6 py-8 text-[#240B0C] shadow-[0_28px_70px_rgba(12,2,3,0.82),0_0_52px_rgba(247,48,40,0.28)] sm:px-8 sm:py-9"
     >
-      <!-- Ornate golden double frame -->
+      <!-- Ornate crimson double frame -->
       <div
-        class="pointer-events-none absolute inset-3 rounded-2xl border border-[#A67E26]/40"
+        class="pointer-events-none absolute inset-3 rounded-2xl border border-[#F73028]/30"
         aria-hidden="true"
       />
       <div
-        class="pointer-events-none absolute inset-[17px] rounded-xl border border-[#A67E26]/20"
+        class="pointer-events-none absolute inset-[17px] rounded-xl border border-[#F73028]/15"
         aria-hidden="true"
       />
 
-      <!-- Top Gold Wax Seal Emblem -->
+      <!-- Top Crimson Wax Seal Emblem -->
       <div class="relative z-10 flex flex-col items-center text-center">
         <div
           ref="sealRef"
-          class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#F7E4A1] bg-gradient-to-br from-[#E7C664] via-[#D4AF37] to-[#987118] text-[#1D140E] shadow-[0_10px_24px_rgba(152,113,24,0.45)]"
+          class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#FF9B96] bg-gradient-to-br from-[#FF4C44] via-[#F73028] to-[#B81A14] text-white shadow-[0_10px_26px_rgba(247,48,40,0.45)]"
         >
           <Sparkles class="h-7 w-7" aria-hidden="true" />
         </div>
 
-        <p class="mt-4 text-[11px] font-semibold tracking-[0.26em] text-[#8A641B] uppercase">
+        <p class="mt-4 text-[11px] font-semibold tracking-[0.26em] text-[#C81E17] uppercase">
           Nurdan Damla · Rasmiy Taklifnoma
         </p>
 
-        <h1 class="mt-2 font-editorial text-[28px] leading-tight font-bold tracking-wide text-[#1E140E] sm:text-[32px]">
+        <h1 class="mt-2 font-editorial text-[28px] leading-tight font-bold tracking-wide text-[#22090A] sm:text-[32px]">
           BUYURTMANGIZ TAYYOR! ✨
         </h1>
 
         <div class="my-4 flex items-center justify-center gap-2.5" aria-hidden="true">
-          <span class="h-px w-12 bg-[#9C762B]/45" />
-          <span class="h-1.5 w-1.5 rotate-45 bg-[#B38728]" />
-          <span class="h-px w-12 bg-[#9C762B]/45" />
+          <span class="h-px w-12 bg-[#F73028]/45" />
+          <span class="h-1.5 w-1.5 rotate-45 bg-[#F73028]" />
+          <span class="h-px w-12 bg-[#F73028]/45" />
         </div>
 
         <!-- Nurdan Damla Collection Gift Box Preview -->
-        <div class="invite-detail mb-4 w-full overflow-hidden rounded-2xl border border-[#A67E26]/35 bg-[#DFC9A4]/40 shadow-[0_8px_20px_rgba(36,25,18,0.18)]">
+        <div class="invite-detail mb-4 w-full overflow-hidden rounded-2xl border border-[#F73028]/35 bg-[#FDECEB]/60 shadow-[0_8px_20px_rgba(36,11,12,0.16)]">
           <img
             src="/images/books/nurdan-damla-tuplami.webp"
             alt="Nurdan Damla kitoblar to‘plami"
@@ -127,81 +127,81 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Booking Details Grid -->
-      <dl class="relative z-10 mt-2 space-y-3 rounded-2xl border border-[#A67E26]/28 bg-[#E6D3B1]/55 p-4 text-left">
+      <dl class="relative z-10 mt-2 space-y-3 rounded-2xl border border-[#F73028]/25 bg-[#FDECEB]/65 p-4 text-left">
         <div class="invite-detail flex items-start gap-3">
-          <User class="mt-0.5 h-4 w-4 shrink-0 text-[#8A641B]" aria-hidden="true" />
+          <User class="mt-0.5 h-4 w-4 shrink-0 text-[#F73028]" aria-hidden="true" />
           <div>
-            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#7A5B2C]">
+            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#9A3834]">
               Mehmon
             </dt>
-            <dd class="font-editorial text-xl font-semibold text-[#1E140E]">
+            <dd class="font-editorial text-xl font-semibold text-[#22090A]">
               {{ booking.visitorName }}
             </dd>
           </div>
         </div>
 
-        <div class="h-px bg-[#9C762B]/20" aria-hidden="true" />
+        <div class="h-px bg-[#F73028]/18" aria-hidden="true" />
 
         <div class="grid grid-cols-2 gap-3">
           <div class="invite-detail flex items-start gap-2.5">
-            <Calendar class="mt-0.5 h-4 w-4 shrink-0 text-[#8A641B]" aria-hidden="true" />
+            <Calendar class="mt-0.5 h-4 w-4 shrink-0 text-[#F73028]" aria-hidden="true" />
             <div>
-              <dt class="text-[11px] font-medium uppercase tracking-wider text-[#7A5B2C]">
+              <dt class="text-[11px] font-medium uppercase tracking-wider text-[#9A3834]">
                 Sana
               </dt>
-              <dd class="mt-0.5 text-sm font-semibold text-[#1E140E]">
+              <dd class="mt-0.5 text-sm font-semibold text-[#22090A]">
                 {{ formattedBookingDate }}
               </dd>
             </div>
           </div>
 
           <div class="invite-detail flex items-start gap-2.5">
-            <Clock class="mt-0.5 h-4 w-4 shrink-0 text-[#8A641B]" aria-hidden="true" />
+            <Clock class="mt-0.5 h-4 w-4 shrink-0 text-[#F73028]" aria-hidden="true" />
             <div>
-              <dt class="text-[11px] font-medium uppercase tracking-wider text-[#7A5B2C]">
+              <dt class="text-[11px] font-medium uppercase tracking-wider text-[#9A3834]">
                 Vaqt
               </dt>
-              <dd class="mt-0.5 text-sm font-semibold tabular-nums text-[#1E140E]">
+              <dd class="mt-0.5 text-sm font-semibold tabular-nums text-[#22090A]">
                 {{ booking.selectedTime || '—' }}
               </dd>
             </div>
           </div>
         </div>
 
-        <div class="h-px bg-[#9C762B]/20" aria-hidden="true" />
+        <div class="h-px bg-[#F73028]/18" aria-hidden="true" />
 
         <div class="invite-detail flex items-start gap-3">
-          <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-[#8A641B]" aria-hidden="true" />
+          <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-[#F73028]" aria-hidden="true" />
           <div>
-            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#7A5B2C]">
+            <dt class="text-[11px] font-medium uppercase tracking-wider text-[#9A3834]">
               Olib ketish manzili
             </dt>
-            <dd class="mt-0.5 text-sm font-semibold text-[#1E140E]">
+            <dd class="mt-0.5 text-sm font-semibold text-[#22090A]">
               {{ location.name }}
             </dd>
-            <dd class="mt-0.5 text-xs leading-relaxed text-[#4E3924]">
+            <dd class="mt-0.5 text-xs leading-relaxed text-[#5C2523]">
               {{ location.address }}
             </dd>
           </div>
         </div>
       </dl>
 
-      <!-- Yandex Maps Action Button -->
+      <!-- Yandex Maps Action Button (#F73028) -->
       <div class="relative z-10 mt-6 space-y-2.5">
         <a
           :href="yandexMapHref"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-[#8A641B]/50 bg-[#241912] px-6 py-3 text-[15px] font-medium tracking-wide text-[#F4E9D5] shadow-[0_10px_24px_rgba(36,25,18,0.3)] transition-all duration-300 hover:bg-[#332319] active:scale-[0.98]"
+          class="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border border-[#FF9B96]/50 bg-gradient-to-r from-[#FF4C44] via-[#F73028] to-[#D41D16] px-6 py-3 text-[15px] font-semibold tracking-wide text-white shadow-[0_10px_26px_rgba(247,48,40,0.4)] transition-all duration-300 hover:brightness-110 active:scale-[0.98]"
         >
           <span>Yo'nalishni ko'rish</span>
-          <ExternalLink class="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
+          <ExternalLink class="h-4 w-4 text-white" aria-hidden="true" />
         </a>
 
         <div class="flex items-center justify-between gap-2 pt-1">
           <button
             type="button"
-            class="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs font-medium text-[#6B5030] transition-colors hover:text-[#1E140E] cursor-pointer"
+            class="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-xs font-medium text-[#7A302D] transition-colors hover:text-[#22090A] cursor-pointer"
             @click="$emit('backToLibrary')"
           >
             <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
 
           <button
             type="button"
-            class="inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-[#7A5A20] underline decoration-[#9C762B]/45 underline-offset-4 transition-colors hover:text-[#1E140E] cursor-pointer"
+            class="inline-flex min-h-[44px] items-center px-2 text-xs font-semibold text-[#C81E17] underline decoration-[#F73028]/45 underline-offset-4 transition-colors hover:text-[#22090A] cursor-pointer"
             @click="$emit('reschedule')"
           >
             Vaqtni o‘zgartirish
