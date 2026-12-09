@@ -18,12 +18,12 @@ defineEmits<{
   <button
     type="button"
     :aria-label="`${book.title}${book.delivered ? ' — Yetkazilgan' : ''}`"
-    class="group relative block w-[192px] sm:w-[216px] aspect-[3/4] rounded-2xl text-left transition-shadow duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37] cursor-pointer select-none"
-    :class="isCentered ? 'book-shadow ring-1 ring-[#D4AF37]/55' : 'shadow-[0_14px_28px_rgba(0,0,0,0.68)]'"
+    class="group relative block w-[192px] sm:w-[218px] aspect-[3/4] rounded-2xl text-left transition-shadow duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F0C97A] cursor-pointer select-none"
+    :class="isCentered ? 'book-shadow ring-2 ring-[#F0C97A]/65' : 'shadow-[0_14px_28px_rgba(5,3,12,0.7)]'"
     @click="$emit('select', book)"
   >
     <!-- Book Cover Image Frame -->
-    <div class="relative h-full w-full overflow-hidden rounded-2xl border border-[#D4AF37]/25 bg-[#F2ECE2]">
+    <div class="relative h-full w-full overflow-hidden rounded-2xl border border-[#F0C97A]/28 bg-[#F9F5F0]">
       <img
         :src="book.cover"
         :alt="book.title"
@@ -34,16 +34,16 @@ defineEmits<{
         :class="isCentered ? 'group-hover:scale-[1.03]' : ''"
       />
 
-      <!-- Subtle warm dark-academia edge vignette so light book studio backdrops blend naturally -->
+      <!-- Subtle edge vignette -->
       <div
-        class="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_24px_rgba(23,18,15,0.28)]"
+        class="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_22px_rgba(15,12,24,0.22)]"
         aria-hidden="true"
       />
 
-      <!-- Soft golden sheen on active book -->
+      <!-- Soft champagne/rose sheen on active book -->
       <div
         v-if="isCentered"
-        class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#17120F]/10 via-transparent to-[#D4AF37]/10"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0F0C18]/8 via-transparent to-[#F0C97A]/10"
         aria-hidden="true"
       />
     </div>
@@ -51,9 +51,9 @@ defineEmits<{
     <!-- Delivered Golden Badge (Book 1 — Hazrati Zaynab) -->
     <div
       v-if="book.delivered"
-      class="absolute -top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full border border-[#F6E299]/75 bg-gradient-to-r from-[#2D2014] via-[#3A2815] to-[#291D16] px-2.5 py-1 text-[11px] font-medium tracking-wide text-[#F3D578] shadow-[0_6px_16px_rgba(0,0,0,0.65),0_0_14px_rgba(212,175,55,0.3)]"
+      class="absolute -top-2.5 right-2.5 z-10 inline-flex items-center gap-1 rounded-full border border-[#FFF0C4]/75 bg-gradient-to-r from-[#241738] via-[#34204D] to-[#241738] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-[#F7DFA5] shadow-[0_6px_18px_rgba(5,3,12,0.7),0_0_14px_rgba(240,201,122,0.35)]"
     >
-      <Check class="h-3 w-3 text-[#D4AF37]" aria-hidden="true" />
+      <Check class="h-3 w-3 text-[#F0C97A]" aria-hidden="true" />
       <span>{{ book.deliveredLabel || 'Yetkazilgan ✓' }}</span>
     </div>
   </button>

@@ -84,7 +84,7 @@ const handleConfirm = () => {
   >
     <div
       ref="wrapperRef"
-      class="mx-auto w-full max-w-[440px] rounded-3xl border border-[#D4AF37]/30 bg-[#221711]/95 px-5 py-7 shadow-[0_24px_60px_rgba(0,0,0,0.72)] sm:px-7 sm:py-8"
+      class="mx-auto w-full max-w-[440px] rounded-3xl border border-[#F0C97A]/32 bg-[#1A1328]/95 px-5 py-7 shadow-[0_24px_60px_rgba(5,3,12,0.75)] sm:px-7 sm:py-8"
     >
       <!-- Header -->
       <header class="text-center">
@@ -114,7 +114,7 @@ const handleConfirm = () => {
 
       <!-- Selected Summary Box -->
       <div
-        class="mt-6 rounded-2xl border border-[#D4AF37]/28 bg-[#19120E]/90 px-4 py-3.5"
+        class="mt-6 rounded-2xl border border-[#F0C97A]/28 bg-[#120D1E]/90 px-4 py-3.5"
         aria-live="polite"
       >
         <div class="flex items-center justify-between gap-2 text-xs">

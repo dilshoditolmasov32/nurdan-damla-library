@@ -53,10 +53,10 @@ const getShortMonth = (formattedDate: string): string => {
         class="flex min-h-[68px] flex-col items-center justify-center rounded-2xl border px-1.5 py-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
         :class="[
           !item.available
-            ? 'cursor-not-allowed border-[#F4E9D5]/8 bg-[#1A130F]/55 text-[#B9A68C]/35 line-through'
+            ? 'cursor-not-allowed border-white/8 bg-[#130E1F]/60 text-[#DDD4E8]/35 line-through'
             : modelValue === item.date
-              ? 'cursor-pointer border-[#E8C868] bg-gradient-to-b from-[#D4AF37]/30 to-[#9E771B]/20 text-[#F4E9D5] shadow-[0_0_18px_rgba(212,175,55,0.28)]'
-              : 'cursor-pointer border-[#D4AF37]/22 bg-[#291D16]/75 text-[#F4E9D5]/90 hover:border-[#D4AF37]/60 hover:bg-[#32241B] active:scale-95',
+              ? 'cursor-pointer border-[#F0C97A] bg-gradient-to-b from-[#F0C97A]/30 to-[#E6A4B4]/20 text-white shadow-[0_0_18px_rgba(240,201,122,0.28)]'
+              : 'cursor-pointer border-[#F0C97A]/22 bg-[#231936]/80 text-white/95 hover:border-[#F0C97A]/65 hover:bg-[#2E2146] active:scale-95',
         ]"
         @click="item.available && $emit('update:modelValue', item.date)"
       >

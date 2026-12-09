@@ -40,20 +40,20 @@ onMounted(() => {
   >
     <div
       ref="cardRef"
-      class="relative mx-auto w-full max-w-[400px] rounded-3xl border border-[#D4AF37]/35 bg-[#231812]/95 px-6 py-8 text-center shadow-[0_24px_60px_rgba(0,0,0,0.72),0_0_32px_rgba(212,175,55,0.1)] sm:px-8"
+      class="relative mx-auto w-full max-w-[400px] rounded-3xl border border-[#F0C97A]/35 bg-[#1B1429]/95 px-6 py-8 text-center shadow-[0_24px_60px_rgba(5,3,12,0.75),0_0_36px_rgba(230,164,180,0.14)] sm:px-8"
     >
       <!-- Subtle top ornament -->
       <div
-        class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AF37]/45 bg-[#2F2118]"
+        class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-[#E6A4B4]/45 bg-[#281D3C]"
       >
         <Heart
           v-if="mode === 'ask'"
-          class="h-5 w-5 text-[#D4AF37]"
+          class="h-5 w-5 text-[#E6A4B4]"
           aria-hidden="true"
         />
         <Clock
           v-else
-          class="h-5 w-5 text-[#D4AF37]"
+          class="h-5 w-5 text-[#F0C97A]"
           aria-hidden="true"
         />
       </div>

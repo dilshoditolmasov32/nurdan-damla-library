@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-library-bg: #17120F;
-  --color-library-wood: #291D16;
-  --color-library-wood-light: #3A291F;
-  --color-library-gold: #D4AF37;
-  --color-library-gold-soft: #E5C76B;
-  --color-library-gold-deep: #9A7820;
-  --color-library-cream: #F4E9D5;
-  --color-library-parchment: #EFE0C4;
-  --color-library-beige: #B9A68C;
-  --color-library-ink: #241912;
+  --color-library-bg: #0F0C18;
+  --color-library-wood: #1B1426;
+  --color-library-wood-light: #2A1F3B;
+  --color-library-gold: #F0C97A;
+  --color-library-gold-soft: #F7DFA5;
+  --color-library-gold-deep: #B98E3E;
+  --color-library-rose: #E6A4B4;
+  --color-library-cream: #FFFFFF;
+  --color-library-parchment: #FBF5EE;
+  --color-library-beige: #DDD4E8;
+  --color-library-ink: #1F1629;
 
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -18,23 +19,21 @@
 
 @layer base {
   html {
-    background-color: #17120F;
-    color: #F4E9D5;
+    background-color: #0F0C18;
+    color: #FFFFFF;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #17120F;
-    color: #F4E9D5;
+    background-color: #0F0C18;
+    color: #FFFFFF;
     min-height: 100dvh;
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
-    touch-action: pan-y;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -44,59 +43,48 @@
   }
 
   ::selection {
-    background-color: rgba(212, 175, 55, 0.3);
-    color: #F4E9D5;
+    background-color: rgba(230, 164, 180, 0.32);
+    color: #FFFFFF;
   }
 }
 
-/* Custom Atmospheric Textures & Utilities */
+/* Romantic Midnight-Plum Starlit Atmosphere */
 .library-vignette {
   background:
-    radial-gradient(ellipse 70% 50% at 50% 25%, rgba(212, 175, 55, 0.11) 0%, rgba(41, 29, 22, 0.25) 45%, rgba(23, 18, 15, 0.96) 100%);
+    radial-gradient(ellipse 80% 55% at 50% 18%, rgba(230, 164, 180, 0.14) 0%, rgba(74, 46, 108, 0.22) 40%, rgba(15, 12, 24, 0.97) 100%);
 }
 
 .parchment-surface {
   background:
-    radial-gradient(circle at 18% 15%, rgba(255, 250, 240, 0.95) 0%, rgba(244, 233, 213, 0.98) 45%, rgba(232, 214, 182, 0.98) 100%);
+    radial-gradient(circle at 20% 15%, #FFFFFF 0%, #FDF8F3 52%, #F5ECE4 100%);
   box-shadow:
-    inset 0 0 42px rgba(122, 87, 38, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 24px 60px -12px rgba(0, 0, 0, 0.78);
+    inset 0 0 38px rgba(156, 110, 128, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 24px 60px -12px rgba(7, 4, 14, 0.78);
 }
 
 .gold-foil-text {
-  background: linear-gradient(135deg, #F6E299 0%, #D4AF37 45%, #B88A1E 75%, #F2D785 100%);
+  background: linear-gradient(135deg, #FFF0C4 0%, #F0C97A 48%, #E6A4B4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .gold-border-subtle {
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(240, 201, 122, 0.3);
 }
 
 .gold-glow {
   box-shadow:
-    0 0 24px rgba(212, 175, 55, 0.18),
-    0 12px 32px rgba(0, 0, 0, 0.65);
+    0 0 28px rgba(230, 164, 180, 0.22),
+    0 12px 32px rgba(7, 4, 14, 0.65);
 }
 
 .book-shadow {
   box-shadow:
-    -12px 22px 38px rgba(0, 0, 0, 0.72),
-    -4px 6px 14px rgba(0, 0, 0, 0.55),
-    0 0 28px rgba(212, 175, 55, 0.08);
-}
-
-.book-spine-effect {
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(255, 236, 179, 0.14) 5%,
-    rgba(0, 0, 0, 0.35) 10%,
-    rgba(255, 255, 255, 0.04) 14%,
-    transparent 24%
-  );
+    0 22px 44px rgba(5, 3, 12, 0.75),
+    0 8px 18px rgba(5, 3, 12, 0.55),
+    0 0 34px rgba(230, 164, 180, 0.18);
 }
 
 .perspective-1200 {
@@ -112,7 +100,7 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Dust particle gentle drift */
+/* Floating starlit dust particles */
 @keyframes floatDust {
   0% {
     transform: translate3d(0, 0, 0) scale(0.9);
@@ -148,21 +136,58 @@
   animation: shimmerPulse 4s ease-in-out infinite;
 }
 
+/* Animated primary "Kitobni ochish" button breathing & light sweep */
+@keyframes ctaBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 28px rgba(240, 201, 122, 0.32), 0 0 0 0 rgba(240, 201, 122, 0.35);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 14px 36px rgba(230, 164, 180, 0.42), 0 0 0 10px rgba(240, 201, 122, 0);
+  }
+}
+
+@keyframes ctaSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.cta-animated {
+  animation: ctaBreathe 2.6s ease-in-out infinite;
+}
+
+.cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: ctaSheen 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* Custom thin scrollbar for book pages */
 .book-scroll::-webkit-scrollbar {
   width: 4px;
 }
 .book-scroll::-webkit-scrollbar-track {
-  background: rgba(122, 87, 38, 0.08);
+  background: rgba(120, 82, 110, 0.08);
 }
 .book-scroll::-webkit-scrollbar-thumb {
-  background: rgba(154, 120, 32, 0.35);
+  background: rgba(185, 142, 62, 0.4);
   border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dust-particle,
-  .animate-shimmer-soft {
+  .animate-shimmer-soft,
+  .cta-animated,
+  .cta-sheen::after {
     animation: none !important;
   }
 

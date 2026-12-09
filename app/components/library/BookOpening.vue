@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { ArrowLeft, ChevronRight, ChevronLeft, Check, Sparkles } from 'lucide-vue-next'
+import { ArrowLeft, ChevronRight, ChevronLeft, Check, Sparkles, Gift } from 'lucide-vue-next'
 import type { Book } from '~/types/book'
 
 interface Props {
@@ -142,53 +142,50 @@ const handleBack = () => {
   <section
     ref="stageRef"
     aria-label="Kitob sahifasi"
-    class="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-center px-4 py-16 sm:py-20"
+    class="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-center px-4 py-10 sm:py-14"
   >
     <!-- 3D Book Container -->
     <div
       ref="bookShellRef"
       class="relative mx-auto w-full max-w-[420px] perspective-1200"
     >
-      <!-- Inner Parchment Page (Revealed underneath the cover) -->
+      <!-- Inner Parchment Page -->
       <article
-        class="parchment-surface relative min-h-[470px] sm:min-h-[510px] w-full overflow-hidden rounded-r-2xl rounded-l-[6px] border border-[#C6A259]/45 px-6 py-7 text-[#241912] sm:px-8 sm:py-9 flex flex-col justify-between"
+        class="parchment-surface relative min-h-[470px] sm:min-h-[510px] w-full overflow-hidden rounded-2xl border border-[#E6A4B4]/45 px-6 py-7 text-[#1F1629] sm:px-8 sm:py-9 flex flex-col justify-between"
       >
-        <!-- Left book binding crease shadow -->
         <div
-          class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#5A3E24]/25 via-[#8B673D]/10 to-transparent"
+          class="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#593D66]/14 via-[#8D658A]/6 to-transparent"
           aria-hidden="true"
         />
-
-        <!-- Delicate decorative inner frame -->
         <div
-          class="pointer-events-none absolute inset-3 rounded-r-xl rounded-l-[3px] border border-[#8E6A2A]/25"
+          class="pointer-events-none absolute inset-3 rounded-xl border border-[#B98E3E]/25"
           aria-hidden="true"
         />
 
         <!-- Page Header -->
         <div class="relative z-10">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-medium tracking-[0.22em] text-[#8A6728] uppercase">
+            <span class="text-[11px] font-semibold tracking-[0.2em] text-[#8E6434] uppercase">
               {{ book.subtitle || `Kitob ${book.order}` }}
             </span>
 
             <span
               v-if="book.delivered"
-              class="inline-flex items-center gap-1 rounded-full border border-[#A67E26]/40 bg-[#D4AF37]/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#5C410F]"
+              class="inline-flex items-center gap-1 rounded-full border border-[#B98E3E]/40 bg-[#F0C97A]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#5C3D14]"
             >
               <Check class="h-3 w-3" aria-hidden="true" />
               {{ book.deliveredLabel || 'Yetkazilgan ✓' }}
             </span>
           </div>
 
-          <h1 class="mt-2.5 font-editorial text-[30px] leading-[1.15] font-semibold text-[#1E140E] sm:text-[34px]">
+          <h1 class="mt-2.5 font-editorial text-[30px] leading-[1.15] font-semibold text-[#1E132B] sm:text-[34px]">
             {{ book.title }}
           </h1>
 
           <div class="mt-3 flex items-center gap-2" aria-hidden="true">
-            <span class="h-px flex-1 bg-gradient-to-r from-[#9C762B]/45 to-transparent" />
-            <Sparkles class="h-3.5 w-3.5 text-[#9C762B]/70" />
-            <span class="h-px w-8 bg-[#9C762B]/30" />
+            <span class="h-px flex-1 bg-gradient-to-r from-[#B98E3E]/45 to-transparent" />
+            <Sparkles class="h-3.5 w-3.5 text-[#B98E3E]/80" />
+            <span class="h-px w-8 bg-[#E6A4B4]/45" />
           </div>
         </div>
 
@@ -197,66 +194,49 @@ const handleBack = () => {
           ref="pageContentRef"
           class="book-scroll relative z-10 my-5 flex-1 overflow-y-auto pr-1"
         >
-          <!-- Personalized Quote Banner on Page 1 -->
           <blockquote
             v-if="currentPageIndex === 0"
-            class="mb-4 rounded-xl border-l-2 border-[#B38728] bg-[#E5D2B0]/55 px-4 py-3 font-editorial text-[18px] leading-snug italic text-[#332216]"
+            class="mb-4 rounded-xl border-l-2 border-[#C8849B] bg-[#F4E6EC]/65 px-4 py-3 font-editorial text-[18px] leading-snug italic text-[#2F1D3A]"
           >
             “{{ book.message }}”
           </blockquote>
 
           <p
             v-if="currentPage.heading"
-            class="font-editorial text-xl font-semibold text-[#2E1E13]"
+            class="font-editorial text-xl font-semibold text-[#241633]"
           >
             {{ currentPage.heading }}
           </p>
 
-          <p class="mt-2.5 text-[14.5px] leading-[1.78] text-[#35261B]">
+          <p class="mt-2.5 text-[15px] leading-[1.78] text-[#32243F]">
             {{ currentPage.content }}
           </p>
 
-          <!-- Warm personalized sign-off on Book 1 -->
           <div
             v-if="book.delivered && currentPageIndex === 0"
-            class="mt-5 rounded-xl border border-[#B38728]/35 bg-[#DFC79A]/45 px-3.5 py-2.5 text-xs leading-relaxed text-[#4C3616]"
+            class="mt-5 rounded-xl border border-[#C89A4B]/35 bg-[#F6EBD8]/70 px-3.5 py-2.5 text-xs leading-relaxed text-[#4C3616]"
           >
-            Aziz <strong>{{ visitorName }}</strong>, ushbu ilk kitob allaqachon sizga yetkazilgan. Boshqa hikoyalarni ham istagan tartibingizda ochib o‘qishingiz mumkin.
-          </div>
-
-          <!-- Optional shortcut to Secret Golden Bookmark on Book 5 -->
-          <div
-            v-if="book.id === 'fotima' && currentPageIndex === totalPages - 1"
-            class="mt-5"
-          >
-            <button
-              type="button"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#A67E26]/50 bg-[#D4AF37]/20 px-4 py-2 text-xs font-medium text-[#4A330B] transition-colors hover:bg-[#D4AF37]/35 cursor-pointer"
-              @click="$emit('openBookmark')"
-            >
-              <Sparkles class="h-3.5 w-3.5 text-[#8E6816]" aria-hidden="true" />
-              <span>Oltin xatcho‘pni ochish</span>
-            </button>
+            Aziz <strong>{{ visitorName }}</strong>, ushbu ilk kitob allaqachon sizga yetkazilgan. Qolgan kitoblarni ham istagan tartibingizda ochib o‘qishingiz mumkin.
           </div>
         </div>
 
         <!-- Page Footer -->
-        <div class="relative z-10 flex items-center justify-between border-t border-[#9C762B]/25 pt-3 text-xs text-[#755A31]">
+        <div class="relative z-10 flex items-center justify-between border-t border-[#B98E3E]/25 pt-3 text-xs text-[#6B5478]">
           <span class="font-editorial italic text-sm">
             {{ currentPage.footnote || 'Nurdan Damla' }}
           </span>
-          <span v-if="hasMultiplePages" class="tabular-nums font-medium">
+          <span v-if="hasMultiplePages" class="tabular-nums font-semibold">
             {{ currentPageIndex + 1 }} / {{ totalPages }}
           </span>
         </div>
       </article>
 
-      <!-- Animated 3D Front Book Cover Flap (swings open on mount) -->
+      <!-- Animated 3D Front Book Cover Flap -->
       <div
         v-show="!isCoverOpened"
         ref="coverFlapRef"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-20 origin-left overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#F2ECE2] shadow-2xl backface-hidden"
+        class="pointer-events-none absolute inset-0 z-20 origin-left overflow-hidden rounded-2xl border border-[#F0C97A]/40 bg-[#F9F5F0] shadow-2xl backface-hidden"
       >
         <img
           :src="book.cover"
@@ -267,38 +247,52 @@ const handleBack = () => {
     </div>
 
     <!-- Action Controls below book -->
-    <div class="mt-6 flex w-full max-w-[420px] flex-wrap items-center justify-between gap-3">
-      <UiAppButton
-        variant="outline"
-        size="md"
-        @click="handleBack"
-      >
-        <ArrowLeft class="h-4 w-4 text-[#D4AF37]" aria-hidden="true" />
-        <span>Javonga qaytish</span>
-      </UiAppButton>
-
-      <div v-if="hasMultiplePages" class="flex items-center gap-2">
+    <div class="mt-6 flex w-full max-w-[420px] flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <UiAppButton
-          v-if="hasPrevPage"
-          variant="ghost"
+          variant="outline"
           size="md"
-          aria-label="Oldingi sahifa"
-          @click="prevPage"
+          @click="handleBack"
         >
-          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
-          <span class="hidden sm:inline">Oldingi</span>
+          <ArrowLeft class="h-4 w-4 text-[#F0C97A]" aria-hidden="true" />
+          <span>Javonga qaytish</span>
         </UiAppButton>
 
-        <UiAppButton
-          v-if="hasNextPage"
-          variant="gold"
-          size="md"
-          @click="nextPage"
-        >
-          <span>Keyingi sahifa</span>
-          <ChevronRight class="h-4 w-4" aria-hidden="true" />
-        </UiAppButton>
+        <div v-if="hasMultiplePages" class="flex items-center gap-2">
+          <UiAppButton
+            v-if="hasPrevPage"
+            variant="ghost"
+            size="md"
+            aria-label="Oldingi sahifa"
+            @click="prevPage"
+          >
+            <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+            <span class="hidden sm:inline">Oldingi</span>
+          </UiAppButton>
+
+          <UiAppButton
+            v-if="hasNextPage"
+            variant="gold"
+            size="md"
+            @click="nextPage"
+          >
+            <span>Keyingi sahifa</span>
+            <ChevronRight class="h-4 w-4" aria-hidden="true" />
+          </UiAppButton>
+        </div>
       </div>
+
+      <!-- Gift Pickup / Secret Golden Bookmark access when ready -->
+      <UiAppButton
+        v-if="!hasNextPage"
+        variant="gold"
+        size="lg"
+        :full-width="true"
+        @click="$emit('openBookmark')"
+      >
+        <Gift class="h-4 w-4" aria-hidden="true" />
+        <span>Sovg‘ani olib ketish vaqtini tanlash ✨</span>
+      </UiAppButton>
     </div>
   </section>
 </template>

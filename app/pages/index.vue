@@ -81,7 +81,7 @@ const handleReschedule = async () => {
 </script>
 
 <template>
-  <div class="relative min-h-[100dvh] w-full overflow-x-hidden">
+  <div class="relative min-h-[100dvh] w-full overflow-x-clip">
     <Transition
       mode="out-in"
       enter-active-class="transition-all duration-500 ease-out"

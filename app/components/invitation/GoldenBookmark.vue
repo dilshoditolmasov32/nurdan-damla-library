@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
     <!-- Dimmed atmospheric backdrop -->
     <div
       ref="backdropRef"
-      class="pointer-events-none fixed inset-0 -z-10 bg-[#0D0907]/85 backdrop-blur-[2px]"
+      class="pointer-events-none fixed inset-0 -z-10 bg-[#0A0712]/86 backdrop-blur-[2px]"
       aria-hidden="true"
     />
 
