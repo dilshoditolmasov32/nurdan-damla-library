@@ -9,24 +9,26 @@ interface MusicPreference {
 }
 
 let howlInstance: Howl | null = null
+let userExplicitlyPaused = false
+let fallbackListenersAttached = false
 
 function loadPreference(): MusicPreference {
   if (!import.meta.client) {
-    return { muted: false, volume: 0.38 }
+    return { muted: false, volume: 0.42 }
   }
   try {
     const raw = window.sessionStorage.getItem(MUSIC_PREF_KEY)
-    if (!raw) return { muted: false, volume: 0.38 }
+    if (!raw) return { muted: false, volume: 0.42 }
     const parsed = JSON.parse(raw) as Partial<MusicPreference>
     return {
       muted: Boolean(parsed.muted),
       volume:
         typeof parsed.volume === 'number' && parsed.volume >= 0 && parsed.volume <= 1
           ? parsed.volume
-          : 0.38,
+          : 0.42,
     }
   } catch {
-    return { muted: false, volume: 0.38 }
+    return { muted: false, volume: 0.42 }
   }
 }
 
@@ -42,7 +44,7 @@ function savePreference(pref: MusicPreference): void {
 export function useBackgroundMusic() {
   const isPlaying = useState<boolean>('music:isPlaying', () => false)
   const isUnlocked = useState<boolean>('music:isUnlocked', () => false)
-  const volume = useState<number>('music:volume', () => 0.38)
+  const volume = useState<number>('music:volume', () => 0.42)
   const hasError = useState<boolean>('music:hasError', () => false)
 
   const ensureHowl = (): Howl | null => {
@@ -60,6 +62,7 @@ export function useBackgroundMusic() {
       html5: false,
       onplay: () => {
         isPlaying.value = true
+        isUnlocked.value = true
         hasError.value = false
       },
       onpause: () => {
@@ -75,7 +78,11 @@ export function useBackgroundMusic() {
       onplayerror: () => {
         isPlaying.value = false
         howlInstance?.once('unlock', () => {
-          howlInstance?.play()
+          if (!userExplicitlyPaused && !loadPreference().muted) {
+            howlInstance?.volume(0)
+            howlInstance?.play()
+            howlInstance?.fade(0, volume.value, 1400)
+          }
         })
       },
     })
@@ -83,12 +90,53 @@ export function useBackgroundMusic() {
     return howlInstance
   }
 
+  const detachFallbackListeners = () => {
+    if (!import.meta.client || !fallbackListenersAttached) return
+    fallbackListenersAttached = false
+    window.removeEventListener('pointerdown', handleFirstInteraction)
+    window.removeEventListener('touchstart', handleFirstInteraction)
+    window.removeEventListener('keydown', handleFirstInteraction)
+  }
+
+  const handleFirstInteraction = () => {
+    detachFallbackListeners()
+    if (userExplicitlyPaused) return
+    startAfterInteraction()
+  }
+
   /**
-   * Starts music strictly after explicit user gesture ("Kutubxonaga kirish").
-   * Respects saved session mute/volume preferences.
+   * Attempts immediate autoplay on entry; if blocked by mobile Safari/Chrome/Telegram
+   * autoplay policy, attaches a silent one-time listener so the very first tap starts music.
+   */
+  const tryAutoStart = (): void => {
+    if (!import.meta.client) return
+    const pref = loadPreference()
+    volume.value = pref.volume
+    if (pref.muted || userExplicitlyPaused) return
+
+    const sound = ensureHowl()
+    if (!sound) return
+
+    if (!sound.playing()) {
+      sound.volume(0)
+      sound.play()
+      sound.fade(0, volume.value, 1600)
+    }
+
+    if (!fallbackListenersAttached) {
+      fallbackListenersAttached = true
+      window.addEventListener('pointerdown', handleFirstInteraction, { passive: true })
+      window.addEventListener('touchstart', handleFirstInteraction, { passive: true })
+      window.addEventListener('keydown', handleFirstInteraction, { passive: true })
+    }
+  }
+
+  /**
+   * Starts music synchronously inside a user tap/click gesture (100% iOS/Android safe).
    */
   const startAfterInteraction = (): void => {
     if (!import.meta.client) return
+    detachFallbackListeners()
     isUnlocked.value = true
     const pref = loadPreference()
     volume.value = pref.volume
@@ -96,7 +144,7 @@ export function useBackgroundMusic() {
     const sound = ensureHowl()
     if (!sound) return
 
-    if (pref.muted) {
+    if (pref.muted || userExplicitlyPaused) {
       isPlaying.value = false
       return
     }
@@ -104,14 +152,16 @@ export function useBackgroundMusic() {
     if (!sound.playing()) {
       sound.volume(0)
       sound.play()
-      sound.fade(0, volume.value, 1800)
+      sound.fade(0, volume.value, 1400)
     }
   }
 
   const play = (): void => {
     const sound = ensureHowl()
     if (!sound) return
+    userExplicitlyPaused = false
     isUnlocked.value = true
+    detachFallbackListeners()
     if (!sound.playing()) {
       sound.volume(0)
       sound.play()
@@ -121,6 +171,8 @@ export function useBackgroundMusic() {
   }
 
   const pause = (): void => {
+    userExplicitlyPaused = true
+    detachFallbackListeners()
     if (!howlInstance) return
     if (howlInstance.playing()) {
       howlInstance.fade(volume.value, 0, 350)
@@ -154,6 +206,7 @@ export function useBackgroundMusic() {
     isUnlocked: readonly(isUnlocked),
     volume: readonly(volume),
     hasError: readonly(hasError),
+    tryAutoStart,
     startAfterInteraction,
     play,
     pause,

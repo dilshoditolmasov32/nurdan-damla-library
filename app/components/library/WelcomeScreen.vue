@@ -212,11 +212,6 @@ const handleSubmit = () => {
             />
           </div>
         </div>
-        <span
-          class="mt-4 text-[11px] font-medium tracking-[0.28em] text-[#D4AF37] uppercase"
-        >
-          Nurdan Damla · 5 talik to‘plam
-        </span>
       </div>
 
       <!-- Collection Description right below the image -->

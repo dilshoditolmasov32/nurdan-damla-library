@@ -4,7 +4,7 @@ import type { PickupLocationConfig } from '~/types/booking'
 const runtimeConfig = useRuntimeConfig()
 
 const { visitorName, hydrate, saveVisitorName } = useVisitor()
-const { startAfterInteraction } = useBackgroundMusic()
+const { tryAutoStart, startAfterInteraction } = useBackgroundMusic()
 const {
   stage,
   books,
@@ -27,6 +27,7 @@ const {
 } = useLibrary()
 
 const isInitializing = ref(true)
+const isDataReady = ref(false)
 const savedNameForWelcome = ref('')
 
 const pickupLocation = computed<PickupLocationConfig>(() => ({
@@ -45,12 +46,16 @@ onMounted(async () => {
   }
 
   await Promise.all([loadBooks(), loadExistingBooking()])
+  isDataReady.value = true
 
-  // Brief graceful fade so fonts & initial stage settle cleanly
-  window.setTimeout(() => {
-    isInitializing.value = false
-  }, 260)
+  // Try starting music automatically if browser allows; fallback unlocks on first tap
+  tryAutoStart()
 })
+
+const handleOpenFromLoader = () => {
+  startAfterInteraction()
+  isInitializing.value = false
+}
 
 const handleStartAudio = () => {
   startAfterInteraction()
@@ -85,7 +90,11 @@ const handleReschedule = async () => {
 
 <template>
   <div class="relative min-h-[100dvh] w-full overflow-x-hidden">
-    <UiLoadingScreen :visible="isInitializing" label="Nurdan Damla ochilmoqda..." />
+    <UiLoadingScreen
+      :visible="isInitializing"
+      :ready="isDataReady"
+      @open="handleOpenFromLoader"
+    />
 
     <Transition
       mode="out-in"
