@@ -288,9 +288,120 @@
   pointer-events: none;
 }
 
+/* ==========================================================================
+   Realistic 3D Carved Walnut & Brass Library Doors
+   ========================================================================== */
+.door-stage-perspective {
+  perspective: 1850px;
+  perspective-origin: 50% 48%;
+}
+
+.door-wood-surface {
+  background-color: #24130A;
+  background-image:
+    radial-gradient(ellipse 90% 65% at 50% 42%, rgba(196, 134, 62, 0.16) 0%, rgba(44, 22, 10, 0.15) 55%, rgba(8, 4, 2, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 210, 152, 0.025) 0px,
+      rgba(255, 210, 152, 0.025) 2px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(0, 0, 0, 0.14) 5px,
+      rgba(130, 74, 34, 0.04) 5px,
+      rgba(130, 74, 34, 0.04) 11px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 220, 170, 0.015) 0px,
+      rgba(0, 0, 0, 0.08) 18px,
+      rgba(90, 48, 22, 0.04) 42px
+    ),
+    linear-gradient(180deg, #341C0F 0%, #241209 48%, #160A05 100%);
+}
+
+.door-carved-panel {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 30%, rgba(74, 42, 20, 0.52) 0%, rgba(28, 14, 7, 0.85) 70%, rgba(14, 7, 3, 0.96) 100%);
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.82),
+    inset 0 -2px 6px rgba(235, 184, 104, 0.2),
+    inset 2px 0 8px rgba(0, 0, 0, 0.65),
+    inset -2px 0 8px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(244, 200, 126, 0.25);
+}
+
+.door-brass-plate {
+  background: linear-gradient(145deg, #FCE3A6 0%, #D9A04C 36%, #8F5B1B 74%, #E6B566 100%);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 1px rgba(255, 250, 228, 0.85),
+    inset 0 -2px 4px rgba(72, 40, 8, 0.78);
+}
+
+.door-brass-ring {
+  border: 4px solid #E5B363;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.75),
+    0 0 14px rgba(242, 186, 94, 0.32),
+    inset 0 2px 3px rgba(255, 246, 214, 0.75),
+    inset 0 -2px 4px rgba(92, 52, 12, 0.85);
+}
+
+.door-light-rays {
+  background:
+    conic-gradient(
+      from 180deg at 50% 50%,
+      transparent 0deg,
+      rgba(255, 226, 158, 0.24) 18deg,
+      transparent 34deg,
+      rgba(255, 208, 118, 0.18) 54deg,
+      transparent 78deg,
+      rgba(255, 232, 174, 0.22) 115deg,
+      transparent 148deg,
+      rgba(255, 214, 134, 0.2) 174deg,
+      transparent 196deg,
+      rgba(255, 230, 168, 0.24) 232deg,
+      transparent 268deg,
+      rgba(255, 210, 122, 0.18) 308deg,
+      transparent 360deg
+    );
+}
+
+/* ==========================================================================
+   Library Scene — Golden Pedestal & Active Book Halo
+   ========================================================================== */
+.library-book-active-glow {
+  box-shadow:
+    0 0 0 2px rgba(255, 234, 184, 0.92),
+    0 0 32px rgba(244, 188, 88, 0.56),
+    0 0 64px rgba(226, 154, 52, 0.26),
+    0 22px 42px rgba(3, 8, 18, 0.85);
+}
+
+.library-book-side-shadow {
+  box-shadow:
+    0 0 0 1px rgba(235, 192, 122, 0.34),
+    0 18px 34px rgba(3, 8, 18, 0.82);
+}
+
+@keyframes lanternFlicker {
+  0%, 100% {
+    opacity: 0.82;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-lantern-glow {
+  animation: lanternFlicker 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snowflake,
   .animate-shimmer-soft,
+  .animate-lantern-glow,
   .cta-animated,
   .cta-sheen::after,
   .welcome-cta-sheen::after {

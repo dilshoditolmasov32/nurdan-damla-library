@@ -30,17 +30,15 @@ watch(
 
 const errorText = ref('')
 const isOpeningDoors = ref(false)
+const pendingVisitorName = ref('')
 const activeModal = ref<'books' | 'about' | 'contact' | null>(null)
 
 const rootRef = ref<HTMLElement | null>(null)
 const contentRef = ref<HTMLElement | null>(null)
 const inputElRef = ref<HTMLInputElement | null>(null)
-const leftDoorRef = ref<HTMLElement | null>(null)
-const rightDoorRef = ref<HTMLElement | null>(null)
-const seamGlowRef = ref<HTMLElement | null>(null)
 
 let introCtx: gsap.Context | null = null
-let doorTl: gsap.core.Timeline | null = null
+let exitTween: gsap.core.Tween | null = null
 
 const pickupInfo = computed(() => ({
   name: String(runtimeConfig.public.pickupLocationName || 'Nurdan Damla — Sovg‘a topshirish maskani'),
@@ -76,7 +74,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
   introCtx?.revert()
-  doorTl?.kill()
+  exitTween?.kill()
 })
 
 const focusNameInput = () => {
@@ -96,6 +94,12 @@ const handleNavbarEnter = () => {
   focusNameInput()
 }
 
+const handleDoorComplete = () => {
+  if (pendingVisitorName.value) {
+    emit('enter', pendingVisitorName.value)
+  }
+}
+
 const handleSubmit = () => {
   const trimmed = nameInput.value.trim()
   if (!trimmed) {
@@ -112,7 +116,7 @@ const handleSubmit = () => {
   errorText.value = ''
   activeModal.value = null
   if (isOpeningDoors.value) return
-  isOpeningDoors.value = true
+  pendingVisitorName.value = trimmed
 
   emit('startAudio')
 
@@ -123,55 +127,14 @@ const handleSubmit = () => {
     return
   }
 
-  doorTl = gsap.timeline({
-    onComplete: () => {
-      emit('enter', trimmed)
-    },
-  })
+  isOpeningDoors.value = true
 
-  doorTl
-    .to(contentRef.value, {
-      opacity: 0,
-      scale: 0.97,
-      duration: 0.42,
-      ease: 'power2.inOut',
-    })
-    .fromTo(
-      seamGlowRef.value,
-      { opacity: 0, scaleY: 0.3 },
-      { opacity: 1, scaleY: 1, duration: 0.42, ease: 'power2.out' },
-      '-=0.14',
-    )
-    .to(
-      leftDoorRef.value,
-      {
-        rotateY: -102,
-        xPercent: -14,
-        duration: 1.2,
-        ease: 'power3.inOut',
-      },
-      'doors',
-    )
-    .to(
-      rightDoorRef.value,
-      {
-        rotateY: 102,
-        xPercent: 14,
-        duration: 1.2,
-        ease: 'power3.inOut',
-      },
-      'doors',
-    )
-    .to(
-      seamGlowRef.value,
-      {
-        opacity: 0,
-        scaleX: 16,
-        duration: 0.85,
-        ease: 'power2.in',
-      },
-      'doors+=0.24',
-    )
+  exitTween = gsap.to(contentRef.value, {
+    opacity: 0,
+    scale: 0.96,
+    duration: 0.5,
+    ease: 'power2.inOut',
+  })
 }
 </script>
 
@@ -304,43 +267,12 @@ const handleSubmit = () => {
       </svg>
     </div>
 
-    <!-- Magical Royal Double Doors Transition Overlay -->
-    <div
-      class="pointer-events-none fixed inset-0 z-50 flex perspective-1200"
-      :class="isOpeningDoors ? 'opacity-100' : 'opacity-0'"
-      aria-hidden="true"
-    >
-      <div
-        ref="leftDoorRef"
-        class="relative h-full w-1/2 origin-left border-r border-[#E8BE78]/45 bg-gradient-to-br from-[#12233E] via-[#0A1527] to-[#050B16] shadow-[inset_-18px_0_40px_rgba(0,0,0,0.78)]"
-      >
-        <div class="m-5 flex h-[calc(100%-2.5rem)] flex-col justify-between rounded-sm border border-[#E8BE78]/30 p-4">
-          <div class="h-1/2 rounded-sm border border-[#E8BE78]/18 bg-[#060E1C]/55" />
-          <div class="my-4 flex justify-end">
-            <div class="h-12 w-2.5 rounded-full bg-gradient-to-b from-[#FFF0C8] via-[#E8B86A] to-[#9E6520] shadow-[0_0_16px_rgba(232,184,106,0.65)]" />
-          </div>
-          <div class="h-1/3 rounded-sm border border-[#E8BE78]/18 bg-[#060E1C]/55" />
-        </div>
-      </div>
-
-      <div
-        ref="seamGlowRef"
-        class="absolute top-0 left-1/2 z-10 h-full w-6 -translate-x-1/2 bg-gradient-to-b from-[#FFF1CC]/35 via-[#F3B95F]/95 to-[#FFF1CC]/35 opacity-0 blur-md"
-      />
-
-      <div
-        ref="rightDoorRef"
-        class="relative h-full w-1/2 origin-right border-l border-[#E8BE78]/45 bg-gradient-to-bl from-[#12233E] via-[#0A1527] to-[#050B16] shadow-[inset_18px_0_40px_rgba(0,0,0,0.78)]"
-      >
-        <div class="m-5 flex h-[calc(100%-2.5rem)] flex-col justify-between rounded-sm border border-[#E8BE78]/30 p-4">
-          <div class="h-1/2 rounded-sm border border-[#E8BE78]/18 bg-[#060E1C]/55" />
-          <div class="my-4 flex justify-start">
-            <div class="h-12 w-2.5 rounded-full bg-gradient-to-b from-[#FFF0C8] via-[#E8B86A] to-[#9E6520] shadow-[0_0_16px_rgba(232,184,106,0.65)]" />
-          </div>
-          <div class="h-1/3 rounded-sm border border-[#E8BE78]/18 bg-[#060E1C]/55" />
-        </div>
-      </div>
-    </div>
+    <!-- Realistic 3D Carved Wooden Library Double Doors Transition -->
+    <LibraryDoorTransition
+      :active="isOpeningDoors"
+      :visitor-name="pendingVisitorName"
+      @complete="handleDoorComplete"
+    />
 
     <!-- Main Interactive Content Wrapper -->
     <div ref="contentRef" class="relative z-10 flex min-h-[100dvh] w-full flex-col">
