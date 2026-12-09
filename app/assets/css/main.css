@@ -103,26 +103,29 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* Floating ambient particles */
-@keyframes floatDust {
+/* Gentle multi-depth falling snowfall */
+@keyframes snowfall {
   0% {
-    transform: translate3d(0, 0, 0) scale(0.9);
+    transform: translate3d(0, -12vh, 0);
     opacity: 0;
   }
-  20% {
-    opacity: var(--dust-opacity, 0.45);
+  8% {
+    opacity: var(--snow-opacity, 0.8);
   }
-  80% {
-    opacity: var(--dust-opacity, 0.45);
+  50% {
+    transform: translate3d(var(--snow-sway, 24px), 50vh, 0);
+  }
+  92% {
+    opacity: var(--snow-opacity, 0.8);
   }
   100% {
-    transform: translate3d(var(--dust-dx, 18px), var(--dust-dy, -90px), 0) scale(1.1);
+    transform: translate3d(var(--snow-sway-end, -14px), 112vh, 0);
     opacity: 0;
   }
 }
 
-.dust-particle {
-  animation: floatDust var(--dust-duration, 14s) ease-in-out var(--dust-delay, 0s) infinite;
+.snowflake {
+  animation: snowfall var(--snow-duration, 12s) linear var(--snow-delay, 0s) infinite;
   will-change: transform, opacity;
 }
 
@@ -187,7 +190,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dust-particle,
+  .snowflake,
   .animate-shimmer-soft,
   .cta-animated,
   .cta-sheen::after {
