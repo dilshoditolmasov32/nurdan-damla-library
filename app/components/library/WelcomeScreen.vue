@@ -288,9 +288,7 @@ const handleSubmit = () => {
         </UiAppButton>
       </form>
 
-      <p class="welcome-reveal mt-6 text-[11px] tracking-wide text-[#B9A68C]/55">
-        Sokin kutubxona musiqasi kirganingizdan so‘ng boshlanadi
-      </p>
+     
     </div>
   </section>
 </template>
