@@ -26,8 +26,6 @@ const {
   confirmPickupBooking,
 } = useLibrary()
 
-const isInitializing = ref(true)
-const isDataReady = ref(false)
 const savedNameForWelcome = ref('')
 
 const pickupLocation = computed<PickupLocationConfig>(() => ({
@@ -46,16 +44,10 @@ onMounted(async () => {
   }
 
   await Promise.all([loadBooks(), loadExistingBooking()])
-  isDataReady.value = true
 
-  // Try starting music automatically if browser allows; fallback unlocks on first tap
+  // Try starting music immediately; mobile browsers unlock cleanly on first touch
   tryAutoStart()
 })
-
-const handleOpenFromLoader = () => {
-  startAfterInteraction()
-  isInitializing.value = false
-}
 
 const handleStartAudio = () => {
   startAfterInteraction()
@@ -90,12 +82,6 @@ const handleReschedule = async () => {
 
 <template>
   <div class="relative min-h-[100dvh] w-full overflow-x-hidden">
-    <UiLoadingScreen
-      :visible="isInitializing"
-      :ready="isDataReady"
-      @open="handleOpenFromLoader"
-    />
-
     <Transition
       mode="out-in"
       enter-active-class="transition-all duration-500 ease-out"
