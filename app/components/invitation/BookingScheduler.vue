@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { ArrowLeft, ArrowRight, Calendar, CheckCircle2 } from 'lucide-vue-next'
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-vue-next'
 import { toISODateString } from '~/data/availability'
 import type { AvailabilitySnapshot } from '~/types/booking'
 
@@ -208,44 +208,10 @@ const handleConfirm = () => {
          BOOKING CONTAINER (Borderless on Mobile, Ornate Ogee Frame on Desktop)
          ===================================================================== -->
     <div ref="wrapperRef" class="relative z-10 mx-auto w-full max-w-[440px] md:mt-6 md:max-w-[820px]">
-      <!-- DESKTOP ONLY: Top Pointed Islamic Ogee Crest Arch -->
-      <div class="hidden md:flex relative z-20 mx-auto -mb-[1px] w-[270px] flex-col items-center">
-        <svg
-          class="block h-[62px] w-full"
-          viewBox="0 0 280 64"
-          fill="none"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M2 64 C48 62, 82 40, 114 24 C126 18, 134 10, 140 2 C146 10, 154 18, 166 24 C198 40, 232 62, 278 64 Z"
-            fill="#0C192F"
-          />
-          <path
-            d="M2 63 C48 61, 82 39, 114 23 C126 17, 134 10, 140 2 C146 10, 154 17, 166 23 C198 39, 232 61, 278 63"
-            stroke="#E8BE76"
-            stroke-width="1.5"
-          />
-        </svg>
-
-        <!-- Calendar Emblem & Label inside Desktop Crest -->
-        <div class="pointer-events-none absolute inset-x-0 bottom-0.5 flex flex-col items-center">
-          <Calendar class="h-5 w-5 text-[#F4D08B]" aria-hidden="true" />
-          <p class="mt-1 text-[10.5px] font-semibold tracking-[0.2em] text-[#F2CA82] uppercase">
-            Olib ketish vaqti
-          </p>
-        </div>
-      </div>
-
       <!-- Main Card (Borderless transparent on mobile, ornate framed midnight card on md+) -->
       <div
-        class="relative px-0 py-1 md:rounded-[28px] md:border md:border-[#E6BE78]/65 md:bg-gradient-to-b md:from-[#0C192F]/96 md:via-[#081224]/97 md:to-[#060E1C]/98 md:px-8 md:pt-6 md:pb-8 md:shadow-[0_28px_72px_rgba(0,0,0,0.85),0_0_46px_rgba(232,184,104,0.16)] md:backdrop-blur-md lg:px-10"
+        class="relative px-0 py-1 md:rounded-[28px] md:border md:border-[#E6BE78]/65 md:bg-gradient-to-b md:from-[#0C192F]/96 md:via-[#081224]/97 md:to-[#060E1C]/98 md:px-8 md:pt-8 md:pb-8 md:shadow-[0_28px_72px_rgba(0,0,0,0.85),0_0_46px_rgba(232,184,104,0.16)] md:backdrop-blur-md lg:px-10"
       >
-        <!-- Desktop: Mask top border cleanly under the ogee crest -->
-        <div
-          class="hidden md:block pointer-events-none absolute -top-px left-1/2 h-[3px] w-[264px] -translate-x-1/2 bg-[#0C192F]"
-          aria-hidden="true"
-        />
 
         <!-- Desktop: Delicate Golden Corner Filigree Scrolls (4 corners) -->
         <svg class="hidden md:block pointer-events-none absolute top-2 left-2 h-11 w-11 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
@@ -267,14 +233,6 @@ const handleConfirm = () => {
 
         <!-- Heading + Ornate Divider -->
         <header class="relative z-10 text-center">
-          <!-- Mobile Clean Top Label (no outer "uycha" border!) -->
-          <div class="mb-2 flex flex-col items-center md:hidden">
-            <Calendar class="h-5 w-5 text-[#F4D08B]" aria-hidden="true" />
-            <p class="mt-1 text-[10.5px] font-semibold tracking-[0.22em] text-[#F2CA82] uppercase">
-              Olib ketish vaqti
-            </p>
-          </div>
-
           <h1 class="font-editorial text-[26px] leading-[1.16] font-semibold text-white sm:text-[32px] lg:text-[35px]">
             Buyurtmangizni qachon
             <br />

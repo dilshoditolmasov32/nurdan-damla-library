@@ -32,9 +32,9 @@ let resizeHandler: (() => void) | null = null
 let visibilityHandler: (() => void) | null = null
 
 const flakeCount = computed(() => {
-  if (props.density === 'subtle') return 36
-  if (props.density === 'rich') return 78
-  return 54
+  if (props.density === 'subtle') return 50
+  if (props.density === 'rich') return 108
+  return 78
 })
 
 /**
@@ -215,13 +215,13 @@ function createFlake(width: number, height: number, randomY: boolean): Snowflake
     x: Math.random() * width,
     y: randomY ? Math.random() * height : -size - Math.random() * 40,
     size,
-    speedY: (22 + Math.random() * 24) * depth,
-    speedX: (-6 + Math.random() * 14) * depth,
-    swayAmp: 12 + Math.random() * 22,
-    swayFreq: 0.45 + Math.random() * 0.65,
+    speedY: (34 + Math.random() * 34) * depth,
+    speedX: (-8 + Math.random() * 18) * depth,
+    swayAmp: 14 + Math.random() * 24,
+    swayFreq: 0.6 + Math.random() * 0.8,
     swayPhase: Math.random() * Math.PI * 2,
     rotation: Math.random() * Math.PI * 2,
-    rotationSpeed: (Math.random() < 0.5 ? -1 : 1) * (0.18 + Math.random() * 0.48),
+    rotationSpeed: (Math.random() < 0.5 ? -1 : 1) * (0.26 + Math.random() * 0.62),
     opacity,
     twinklePhase: Math.random() * Math.PI * 2,
     twinkleSpeed: 0.8 + Math.random() * 1.4,
@@ -264,7 +264,7 @@ onMounted(() => {
   syncCanvasSize()
 
   // Scale count gracefully for compact mobile screens so it never crowds content
-  const responsiveCount = width < 640 ? Math.round(flakeCount.value * 0.72) : flakeCount.value
+  const responsiveCount = width < 640 ? Math.round(flakeCount.value * 0.82) : flakeCount.value
   const flakes: Snowflake[] = Array.from({ length: responsiveCount }, () =>
     createFlake(width, height, true),
   )
