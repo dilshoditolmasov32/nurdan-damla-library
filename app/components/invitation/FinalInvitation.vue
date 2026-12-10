@@ -44,6 +44,7 @@ const launchCelebration = async () => {
 
   try {
     const { confetti } = await import('@tsparticles/confetti')
+    await confetti.init()
 
     // Wave 1: Center festive burst
     void confetti('nurdan-celebration', {
