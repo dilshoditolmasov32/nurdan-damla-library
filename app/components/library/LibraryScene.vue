@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { CalendarCheck, ArrowRight } from 'lucide-vue-next'
 import type { Book } from '~/types/book'
 import type { Booking } from '~/types/booking'
 
@@ -308,10 +307,6 @@ onBeforeUnmount(() => {
             <path d="M111 8 L120 2 L129 8 L120 14 Z" fill="#F8D99B" />
           </svg>
         </div>
-
-        <p class="mx-auto max-w-[330px] text-[14px] leading-[1.58] text-[#E4ECF7]/90 sm:max-w-[420px] sm:text-[15.5px]">
-          Bu kichik kutubxonada siz uchun bir nechta hikoyalar yashiringan.
-        </p>
       </header>
 
       <!-- Interactive 5-Book Carousel on Glowing Carved Golden Pedestal -->
@@ -322,19 +317,6 @@ onBeforeUnmount(() => {
           @update:active-index="$emit('update:activeIndex', $event)"
           @open-book="$emit('openBook', $event)"
         />
-      </div>
-
-      <!-- Subtle Quick Access Pill for Existing Invitation (when already booked) -->
-      <div v-if="currentBooking" class="library-fade-up mt-4">
-        <button
-          type="button"
-          class="inline-flex items-center gap-2 rounded-full border border-[#E5BC7C]/50 bg-[#0A1527]/78 px-4 py-2 text-xs font-medium text-[#FCE7BE] backdrop-blur-sm transition hover:border-[#F8D89A] hover:bg-[#142540] cursor-pointer"
-          @click="$emit('viewInvitation')"
-        >
-          <CalendarCheck class="h-3.5 w-3.5 text-[#F2C77E]" aria-hidden="true" />
-          <span>Mening taklifnomam</span>
-          <ArrowRight class="h-3.5 w-3.5 text-[#F2C77E]" aria-hidden="true" />
-        </button>
       </div>
     </div>
   </section>
