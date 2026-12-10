@@ -1,8 +1,7 @@
 import { Howl } from 'howler'
 
-const MUSIC_PREF_KEY = 'nurdan_damla_music_pref_v2'
-// Cache-bust query so browsers immediately pick up the new romantic piano track
-const DEFAULT_AUDIO_SRC = '/audio/library-ambient.wav?v=2'
+const MUSIC_PREF_KEY = 'nurdan_damla_music_pref_v3'
+const DEFAULT_AUDIO_SRC = '/audio/magic.mp3'
 
 interface MusicPreference {
   muted: boolean
@@ -15,21 +14,21 @@ let unlockListenersAttached = false
 
 function loadPreference(): MusicPreference {
   if (!import.meta.client) {
-    return { muted: false, volume: 0.48 }
+    return { muted: false, volume: 0.6 }
   }
   try {
     const raw = window.sessionStorage.getItem(MUSIC_PREF_KEY)
-    if (!raw) return { muted: false, volume: 0.48 }
+    if (!raw) return { muted: false, volume: 0.6 }
     const parsed = JSON.parse(raw) as Partial<MusicPreference>
     return {
       muted: Boolean(parsed.muted),
       volume:
         typeof parsed.volume === 'number' && parsed.volume >= 0 && parsed.volume <= 1
           ? parsed.volume
-          : 0.48,
+          : 0.6,
     }
   } catch {
-    return { muted: false, volume: 0.48 }
+    return { muted: false, volume: 0.6 }
   }
 }
 
@@ -45,7 +44,7 @@ function savePreference(pref: MusicPreference): void {
 export function useBackgroundMusic() {
   const isPlaying = useState<boolean>('music:isPlaying', () => false)
   const isUnlocked = useState<boolean>('music:isUnlocked', () => false)
-  const volume = useState<number>('music:volume', () => 0.48)
+  const volume = useState<number>('music:volume', () => 0.6)
   const hasError = useState<boolean>('music:hasError', () => false)
 
   const ensureHowl = (): Howl | null => {
@@ -57,10 +56,11 @@ export function useBackgroundMusic() {
 
     howlInstance = new Howl({
       src: [DEFAULT_AUDIO_SRC],
+      format: ['mp3'],
       loop: true,
-      volume: 0,
+      volume: pref.volume,
       preload: true,
-      html5: false,
+      html5: true,
       onplay: () => {
         isPlaying.value = true
         isUnlocked.value = true
@@ -81,9 +81,8 @@ export function useBackgroundMusic() {
         isPlaying.value = false
         howlInstance?.once('unlock', () => {
           if (!userExplicitlyPaused && !loadPreference().muted) {
-            howlInstance?.volume(0)
+            howlInstance?.volume(volume.value)
             howlInstance?.play()
-            howlInstance?.fade(0, volume.value, 1200)
           }
         })
       },
@@ -135,9 +134,8 @@ export function useBackgroundMusic() {
     attachUnlockListeners()
 
     if (!sound.playing()) {
-      sound.volume(0)
+      sound.volume(volume.value)
       sound.play()
-      sound.fade(0, volume.value, 1400)
     }
   }
 
@@ -159,9 +157,8 @@ export function useBackgroundMusic() {
     }
 
     if (!sound.playing()) {
-      sound.volume(0)
+      sound.volume(volume.value)
       sound.play()
-      sound.fade(0, volume.value, 1100)
     }
   }
 
@@ -172,9 +169,8 @@ export function useBackgroundMusic() {
     isUnlocked.value = true
     detachUnlockListeners()
     if (!sound.playing()) {
-      sound.volume(0)
+      sound.volume(volume.value)
       sound.play()
-      sound.fade(0, volume.value, 700)
     }
     savePreference({ muted: false, volume: volume.value })
   }
