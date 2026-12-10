@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Clock, ChevronUp, ChevronDown, ChevronsUpDown } from 'lucide-vue-next'
+import { Clock, ChevronsUpDown } from 'lucide-vue-next'
 
 interface Props {
   modelValue: string | null
@@ -11,9 +11,26 @@ const emit = defineEmits<{
   'update:modelValue': [time: string]
 }>()
 
-const ITEM_HEIGHT = 48
-const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
-const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))
+const ITEM_HEIGHT = 44
+const COPIES = 5
+const MID_COPY = 2
+
+const HOURS_BASE = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0'))
+const MINUTES_BASE = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'))
+
+const HOURS_LOOP = Array.from({ length: 24 * COPIES }, (_, idx) => ({
+  key: `h-${idx}`,
+  index: idx,
+  value: idx % 24,
+  label: HOURS_BASE[idx % 24]!,
+}))
+
+const MINUTES_LOOP = Array.from({ length: 60 * COPIES }, (_, idx) => ({
+  key: `m-${idx}`,
+  index: idx,
+  value: idx % 60,
+  label: MINUTES_BASE[idx % 60]!,
+}))
 
 const parseInitial = () => {
   if (props.modelValue && /^\d{2}:\d{2}$/.test(props.modelValue)) {
@@ -30,11 +47,17 @@ const initial = parseInitial()
 const selectedHour = ref(initial.hour)
 const selectedMinute = ref(initial.minute)
 
+// Continuous fractional scroll indices for buttery 3D drum curvature
+const hourFloat = ref(MID_COPY * 24 + initial.hour)
+const minuteFloat = ref(MID_COPY * 60 + initial.minute)
+
 const hourWheelRef = ref<HTMLElement | null>(null)
 const minuteWheelRef = ref<HTMLElement | null>(null)
 
-let hourScrollTimer: ReturnType<typeof setTimeout> | null = null
-let minuteScrollTimer: ReturnType<typeof setTimeout> | null = null
+let hourRaf: number | null = null
+let minuteRaf: number | null = null
+let hourIdleTimer: ReturnType<typeof setTimeout> | null = null
+let minuteIdleTimer: ReturnType<typeof setTimeout> | null = null
 
 const emitFormatted = () => {
   const hh = String(selectedHour.value).padStart(2, '0')
@@ -42,67 +65,164 @@ const emitFormatted = () => {
   emit('update:modelValue', `${hh}:${mm}`)
 }
 
-const scrollWheelTo = (el: HTMLElement | null, index: number, smooth = true) => {
+const recenterIfNeeded = (
+  el: HTMLElement | null,
+  baseLen: number,
+  floatRef: Ref<number>,
+) => {
   if (!el) return
-  el.scrollTo({
-    top: index * ITEM_HEIGHT,
-    behavior: smooth ? 'smooth' : 'auto',
-  })
-}
-
-const selectHour = (idx: number, smooth = true) => {
-  const clamped = ((idx % 24) + 24) % 24
-  selectedHour.value = clamped
-  scrollWheelTo(hourWheelRef.value, clamped, smooth)
-  emitFormatted()
-}
-
-const selectMinute = (idx: number, smooth = true) => {
-  const clamped = ((idx % 60) + 60) % 60
-  selectedMinute.value = clamped
-  scrollWheelTo(minuteWheelRef.value, clamped, smooth)
-  emitFormatted()
+  const currentIdx = Math.round(el.scrollTop / ITEM_HEIGHT)
+  const minSafe = baseLen
+  const maxSafe = baseLen * (COPIES - 1) - 1
+  if (currentIdx < minSafe || currentIdx > maxSafe) {
+    const targetIdx = MID_COPY * baseLen + ((currentIdx % baseLen) + baseLen) % baseLen
+    el.scrollTop = targetIdx * ITEM_HEIGHT
+    floatRef.value = targetIdx
+  }
 }
 
 const onHourScroll = () => {
-  if (!hourWheelRef.value) return
-  const rawIndex = Math.round(hourWheelRef.value.scrollTop / ITEM_HEIGHT)
-  const clamped = Math.max(0, Math.min(23, rawIndex))
-  if (clamped !== selectedHour.value) {
-    selectedHour.value = clamped
-    emitFormatted()
-  }
-  if (hourScrollTimer) clearTimeout(hourScrollTimer)
-  hourScrollTimer = setTimeout(() => {
-    scrollWheelTo(hourWheelRef.value, selectedHour.value, true)
-  }, 110)
+  if (hourRaf !== null) return
+  hourRaf = requestAnimationFrame(() => {
+    hourRaf = null
+    const el = hourWheelRef.value
+    if (!el) return
+    const exact = el.scrollTop / ITEM_HEIGHT
+    hourFloat.value = exact
+    const nextVal = ((Math.round(exact) % 24) + 24) % 24
+    if (nextVal !== selectedHour.value) {
+      selectedHour.value = nextVal
+      emitFormatted()
+    }
+    if (hourIdleTimer) clearTimeout(hourIdleTimer)
+    hourIdleTimer = setTimeout(() => {
+      recenterIfNeeded(hourWheelRef.value, 24, hourFloat)
+    }, 280)
+  })
 }
 
 const onMinuteScroll = () => {
-  if (!minuteWheelRef.value) return
-  const rawIndex = Math.round(minuteWheelRef.value.scrollTop / ITEM_HEIGHT)
-  const clamped = Math.max(0, Math.min(59, rawIndex))
-  if (clamped !== selectedMinute.value) {
-    selectedMinute.value = clamped
-    emitFormatted()
-  }
-  if (minuteScrollTimer) clearTimeout(minuteScrollTimer)
-  minuteScrollTimer = setTimeout(() => {
-    scrollWheelTo(minuteWheelRef.value, selectedMinute.value, true)
-  }, 110)
+  if (minuteRaf !== null) return
+  minuteRaf = requestAnimationFrame(() => {
+    minuteRaf = null
+    const el = minuteWheelRef.value
+    if (!el) return
+    const exact = el.scrollTop / ITEM_HEIGHT
+    minuteFloat.value = exact
+    const nextVal = ((Math.round(exact) % 60) + 60) % 60
+    if (nextVal !== selectedMinute.value) {
+      selectedMinute.value = nextVal
+      emitFormatted()
+    }
+    if (minuteIdleTimer) clearTimeout(minuteIdleTimer)
+    minuteIdleTimer = setTimeout(() => {
+      recenterIfNeeded(minuteWheelRef.value, 60, minuteFloat)
+    }, 280)
+  })
 }
+
+const tapHourItem = (loopIdx: number) => {
+  const el = hourWheelRef.value
+  if (!el) return
+  el.scrollTo({
+    top: loopIdx * ITEM_HEIGHT,
+    behavior: 'smooth',
+  })
+}
+
+const tapMinuteItem = (loopIdx: number) => {
+  const el = minuteWheelRef.value
+  if (!el) return
+  el.scrollTo({
+    top: loopIdx * ITEM_HEIGHT,
+    behavior: 'smooth',
+  })
+}
+
+// Smooth continuous 3D drum item styling (no discrete jumps!)
+const getDrumItemStyle = (loopIdx: number, floatPos: number) => {
+  const dist = loopIdx - floatPos
+  const absDist = Math.abs(dist)
+  if (absDist > 3.2) {
+    return {
+      opacity: '0',
+      transform: 'scale(0.74)',
+    }
+  }
+  const scale = Math.max(0.76, 1.08 - absDist * 0.14)
+  const opacity = Math.max(0.14, 1 - absDist * 0.34)
+  const rotateX = Math.max(-52, Math.min(52, dist * -22))
+  return {
+    opacity: opacity.toFixed(3),
+    transform: `perspective(360px) rotateX(${rotateX.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
+  }
+}
+
+// Mouse drag support for desktop users (native touch handles mobile directly!)
+const createDesktopDrag = (wheelRef: Ref<HTMLElement | null>) => {
+  let active = false
+  let startY = 0
+  let startScrollTop = 0
+
+  const onMouseDown = (e: MouseEvent) => {
+    const el = wheelRef.value
+    if (!el) return
+    active = true
+    startY = e.clientY
+    startScrollTop = el.scrollTop
+    el.style.scrollSnapType = 'none'
+    window.addEventListener('mousemove', onMouseMove)
+    window.addEventListener('mouseup', onMouseUp)
+  }
+
+  const onMouseMove = (e: MouseEvent) => {
+    if (!active || !wheelRef.value) return
+    const dy = e.clientY - startY
+    wheelRef.value.scrollTop = startScrollTop - dy
+  }
+
+  const onMouseUp = () => {
+    if (!active) return
+    active = false
+    window.removeEventListener('mousemove', onMouseMove)
+    window.removeEventListener('mouseup', onMouseUp)
+    const el = wheelRef.value
+    if (!el) return
+    const snappedIdx = Math.round(el.scrollTop / ITEM_HEIGHT)
+    el.style.scrollSnapType = 'y mandatory'
+    el.scrollTo({
+      top: snappedIdx * ITEM_HEIGHT,
+      behavior: 'smooth',
+    })
+  }
+
+  return { onMouseDown }
+}
+
+const hourDrag = createDesktopDrag(hourWheelRef)
+const minuteDrag = createDesktopDrag(minuteWheelRef)
 
 onMounted(() => {
   nextTick(() => {
-    scrollWheelTo(hourWheelRef.value, selectedHour.value, false)
-    scrollWheelTo(minuteWheelRef.value, selectedMinute.value, false)
+    if (hourWheelRef.value) {
+      const startIdx = MID_COPY * 24 + selectedHour.value
+      hourWheelRef.value.scrollTop = startIdx * ITEM_HEIGHT
+      hourFloat.value = startIdx
+    }
+    if (minuteWheelRef.value) {
+      const startIdx = MID_COPY * 60 + selectedMinute.value
+      minuteWheelRef.value.scrollTop = startIdx * ITEM_HEIGHT
+      minuteFloat.value = startIdx
+    }
     emitFormatted()
   })
 })
 
 onBeforeUnmount(() => {
-  if (hourScrollTimer) clearTimeout(hourScrollTimer)
-  if (minuteScrollTimer) clearTimeout(minuteScrollTimer)
+  if (hourRaf !== null) cancelAnimationFrame(hourRaf)
+  if (minuteRaf !== null) cancelAnimationFrame(minuteRaf)
+  if (hourIdleTimer) clearTimeout(hourIdleTimer)
+  if (minuteIdleTimer) clearTimeout(minuteIdleTimer)
 })
 </script>
 
@@ -119,24 +239,24 @@ onBeforeUnmount(() => {
       </span>
     </div>
 
-    <!-- Alarm-Clock Style Scroll Wheel Container -->
+    <!-- Native Phone Alarm-Clock Style 3D Drum Picker -->
     <div
-      class="relative flex flex-1 flex-col justify-center overflow-hidden rounded-2xl border border-[#DFB572]/45 bg-[#071122]/88 px-4 py-4 shadow-[inset_0_1px_0_rgba(255,235,190,0.08)]"
+      class="relative flex flex-1 flex-col justify-center overflow-hidden rounded-2xl border border-[#DFB572]/45 bg-[#071122]/88 px-3 py-3.5 shadow-[inset_0_1px_0_rgba(255,235,190,0.08)] sm:px-4"
       role="group"
       aria-label="Soat va daqiqa tanlash"
     >
       <!-- Column Captions -->
-      <div class="mb-2 grid grid-cols-[1fr_auto_1fr] items-center text-center text-[13px] font-medium text-[#E8EFFA]">
+      <div class="mb-1.5 grid grid-cols-[1fr_auto_1fr] items-center text-center text-[12.5px] font-medium text-[#DCE5F4]/90">
         <span>Soat</span>
         <span class="w-8" aria-hidden="true" />
         <span>Daqiqa</span>
       </div>
 
-      <!-- Drum Wheels Stage -->
+      <!-- 5-Row 3D Cylinder Wheel Stage (220px = 5 × 44px) -->
       <div class="relative grid grid-cols-[1fr_auto_1fr] items-center">
-        <!-- Center Glowing Golden Horizontal Pill Band (matching mockup!) -->
+        <!-- Center Glowing Golden Horizontal Pill Band -->
         <div
-          class="pointer-events-none absolute inset-x-1 top-1/2 z-0 h-[48px] -translate-y-1/2 rounded-full border border-[#FFE5A8]/85 shadow-[0_0_24px_rgba(244,180,78,0.46),inset_0_1px_1px_rgba(255,250,232,0.68),inset_0_-2px_6px_rgba(112,56,12,0.4)]"
+          class="pointer-events-none absolute inset-x-1 top-1/2 z-0 h-[44px] -translate-y-1/2 rounded-full border border-[#FFE5A8]/85 shadow-[0_0_24px_rgba(244,180,78,0.46),inset_0_1px_1px_rgba(255,250,232,0.68),inset_0_-2px_6px_rgba(112,56,12,0.4)]"
           style="
             background:
               radial-gradient(ellipse 65% 120% at 50% 50%, rgba(255, 224, 150, 0.5) 0%, transparent 72%),
@@ -145,118 +265,72 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         />
 
-        <!-- Top & Bottom Fade Masks -->
+        <!-- Smooth Top & Bottom Cylinder Shadow Masks -->
         <div
-          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-14 bg-gradient-to-b from-[#071122] via-[#071122]/78 to-transparent"
+          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-[72px] bg-gradient-to-b from-[#071122] via-[#071122]/70 to-transparent"
           aria-hidden="true"
         />
         <div
-          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14 bg-gradient-to-t from-[#071122] via-[#071122]/78 to-transparent"
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[72px] bg-gradient-to-t from-[#071122] via-[#071122]/70 to-transparent"
           aria-hidden="true"
         />
 
-        <!-- HOURS WHEEL -->
-        <div class="relative z-[1] flex flex-col items-center">
-          <button
-            type="button"
-            aria-label="Oldingi soat"
-            class="relative z-20 mb-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#C8D4E6]/85 transition-colors hover:text-[#F8DA9B] active:scale-90 cursor-pointer"
-            @click="selectHour(selectedHour - 1)"
-          >
-            <ChevronUp class="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <div
-            ref="hourWheelRef"
-            class="alarm-wheel h-[144px] w-full overflow-y-scroll snap-y snap-mandatory"
-            @scroll="onHourScroll"
-          >
-            <div class="h-[48px]" aria-hidden="true" />
-
-            <button
-              v-for="(hourLabel, idx) in HOURS"
-              :key="hourLabel"
-              type="button"
-              class="flex h-[48px] w-full snap-center items-center justify-center tabular-nums transition-all duration-150 cursor-pointer"
-              :class="
-                idx === selectedHour
-                  ? 'text-[27px] font-bold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] scale-105'
-                  : Math.abs(idx - selectedHour) === 1
-                    ? 'text-[20px] font-medium text-[#C5D2E4]/75'
-                    : 'text-[17px] text-[#9EB0CA]/32'
-              "
-              @click="selectHour(idx)"
-            >
-              {{ hourLabel }}
-            </button>
-
-            <div class="h-[48px]" aria-hidden="true" />
-          </div>
+        <!-- HOURS DRUM -->
+        <div
+          ref="hourWheelRef"
+          class="alarm-wheel relative z-[1] h-[220px] w-full overflow-y-scroll snap-y snap-mandatory select-none cursor-grab active:cursor-grabbing"
+          aria-label="Soat"
+          @scroll.passive="onHourScroll"
+          @mousedown="hourDrag.onMouseDown"
+        >
+          <div class="h-[88px]" aria-hidden="true" />
 
           <button
+            v-for="item in HOURS_LOOP"
+            :key="item.key"
             type="button"
-            aria-label="Keyingi soat"
-            class="relative z-20 mt-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#C8D4E6]/85 transition-colors hover:text-[#F8DA9B] active:scale-90 cursor-pointer"
-            @click="selectHour(selectedHour + 1)"
+            class="flex h-[44px] w-full snap-center items-center justify-center text-[25px] font-semibold tabular-nums text-white will-change-transform cursor-pointer"
+            :class="Math.abs(item.index - hourFloat) < 0.45 ? 'font-bold drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]' : 'text-[#D3DEEE]'"
+            :style="getDrumItemStyle(item.index, hourFloat)"
+            @click="tapHourItem(item.index)"
           >
-            <ChevronDown class="h-4 w-4" aria-hidden="true" />
+            {{ item.label }}
           </button>
+
+          <div class="h-[88px]" aria-hidden="true" />
         </div>
 
         <!-- Center Subtle Golden Up/Down Indicator -->
         <div
-          class="relative z-10 flex w-8 items-center justify-center text-[#FFF2CE]/90"
+          class="pointer-events-none relative z-10 flex w-8 items-center justify-center text-[#FFF2CE]/90"
           aria-hidden="true"
         >
           <ChevronsUpDown class="h-4 w-4" />
         </div>
 
-        <!-- MINUTES WHEEL -->
-        <div class="relative z-[1] flex flex-col items-center">
-          <button
-            type="button"
-            aria-label="Oldingi daqiqa"
-            class="relative z-20 mb-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#C8D4E6]/85 transition-colors hover:text-[#F8DA9B] active:scale-90 cursor-pointer"
-            @click="selectMinute(selectedMinute - 1)"
-          >
-            <ChevronUp class="h-4 w-4" aria-hidden="true" />
-          </button>
-
-          <div
-            ref="minuteWheelRef"
-            class="alarm-wheel h-[144px] w-full overflow-y-scroll snap-y snap-mandatory"
-            @scroll="onMinuteScroll"
-          >
-            <div class="h-[48px]" aria-hidden="true" />
-
-            <button
-              v-for="(minLabel, idx) in MINUTES"
-              :key="minLabel"
-              type="button"
-              class="flex h-[48px] w-full snap-center items-center justify-center tabular-nums transition-all duration-150 cursor-pointer"
-              :class="
-                idx === selectedMinute
-                  ? 'text-[27px] font-bold text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)] scale-105'
-                  : Math.abs(idx - selectedMinute) === 1
-                    ? 'text-[20px] font-medium text-[#C5D2E4]/75'
-                    : 'text-[17px] text-[#9EB0CA]/32'
-              "
-              @click="selectMinute(idx)"
-            >
-              {{ minLabel }}
-            </button>
-
-            <div class="h-[48px]" aria-hidden="true" />
-          </div>
+        <!-- MINUTES DRUM -->
+        <div
+          ref="minuteWheelRef"
+          class="alarm-wheel relative z-[1] h-[220px] w-full overflow-y-scroll snap-y snap-mandatory select-none cursor-grab active:cursor-grabbing"
+          aria-label="Daqiqa"
+          @scroll.passive="onMinuteScroll"
+          @mousedown="minuteDrag.onMouseDown"
+        >
+          <div class="h-[88px]" aria-hidden="true" />
 
           <button
+            v-for="item in MINUTES_LOOP"
+            :key="item.key"
             type="button"
-            aria-label="Keyingi daqiqa"
-            class="relative z-20 mt-0.5 flex h-7 w-12 items-center justify-center rounded-full text-[#C8D4E6]/85 transition-colors hover:text-[#F8DA9B] active:scale-90 cursor-pointer"
-            @click="selectMinute(selectedMinute + 1)"
+            class="flex h-[44px] w-full snap-center items-center justify-center text-[25px] font-semibold tabular-nums text-white will-change-transform cursor-pointer"
+            :class="Math.abs(item.index - minuteFloat) < 0.45 ? 'font-bold drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]' : 'text-[#D3DEEE]'"
+            :style="getDrumItemStyle(item.index, minuteFloat)"
+            @click="tapMinuteItem(item.index)"
           >
-            <ChevronDown class="h-4 w-4" aria-hidden="true" />
+            {{ item.label }}
           </button>
+
+          <div class="h-[88px]" aria-hidden="true" />
         </div>
       </div>
     </div>
@@ -268,7 +342,8 @@ onBeforeUnmount(() => {
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
 }
 
 .alarm-wheel::-webkit-scrollbar {

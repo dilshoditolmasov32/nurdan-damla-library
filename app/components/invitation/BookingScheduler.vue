@@ -27,9 +27,7 @@ const emit = defineEmits<{
 
 const getDefaultDate = () => {
   if (props.initialDate) return props.initialDate
-  const tomorrow = new Date()
-  tomorrow.setDate(tomorrow.getDate() + 1)
-  return toISODateString(tomorrow)
+  return toISODateString(new Date())
 }
 
 const selectedDate = ref<string | null>(getDefaultDate())
@@ -59,7 +57,7 @@ const handleConfirm = () => {
 <template>
   <section
     aria-label="Sana va vaqtni tanlash"
-    class="relative z-30 flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#060E1C] px-4 py-12 text-white sm:px-6 lg:px-10"
+    class="relative z-30 flex min-h-[100dvh] w-full flex-col items-center justify-center overflow-hidden bg-[#060E1C] px-4 py-7 text-white sm:px-6 md:py-12 lg:px-10"
   >
     <!-- =====================================================================
          AMBIENT MIDNIGHT LANTERN, MOONLIT MOSQUE ARCH & MAHOGANY DESK SCENE
@@ -159,13 +157,13 @@ const handleConfirm = () => {
     </div>
 
     <!-- =====================================================================
-         ORNATE ISLAMIC OGEE-CRESTED BOOKING FRAME
+         BOOKING CONTAINER (Borderless on Mobile, Ornate Ogee Frame on Desktop)
          ===================================================================== -->
-    <div ref="wrapperRef" class="relative z-10 mx-auto mt-6 w-full max-w-[440px] md:max-w-[820px]">
-      <!-- Top Pointed Islamic Ogee Crest Arch (seamlessly merges into main card) -->
-      <div class="relative z-20 mx-auto -mb-[1px] flex w-[230px] flex-col items-center sm:w-[270px]">
+    <div ref="wrapperRef" class="relative z-10 mx-auto w-full max-w-[440px] md:mt-6 md:max-w-[820px]">
+      <!-- DESKTOP ONLY: Top Pointed Islamic Ogee Crest Arch -->
+      <div class="hidden md:flex relative z-20 mx-auto -mb-[1px] w-[270px] flex-col items-center">
         <svg
-          class="block h-[54px] w-full sm:h-[62px]"
+          class="block h-[62px] w-full"
           viewBox="0 0 280 64"
           fill="none"
           preserveAspectRatio="none"
@@ -182,45 +180,53 @@ const handleConfirm = () => {
           />
         </svg>
 
-        <!-- Calendar Emblem & Label inside Crest -->
+        <!-- Calendar Emblem & Label inside Desktop Crest -->
         <div class="pointer-events-none absolute inset-x-0 bottom-0.5 flex flex-col items-center">
           <Calendar class="h-5 w-5 text-[#F4D08B]" aria-hidden="true" />
-          <p class="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#F2CA82] uppercase sm:text-[10.5px]">
+          <p class="mt-1 text-[10.5px] font-semibold tracking-[0.2em] text-[#F2CA82] uppercase">
             Olib ketish vaqti
           </p>
         </div>
       </div>
 
-      <!-- Main Ornate Midnight-Navy Card -->
+      <!-- Main Card (Borderless transparent on mobile, ornate framed midnight card on md+) -->
       <div
-        class="relative rounded-[28px] border border-[#E6BE78]/65 bg-gradient-to-b from-[#0C192F]/96 via-[#081224]/97 to-[#060E1C]/98 px-5 pt-5 pb-7 shadow-[0_28px_72px_rgba(0,0,0,0.85),0_0_46px_rgba(232,184,104,0.16)] backdrop-blur-md sm:px-8 sm:pt-6 sm:pb-8 lg:px-10"
+        class="relative px-0 py-1 md:rounded-[28px] md:border md:border-[#E6BE78]/65 md:bg-gradient-to-b md:from-[#0C192F]/96 md:via-[#081224]/97 md:to-[#060E1C]/98 md:px-8 md:pt-6 md:pb-8 md:shadow-[0_28px_72px_rgba(0,0,0,0.85),0_0_46px_rgba(232,184,104,0.16)] md:backdrop-blur-md lg:px-10"
       >
-        <!-- Mask top border cleanly under the ogee crest -->
+        <!-- Desktop: Mask top border cleanly under the ogee crest -->
         <div
-          class="pointer-events-none absolute -top-px left-1/2 h-[3px] w-[224px] -translate-x-1/2 bg-[#0C192F] sm:w-[264px]"
+          class="hidden md:block pointer-events-none absolute -top-px left-1/2 h-[3px] w-[264px] -translate-x-1/2 bg-[#0C192F]"
           aria-hidden="true"
         />
 
-        <!-- Delicate Golden Corner Filigree Scrolls (4 corners) -->
-        <svg class="pointer-events-none absolute top-2 left-2 h-11 w-11 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <!-- Desktop: Delicate Golden Corner Filigree Scrolls (4 corners) -->
+        <svg class="hidden md:block pointer-events-none absolute top-2 left-2 h-11 w-11 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <path d="M4 28 C4 12, 12 4, 28 4 M9 20 C11 12, 15 9, 24 8" stroke="currentColor" stroke-width="1.15" />
           <circle cx="11" cy="11" r="1.6" fill="currentColor" />
         </svg>
-        <svg class="pointer-events-none absolute top-2 right-2 h-11 w-11 -scale-x-100 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <svg class="hidden md:block pointer-events-none absolute top-2 right-2 h-11 w-11 -scale-x-100 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <path d="M4 28 C4 12, 12 4, 28 4 M9 20 C11 12, 15 9, 24 8" stroke="currentColor" stroke-width="1.15" />
           <circle cx="11" cy="11" r="1.6" fill="currentColor" />
         </svg>
-        <svg class="pointer-events-none absolute bottom-2 left-2 h-11 w-11 -scale-y-100 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <svg class="hidden md:block pointer-events-none absolute bottom-2 left-2 h-11 w-11 -scale-y-100 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <path d="M4 28 C4 12, 12 4, 28 4 M9 20 C11 12, 15 9, 24 8" stroke="currentColor" stroke-width="1.15" />
           <circle cx="11" cy="11" r="1.6" fill="currentColor" />
         </svg>
-        <svg class="pointer-events-none absolute right-2 bottom-2 h-11 w-11 -scale-x-100 -scale-y-100 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <svg class="hidden md:block pointer-events-none absolute right-2 bottom-2 h-11 w-11 -scale-x-100 -scale-y-100 text-[#E5BC76]/50" viewBox="0 0 44 44" fill="none" aria-hidden="true">
           <path d="M4 28 C4 12, 12 4, 28 4 M9 20 C11 12, 15 9, 24 8" stroke="currentColor" stroke-width="1.15" />
           <circle cx="11" cy="11" r="1.6" fill="currentColor" />
         </svg>
 
         <!-- Heading + Ornate Divider -->
         <header class="relative z-10 text-center">
+          <!-- Mobile Clean Top Label (no outer "uycha" border!) -->
+          <div class="mb-2 flex flex-col items-center md:hidden">
+            <Calendar class="h-5 w-5 text-[#F4D08B]" aria-hidden="true" />
+            <p class="mt-1 text-[10.5px] font-semibold tracking-[0.22em] text-[#F2CA82] uppercase">
+              Olib ketish vaqti
+            </p>
+          </div>
+
           <h1 class="font-editorial text-[26px] leading-[1.16] font-semibold text-white sm:text-[32px] lg:text-[35px]">
             Buyurtmangizni qachon
             <br />
@@ -283,9 +289,9 @@ const handleConfirm = () => {
           </button>
         </div>
 
-        <!-- Bottom Center Pointed Golden Finial Crest -->
+        <!-- Desktop: Bottom Center Pointed Golden Finial Crest -->
         <div
-          class="pointer-events-none absolute -bottom-[15px] left-1/2 -translate-x-1/2"
+          class="hidden md:block pointer-events-none absolute -bottom-[15px] left-1/2 -translate-x-1/2"
           aria-hidden="true"
         >
           <svg class="h-[16px] w-[72px]" viewBox="0 0 72 16" fill="none">
@@ -295,8 +301,8 @@ const handleConfirm = () => {
         </div>
       </div>
 
-      <!-- Clean Subtle Return Link Below Frame -->
-      <div class="mt-6 flex justify-center">
+      <!-- Clean Subtle Return Link Below -->
+      <div class="mt-4 flex justify-center md:mt-6">
         <button
           type="button"
           class="inline-flex min-h-[44px] items-center gap-1.5 px-4 text-xs font-medium text-[#D6C2A0]/85 transition-colors hover:text-[#FFF3D8] cursor-pointer"
