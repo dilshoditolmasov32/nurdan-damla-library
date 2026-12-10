@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { ArrowLeft, BookOpen, Calendar, Clock, ExternalLink, Hash, MapPin, Sparkles, User } from 'lucide-vue-next'
+import { ArrowLeft, BookOpen, Calendar, Clock, ExternalLink, MapPin, Sparkles, User } from 'lucide-vue-next'
 import { formatUzbekDate } from '~/data/availability'
 import type { Booking, PickupLocationConfig } from '~/types/booking'
 
@@ -315,15 +315,6 @@ onBeforeUnmount(() => {
             Buyurtmangiz tayyor!
           </h1>
 
-          <!-- Dynamic Server-Generated Order Number Pill -->
-          <div
-            v-if="booking.orderNumber"
-            class="invite-detail mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#E5BC7C]/55 bg-[#0C1A32]/85 px-4 py-1 text-[12px] font-semibold tracking-[0.14em] text-[#FCE4AE] shadow-[0_0_18px_rgba(232,188,120,0.16)]"
-          >
-            <Hash class="h-3.5 w-3.5 text-[#F2C77E]" aria-hidden="true" />
-            <span class="tabular-nums">{{ booking.orderNumber }}</span>
-          </div>
-
           <div
             class="mx-auto mt-3 mb-5 flex w-full max-w-[230px] items-center justify-center sm:max-w-[280px]"
             aria-hidden="true"
@@ -469,7 +460,7 @@ onBeforeUnmount(() => {
                 class="welcome-gold-cta welcome-cta-sheen relative flex h-[54px] w-full items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[16px] font-semibold tracking-[0.01em] text-white transition-all duration-300 active:scale-[0.985] sm:h-[56px]"
               >
                 <MapPin class="h-4.5 w-4.5 shrink-0 text-white" aria-hidden="true" />
-                <span class="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">Yo‘nalishni ko‘rish</span>
+                <span class="drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">Manzilni xaritada ochish</span>
                 <ExternalLink class="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
               </a>
 
