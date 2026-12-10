@@ -21,20 +21,22 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // Server-only secrets (automatically populated from NUXT_* env vars, never exposed to browser)
-    supabaseServiceRoleKey: '',
-    telegramBotToken: '',
-    telegramChatId: '',
+    // Server-only secrets — populated at runtime via NUXT_* or exact env vars in server/utils/env.ts
+    // NEVER exposed to the browser bundle
+    supabaseUrl: '',
+    supabaseSecretKey: '',
+    resendApiKey: '',
+    resendFromEmail: '',
+    adminEmail: '',
+    adminApiSecret: '',
 
-    // Public client configuration (automatically populated from NUXT_PUBLIC_* env vars)
+    // Public client configuration (safe display metadata only)
     public: {
-      supabaseUrl: '',
-      supabaseAnonKey: '',
-      pickupLocationName: 'Nurdan Damla — Sovg‘a topshirish maskani',
-      pickupAddress: 'Manzil konfiguratsiya faylidan sozlanadi',
-      pickupMapUrl: 'https://yandex.uz/maps/?pt=69.240073,41.299496&z=16&l=map',
-      pickupLat: '41.299496',
-      pickupLng: '69.240073',
+      pickupLocationName: 'Dream Park',
+      pickupAddress: 'Toshkent sh., Chilonzor tumani, G‘afur G‘ulom bog‘i (Mirzo Ulug‘bek metrosi yonida)',
+      pickupMapUrl: 'https://yandex.uz/maps/?pt=69.216552,41.282047&z=16&l=map',
+      pickupLat: '41.282047',
+      pickupLng: '69.216552',
       pickupNote: 'Tashrifingizni kutib qolamiz',
     },
   },

@@ -11,7 +11,7 @@ const {
   activeBookIndex,
   openedBook,
   currentBooking,
-  availability,
+  availabilitySnapshot,
   isLoading,
   errorMessage,
   loadBooks,
@@ -62,8 +62,8 @@ const handleConfirmBooking = async (payload: { date: string; time: string }) => 
 }
 
 const handleReschedule = async () => {
-  await loadAvailability()
   goToStage('booking')
+  await loadAvailability()
 }
 </script>
 
@@ -113,7 +113,7 @@ const handleReschedule = async () => {
       <InvitationBookingScheduler
         v-else-if="stage === 'booking'"
         key="booking"
-        :availability="availability"
+        :availability-snapshot="availabilitySnapshot"
         :loading="isLoading"
         :error-message="errorMessage"
         :initial-date="currentBooking?.selectedDate ?? null"

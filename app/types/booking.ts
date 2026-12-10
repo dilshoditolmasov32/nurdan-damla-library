@@ -1,16 +1,31 @@
 export type BookingResponse = 'accepted' | 'declined' | null
 
-export type BookingStatus = 'pending' | 'confirmed' | 'cancelled'
+export type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'cancelled'
+
+export type EmailNotificationStatus = 'pending' | 'sent' | 'failed'
 
 export interface Booking {
   id: string
+  orderNumber: string
   visitorName: string
-  selectedBookId: string | null
-  response: BookingResponse
-  selectedDate: string | null
-  selectedTime: string | null
+  selectedBookId: string
+  bookName: string
+  selectedDate: string
+  selectedTime: string
+  timezone: string
+  pickupLocation: string
   status: BookingStatus
+  emailNotificationStatus: EmailNotificationStatus
   createdAt: string
+}
+
+export interface AvailabilitySnapshot {
+  timezone: string
+  today: string
+  currentTime: string
+  rangeStart: string
+  rangeEnd: string
+  bookedSlotsByDate: Readonly<Record<string, readonly string[]>>
 }
 
 export interface TimeSlot {
@@ -44,16 +59,4 @@ export interface VisitorProfile {
   name: string
   enteredAt: string
   lastSelectedBookId: string | null
-}
-
-export interface NotificationPayload {
-  event: 'response_accepted' | 'response_declined' | 'booking_confirmed'
-  visitorName: string
-  response: BookingResponse
-  selectedBookTitle: string | null
-  selectedBookId: string | null
-  selectedDate: string | null
-  selectedTime: string | null
-  bookingId: string
-  timestamp: string
 }

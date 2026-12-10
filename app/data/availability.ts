@@ -1,46 +1,9 @@
 /**
- * CENTRALIZED BOOKING AVAILABILITY CONFIGURATION
- * ----------------------------------------------
- * Adjust working days, time slots, lead days, and unavailable mock slots here.
- * Components read availability exclusively through `bookingService`.
+ * UZBEK DATE FORMATTING UTILITIES
+ * -------------------------------
+ * Shared client-side helpers for calendar labels and ISO date formatting.
+ * Real-time slot availability is loaded from `GET /api/orders/availability`.
  */
-
-export interface AvailabilitySettings {
-  /** Number of days ahead to show in the date picker */
-  daysAhead: number
-  /** Start from tomorrow (1) or today (0) */
-  startOffsetDays: number
-  /** Days of week that are closed (0 = Sunday, 6 = Saturday) */
-  closedWeekdays: number[]
-  /** Standard pickup time slots */
-  defaultTimeSlots: string[]
-  /**
-   * Mock pre-booked slot indices keyed by day offset from startOffsetDays.
-   * Replaced by real Supabase bookings when backend integration is enabled.
-   */
-  mockBookedByDayOffset: Record<number, string[]>
-}
-
-export const AVAILABILITY_SETTINGS: AvailabilitySettings = {
-  daysAhead: 14,
-  startOffsetDays: 1,
-  closedWeekdays: [0], // Sundays closed by default
-  defaultTimeSlots: [
-    '10:00',
-    '11:30',
-    '13:00',
-    '14:30',
-    '16:00',
-    '17:30',
-    '19:00',
-  ],
-  mockBookedByDayOffset: {
-    0: ['11:30', '16:00'],
-    1: ['13:00'],
-    2: ['10:00', '17:30'],
-    4: ['14:30', '19:00'],
-  },
-}
 
 export const UZ_WEEKDAYS_SHORT = ['Yak', 'Dush', 'Sesh', 'Chor', 'Pay', 'Jum', 'Shan'] as const
 

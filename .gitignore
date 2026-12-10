@@ -6,6 +6,8 @@ node_modules
 .data
 dist
 .env
+.env.*
+!.env.example
 *.log
 .DS_Store
 # Uncompressed source PNGs kept locally; optimized WebP copies are deployed

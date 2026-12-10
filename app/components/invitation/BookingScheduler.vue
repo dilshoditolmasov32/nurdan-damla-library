@@ -2,10 +2,10 @@
 import { gsap } from 'gsap'
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2 } from 'lucide-vue-next'
 import { toISODateString } from '~/data/availability'
-import type { DateAvailability } from '~/types/booking'
+import type { AvailabilitySnapshot } from '~/types/booking'
 
 interface Props {
-  availability?: readonly DateAvailability[]
+  availabilitySnapshot?: AvailabilitySnapshot | null
   loading?: boolean
   errorMessage?: string | null
   initialDate?: string | null
@@ -13,7 +13,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  availability: () => [],
+  availabilitySnapshot: null,
   loading: false,
   errorMessage: null,
   initialDate: null,
@@ -27,14 +27,62 @@ const emit = defineEmits<{
 
 const getDefaultDate = () => {
   if (props.initialDate) return props.initialDate
-  return toISODateString(new Date())
+  return props.availabilitySnapshot?.today || toISODateString(new Date())
+}
+
+const getDefaultTime = () => {
+  if (props.initialTime) return props.initialTime
+  const now = new Date()
+  if (now.getHours() < 23) {
+    return `${String(now.getHours() + 1).padStart(2, '0')}:00`
+  }
+  return now.getMinutes() < 45 ? '23:45' : '23:59'
 }
 
 const selectedDate = ref<string | null>(getDefaultDate())
-const selectedTime = ref<string | null>(props.initialTime || '14:00')
+const selectedTime = ref<string | null>(getDefaultTime())
 const wrapperRef = ref<HTMLElement | null>(null)
 
-const canConfirm = computed(() => Boolean(selectedDate.value && selectedTime.value))
+const bookedTimesForSelectedDate = computed<readonly string[]>(() => {
+  if (!selectedDate.value || !props.availabilitySnapshot) return []
+  return props.availabilitySnapshot.bookedSlotsByDate[selectedDate.value] ?? []
+})
+
+const isSlotBooked = computed(() => {
+  if (!selectedTime.value) return false
+  return bookedTimesForSelectedDate.value.includes(selectedTime.value)
+})
+
+const isSlotInPastToday = computed(() => {
+  const snap = props.availabilitySnapshot
+  if (!snap || !selectedDate.value || !selectedTime.value) return false
+  if (selectedDate.value < snap.today) return true
+  if (selectedDate.value === snap.today && selectedTime.value <= snap.currentTime) {
+    return true
+  }
+  return false
+})
+
+const inlineConflictMessage = computed<string | null>(() => {
+  if (isSlotBooked.value) {
+    return 'Ushbu sana va vaqt allaqachon band qilingan. Iltimos, boshqa vaqtni tanlang.'
+  }
+  if (isSlotInPastToday.value) {
+    return 'Tanlangan vaqt o‘tib ketgan. Iltimos, hozirgi vaqtdan keyingi vaqtni tanlang.'
+  }
+  return null
+})
+
+const displayError = computed(() => inlineConflictMessage.value || props.errorMessage)
+
+const canConfirm = computed(() =>
+  Boolean(
+    selectedDate.value &&
+      selectedTime.value &&
+      !isSlotBooked.value &&
+      !isSlotInPastToday.value,
+  ),
+)
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !wrapperRef.value) return
@@ -265,11 +313,11 @@ const handleConfirm = () => {
 
         <!-- Validation / Conflict Error -->
         <p
-          v-if="errorMessage"
+          v-if="displayError"
           role="alert"
-          class="relative z-10 mx-auto mt-5 max-w-[440px] rounded-xl border border-[#F08A6C]/50 bg-[#3B1814]/80 px-4 py-2.5 text-center text-xs text-[#FFD8CC]"
+          class="relative z-10 mx-auto mt-5 max-w-[460px] rounded-xl border border-[#F08A6C]/50 bg-[#3B1814]/80 px-4 py-2.5 text-center text-xs text-[#FFD8CC]"
         >
-          {{ errorMessage }}
+          {{ displayError }}
         </p>
 
         <!-- Primary Glowing Golden Pill CTA ("Davom ettirish →") -->

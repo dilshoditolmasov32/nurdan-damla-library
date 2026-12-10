@@ -41,7 +41,7 @@ let introCtx: gsap.Context | null = null
 let exitTween: gsap.core.Tween | null = null
 
 const pickupInfo = computed(() => ({
-  name: String(runtimeConfig.public.pickupLocationName || 'Nurdan Damla — Sovg‘a topshirish maskani'),
+  name: String(runtimeConfig.public.pickupLocationName || 'Dream Park'),
   address: String(runtimeConfig.public.pickupAddress || ''),
   mapUrl: String(runtimeConfig.public.pickupMapUrl || ''),
   note: String(runtimeConfig.public.pickupNote || 'Tashrifingizni kutib qolamiz'),

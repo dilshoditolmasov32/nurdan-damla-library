@@ -1,15 +1,12 @@
 import { bookService } from '~/services/book.service'
 import { bookingService } from '~/services/booking.service'
 import type { Book } from '~/types/book'
-import type { Booking, BookingResponse, DateAvailability } from '~/types/booking'
+import type { AvailabilitySnapshot, Booking } from '~/types/booking'
 
 export type LibraryStage =
   | 'welcome'
   | 'library'
   | 'book-opening'
-  | 'bookmark'
-  | 'consent'
-  | 'declined'
   | 'booking'
   | 'invitation'
 
@@ -21,7 +18,10 @@ export function useLibrary() {
   const lastViewedBookId = useState<string | null>('library:lastViewedBookId', () => null)
 
   const currentBooking = useState<Booking | null>('library:booking', () => null)
-  const availability = useState<DateAvailability[]>('library:availability', () => [])
+  const availabilitySnapshot = useState<AvailabilitySnapshot | null>(
+    'library:availabilitySnapshot',
+    () => null,
+  )
   const isLoading = useState<boolean>('library:isLoading', () => false)
   const errorMessage = useState<string | null>('library:errorMessage', () => null)
 
@@ -50,16 +50,18 @@ export function useLibrary() {
     }
   }
 
-  const loadAvailability = async (): Promise<DateAvailability[]> => {
+  const loadAvailability = async (): Promise<AvailabilitySnapshot | null> => {
     isLoading.value = true
     errorMessage.value = null
     try {
-      const data = await bookingService.getAvailability()
-      availability.value = data
-      return data
-    } catch {
-      errorMessage.value = 'Bo‘sh vaqtlarni yuklab bo‘lmadi.'
-      return []
+      const snapshot = await bookingService.getAvailabilitySnapshot()
+      availabilitySnapshot.value = snapshot
+      return snapshot
+    } catch (err) {
+      // Allow user to still view the booking screen; server will re-verify on submit
+      errorMessage.value =
+        err instanceof Error ? err.message : 'Bo‘sh vaqtlarni yuklab bo‘lmadi.'
+      return null
     } finally {
       isLoading.value = false
     }
@@ -93,36 +95,18 @@ export function useLibrary() {
   }
 
   const openGoldenBookmark = async (): Promise<void> => {
-    await loadAvailability()
     goToStage('booking')
+    await loadAvailability()
   }
 
-  const submitConsent = async (
-    response: Exclude<BookingResponse, null>,
-  ): Promise<Booking | null> => {
-    isLoading.value = true
-    errorMessage.value = null
-    try {
-      const booking = await bookingService.submitResponse({
-        visitorName: visitorName.value || 'Aziz mehmon',
-        selectedBookId: lastViewedBookId.value,
-        response,
-      })
-      currentBooking.value = booking
-      if (response === 'accepted') {
-        await loadAvailability()
-        goToStage('booking')
-      } else {
-        goToStage('declined')
-      }
-      return booking
-    } catch (err) {
-      errorMessage.value =
-        err instanceof Error ? err.message : 'Javobingizni saqlashda xatolik yuz berdi.'
-      return null
-    } finally {
-      isLoading.value = false
-    }
+  const resolveSelectedBookId = (): string => {
+    return (
+      openedBook.value?.id ||
+      lastViewedBookId.value ||
+      books.value[activeBookIndex.value]?.id ||
+      books.value[0]?.id ||
+      'zaynab'
+    )
   }
 
   const confirmPickupBooking = async (
@@ -132,11 +116,11 @@ export function useLibrary() {
     isLoading.value = true
     errorMessage.value = null
     try {
-      const confirmed = await bookingService.confirmBooking({
-        visitorName: visitorName.value || 'Aziz mehmon',
-        selectedBookId: lastViewedBookId.value,
-        selectedDate,
-        selectedTime,
+      const confirmed = await bookingService.createOrder({
+        customerName: visitorName.value.trim() || 'Aziz mehmon',
+        bookId: resolveSelectedBookId(),
+        pickupDate: selectedDate,
+        pickupTime: selectedTime,
       })
       currentBooking.value = confirmed
       goToStage('invitation')
@@ -146,6 +130,13 @@ export function useLibrary() {
         err instanceof Error
           ? err.message
           : 'Band qilishda xatolik yuz berdi. Iltimos, qaytadan urinib ko‘ring.'
+      // Refresh real-time booked slots in case a 409 slot conflict just occurred
+      void bookingService
+        .getAvailabilitySnapshot()
+        .then((snap) => {
+          availabilitySnapshot.value = snap
+        })
+        .catch(() => {})
       return null
     } finally {
       isLoading.value = false
@@ -159,7 +150,7 @@ export function useLibrary() {
     openedBook: readonly(openedBook),
     lastViewedBookId: readonly(lastViewedBookId),
     currentBooking: readonly(currentBooking),
-    availability: readonly(availability),
+    availabilitySnapshot: readonly(availabilitySnapshot),
     isLoading: readonly(isLoading),
     errorMessage: readonly(errorMessage),
     loadBooks,
@@ -170,7 +161,6 @@ export function useLibrary() {
     openBook,
     closeBook,
     openGoldenBookmark,
-    submitConsent,
     confirmPickupBooking,
   }
 }
